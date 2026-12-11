@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual de marca INOVA | ZAVOR Studio</title>
+<meta name="description" content="Exemplo de manual de marca feito pela ZAVOR Studio: identidade visual da INOVA – Núcleo Clínico Integrado, com logo, cores, tipografia, papelaria, uniformes, brindes e plotagem de veículo.">
+<meta property="og:title" content="Manual de marca INOVA | ZAVOR Studio">
+<meta property="og:description" content="Veja um manual de marca completo criado pela ZAVOR Studio.">
+<meta property="og:image" content="https://zavorstudio.com/manual-inova/img/01.jpg">
+<meta property="og:url" content="https://zavorstudio.com/manual-inova/">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/01.jpg">
+<style>
+/* Página de portfólio da ZAVOR Studio: o manual de marca da INOVA, página por página
+   IDEA: o portfólio de identidade visual que o designer abre na mesa do cliente
+   PICTURE: cada página do manual, grande, sobre fundo grafite
+   COLOUR and TYPE: grafite quente, dourado INOVA; Cormorant (assinatura ZAVOR) + Montserrat (tipografia de apoio da INOVA)
+   LAYOUT: entrada em tela cheia -> visor de páginas com miniaturas -> encerramento com contato */
+:root{color-scheme:dark;--bg:#061815;--bg2:#0c2925;--ink:#f4efe6;--mut:#9fb3ab;--gold:#d8b877;--gold2:#e9d3a0;--zv:#061815;--zvg:#d8b877;--line:#1c3d36}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.top{display:flex;align-items:center;gap:14px;padding:10px max(2vw,14px);border-bottom:1px solid var(--line)}
+.zv{display:grid;justify-items:center;color:var(--zvg);line-height:1;text-decoration:none}
+.zv b{font:600 clamp(40px,8vw,56px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.14em;margin-right:-.14em}
+.zv i{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.55em;margin-right:-.55em;color:#c9d6cf;margin-top:6px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font:600 13px/1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.back:hover{border-color:var(--zvg);color:var(--zvg)}
+.back svg{width:16px;height:16px}
+.top .zv b{font-size:22px}.top .zv i{font-size:7px;margin-top:3px}
+.top .t{flex:1;text-align:center;font-size:13px;letter-spacing:.04em;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .t strong{color:var(--ink);font-weight:500}
+.ib{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:transparent;border:1px solid var(--line);transition:background .2s,border-color .2s}
+.ib:hover{background:rgba(216,184,119,.1);border-color:rgba(216,184,119,.5)}
+.ib svg{width:18px;height:18px}
+.ib[aria-pressed=false] .on,.ib[aria-pressed=true] .offi{display:none}
+@media (max-width:640px){.top .t{display:none}.top{justify-content:space-between}.back .bt{display:none}.back{padding:0;width:42px;justify-content:center;margin-left:auto}}
+.bar{height:2px;background:var(--line)}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .4s}
+</style>
+<div class="app">
+<header>
+  <div class="top">
+    <a class="zv" href="../" aria-label="ZAVOR Studio, voltar ao site"><b>ZAVOR</b><i>STUDIO</i></a>
+    <div class="t"><strong>Manual de marca</strong> · INOVA Núcleo Clínico Integrado · <span id="cnt">1 / 19</span></div>
+    <a class="back" href="../#logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="bt">Voltar ao site</span></a>
+    <button class="ib" id="fs" aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+  <div class="bar"><span id="prog"></span></div>
+</header>
+
+<style>
+.stage{position:relative;min-height:0}
+.deck{height:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.sl{--pv:clamp(20px,4.8vw,60px);flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:clamp(10px,2.4vw,30px) clamp(10px,6vw,90px)}
+.sl figure{margin:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.sl img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(var(--h,70vh) - var(--pv,40px) - 34px);object-fit:contain;border-radius:4px;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04);cursor:zoom-in;opacity:0;transform:scale(.985);transition:opacity .7s ease,transform .9s ease;background:#0c2925}
+.sl.vis img.ld{opacity:1;transform:none}
+.sl figcaption{font-size:13px;color:var(--mut);letter-spacing:.06em}
+.nav{position:absolute;top:50%;translate:0 -50%;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(6,24,21,.75);backdrop-filter:blur(6px);display:grid;place-items:center;transition:opacity .2s,background .2s}
+.nav:hover{background:rgba(216,184,119,.15)}
+.nav svg{width:20px;height:20px}
+#prev{left:max(1.2vw,8px)}#next{right:max(1.2vw,8px)}
+.nav:disabled{opacity:0;pointer-events:none}
+.hint{position:absolute;left:50%;bottom:14px;translate:-50% 0;background:rgba(6,24,21,.9);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;color:var(--mut);display:none;white-space:nowrap}
+@media (max-width:700px) and (orientation:portrait){.hint{display:block}.nav{display:none}.sl{padding:10px;--pv:20px}}
+</style>
+<main class="stage">
+  <div class="deck" id="deck" tabindex="0" aria-label="Páginas do manual"></div>
+  <button class="nav" id="prev" aria-label="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button class="nav" id="next" aria-label="Próxima página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg></button>
+  <div class="hint" id="hint">Deite o celular para ver maior · toque para ampliar</div>
+</main>
+
+<style>
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px max(2vw,14px) 12px;border-top:1px solid var(--line);scrollbar-width:thin;scrollbar-color:#2c564b transparent}
+.thumbs button{flex:none;padding:0;border:1px solid transparent;border-radius:4px;background:none;opacity:.5;transition:opacity .2s,border-color .2s}
+.thumbs button[aria-current=true]{opacity:1;border-color:var(--gold)}
+.thumbs button:hover{opacity:.9}
+.thumbs img{display:block;height:52px;width:auto;border-radius:3px}
+.thumbs .end{height:52px;width:74px;display:grid;place-items:center;background:var(--zv);color:var(--zvg);font:600 13px/1 "Cormorant Garamond",serif;letter-spacing:.14em;border-radius:3px}
+@media (max-height:520px){.thumbs{display:none}}
+</style>
+<nav class="thumbs" id="thumbs" aria-label="Miniaturas"></nav>
+</div>
+
+<style>
+.fin{width:min(560px,100%);max-height:100%;overflow:auto;text-align:center;display:grid;justify-items:center;gap:6px;padding:clamp(28px,5vw,54px) 22px;border-radius:14px;background:radial-gradient(120% 100% at 50% 0%,#0d2a24,var(--zv));border:1px solid rgba(216,184,119,.2);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.fin h2{margin:14px 0 0;font:700 clamp(26px,3.6vw,36px)/1.05 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;text-wrap:balance}
+.fin p{margin:8px 0 18px;color:#b9c7c0;max-width:40ch;text-wrap:pretty}
+.wa{display:inline-flex;align-items:center;gap:10px;background:var(--zvg);color:#061815;text-decoration:none;font:600 15px/1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:13px 24px;min-height:48px}
+.wa svg{width:20px;height:20px}
+.fin .ct{margin-top:16px;font-size:14px;color:#c9d6cf;line-height:1.8}
+.fin .ct a{color:var(--zvg);text-decoration:none}
+</style>
+<template id="fin">
+  <div class="fin">
+    <div class="zv"><b>ZAVOR</b><i>STUDIO</i></div>
+    <h2>Quer um manual assim para a sua empresa?</h2>
+    <p>Logo, cores, tipografia e aplicações: papelaria, uniformes, brindes e plotagem de veículo. Ajudamos até a criar o nome.</p>
+    <a class="wa" href="https://wa.me/5562999005775?text=Ol%C3%A1%2C%20Gustavo%21%20Vi%20o%20manual%20de%20marca%20da%20INOVA%20no%20site%20e%20quero%20um%20para%20a%20minha%20empresa." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Quero um manual de marca</a>
+    <div class="ct">WhatsApp (62) 99900-5775<br><a href="https://www.instagram.com/zavorstudio/" target="_blank" rel="noopener">@zavorstudio</a> · <a href="../">zavorstudio.com</a></div>
+  </div>
+</template>
+
+<style>
+#zoom{position:fixed;inset:0;z-index:40;background:rgba(3,12,10,.96);display:none;overflow:auto;cursor:zoom-out;overscroll-behavior:contain}
+#zoom.on{display:block}
+#zoom img{display:block;width:max(100%,1800px);max-width:none;height:auto;margin:auto}
+@media (max-width:700px){#zoom img{width:260%}}
+#zclose{position:fixed;top:12px;right:12px;z-index:41;background:rgba(6,24,21,.9)}
+</style>
+<div id="zoom" aria-label="Página ampliada"><img alt=""></div>
+<button class="ib" id="zclose" aria-label="Fechar zoom" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+
+
+<script>
+{
+const T=["Capa","Conceito da marca","Desenvolvimento da logo","Construção e versões da marca","Construção da marca","Identidade visual","Paleta de cores e tipografia","Paleta de cores","Papelaria corporativa","Papelaria","Cartão de visita e receituário","Uniformes clínicos","Aplicação em jalecos e camisetas","Equipe em ambiente clínico","Recepção","Recepção e corredor","Plotagem de veículo","Brindes institucionais"];
+const N=T.length+1, pad=n=>String(n).padStart(2,"0");
+const deck=document.getElementById("deck"), th=document.getElementById("thumbs");
+deck.innerHTML=T.map((t,i)=>`<section class="sl" data-i="${i}"><figure><img data-src="img/${pad(i+1)}.jpg" alt="${t}"><figcaption>${i+1}. ${t}</figcaption></figure></section>`).join("")+`<section class="sl" data-i="${T.length}"></section>`;
+deck.lastElementChild.appendChild(document.getElementById("fin").content.cloneNode(true));
+th.innerHTML=T.map((t,i)=>`<button data-i="${i}" aria-label="${t}"><img src="th/${pad(i+1)}.jpg" alt="" loading="lazy"></button>`).join("")+`<button data-i="${T.length}" aria-label="Quero um manual assim"><span class="end">ZAVOR</span></button>`;
+const slides=[...deck.children], tb=[...th.children];
+const fit=()=>document.documentElement.style.setProperty("--h",deck.clientHeight+"px");const rz=new ResizeObserver(fit);rz.observe(deck);fit();
+const load=i=>{const im=slides[i]?.querySelector("img[data-src]");if(im){im.onload=()=>im.classList.add("ld");im.src=im.dataset.src;im.removeAttribute("data-src")}};
+let cur=0;
+const set=i=>{cur=i;document.getElementById("cnt").textContent=`${i+1} / ${N}`;document.getElementById("prog").style.width=`${(i+1)/N*100}%`;
+  tb.forEach((b,k)=>b.setAttribute("aria-current",k===i));tb[i].scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});
+  document.getElementById("prev").disabled=i===0;document.getElementById("next").disabled=i===N-1;
+  [i,i+1,i+2,i-1].forEach(load);slides.forEach((s,k)=>s.classList.toggle("vis",Math.abs(k-i)<=1))};
+const go=i=>{i=Math.max(0,Math.min(N-1,i));slides[i].scrollIntoView({behavior:"smooth",inline:"start",block:"nearest"})};
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)set(+e.target.dataset.i)},{root:deck,threshold:.6});
+slides.forEach(s=>io.observe(s));
+load(0);load(1);set(0);
+document.getElementById("prev").onclick=()=>go(cur-1);
+document.getElementById("next").onclick=()=>go(cur+1);
+th.onclick=e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)};
+const zoom=document.getElementById("zoom"),zc=document.getElementById("zclose");
+const zOff=()=>{zoom.classList.remove("on");zc.hidden=true};
+deck.addEventListener("click",e=>{const im=e.target.closest("img");if(!im||!im.src)return;zoom.querySelector("img").src=im.src;zoom.classList.add("on");zc.hidden=false;zoom.scrollTo((zoom.scrollWidth-zoom.clientWidth)/2,0)});
+zoom.onclick=zOff;zc.onclick=zOff;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")return zOff();if(zoom.classList.contains("on"))return;
+  if(e.key==="ArrowRight"||e.key==="PageDown"||e.key===" "){e.preventDefault();go(cur+1)}
+  if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(cur-1)}
+  if(e.key==="Home")go(0);if(e.key==="End")go(N-1)});
+const hint=document.getElementById("hint");setTimeout(()=>hint.style.display="none",7000);
+document.getElementById("fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+}
+</script>
+</body>
+</html>
