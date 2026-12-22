@@ -5,11 +5,11 @@
 <link rel="icon" href="logo.webp">
 <meta name="description" content="Açaí Club Itapuranga: monte seu açaí e peça direto pelo WhatsApp.">
 <meta property="og:title" content="Açaí Club Itapuranga">
-<meta property="og:image" content="arara.webp">
+<meta property="og:image" content="banner.webp">
 <title>Açaí Club Itapuranga</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Playfair+Display:wght@700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --plum:#400e2b;--plum2:#2a0819;--acai:#5a1540;--lil:#f6e9f1;--lil2:#e6cfe0;--leaf:#5e8a10;--lime:#97c121;--yel:#ffb81f;--yel2:#f59f0b;
@@ -239,6 +239,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @keyframes cf{0%{transform:translate(0,0) rotate(0)}55%{transform:translate(var(--x),var(--y)) rotate(var(--r))}100%{transform:translate(var(--x),calc(var(--y) + 280px)) rotate(var(--r));opacity:0}}
 @media(prefers-reduced-motion:reduce){.drip i,.drip i::after,.rain svg,.giant,.giant .pg,.tile .art svg,.gimg{animation:none!important}.rain{display:none}}
 
+/* bannerzao */
+.promo{background:#3f022e;color:#fff;position:relative;overflow:hidden;padding:0}
+.promo .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;min-height:min(46vw,560px);position:relative}
+.promo img.ph{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 94%,transparent)}
+.promo .tx{position:relative;z-index:1;padding:clamp(28px,4vw,56px) 0 clamp(28px,4vw,56px) max(5vw,16px)}
+.promo .aqui{display:inline-block;font-weight:700;letter-spacing:.02em;font-size:clamp(16px,1.8vw,22px);color:#fff;transform:rotate(-4deg);margin-left:clamp(40px,6vw,90px)}
+.promo .big{display:block;font-family:Lobster,Georgia,cursive;font-weight:400;color:var(--yel);font-size:clamp(84px,13vw,176px);line-height:.9;transform:rotate(-5deg);margin:2px 0 18px;text-shadow:0 6px 0 #2a0819,0 14px 30px #0006;animation:pisca 2.6s ease-in-out infinite}
+@keyframes pisca{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(-3deg) scale(1.04)}}
+.promo .q{font-size:clamp(18px,2vw,24px);font-weight:600;margin:0 0 6px}
+.promo .q2{color:#f0d6e6;margin:0 0 20px;font-size:16px}
+.promo .acts .btn{font-size:17px}
+.promo .tag{position:absolute;z-index:1;right:max(5vw,16px);bottom:24px;background:var(--lime);color:var(--plum2);font-weight:700;border-radius:999px;padding:10px 18px;transform:rotate(-4deg);box-shadow:0 8px 20px #0005}
+@media(max-width:760px){.promo .in{grid-template-columns:1fr;min-height:0}.promo img.ph{position:relative;width:100%;height:auto;order:-1;-webkit-mask-image:none;mask-image:none}.promo .tx{padding:4px max(5vw,16px) 32px;margin-top:-34px}.promo .aqui{margin-left:24px}.promo .tag{top:12px;bottom:auto;right:16px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.promo .big{animation:none}}
+
 /* janelas */
 dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(560px,100vw);max-height:min(92vh,900px);border-radius:24px;overflow:hidden}
 dialog::backdrop{background:#1a061899}
@@ -377,6 +392,20 @@ label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
   </div>
  </div>
 </header>
+
+<section class="promo" aria-label="Aqui tem açaí">
+ <div class="in">
+  <img class="ph" src="banner.webp" alt="Copos de açaí com morango, banana e granola e uma tigela de açaí com frutas" width="1024" height="579">
+  <div class="tx">
+   <span class="aqui">AQUI TEM</span>
+   <span class="big">Açaí</span>
+   <p class="q">Hoje o seu açaí vai ser como?</p>
+   <p class="q2">No copo, prático e delicioso, ou na tigela, com tudo que você ama.</p>
+   <div class="acts"><a class="btn y" href="#ondas">No copo</a><a class="btn ghost" href="#tigela">Na tigela</a></div>
+  </div>
+ </div>
+ <span class="tag">Entrega grátis</span>
+</section>
 
 <nav class="cats band" style="padding-block:10px" aria-label="Categorias"><div class="wrap" id="catnav"></div></nav>
 
