@@ -207,6 +207,38 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .banner p{margin:6px 0 0;opacity:.9}
 .banner .art{flex:none;width:clamp(96px,16vw,150px);aspect-ratio:1}
 
+/* acai vivo */
+.drip{position:absolute;left:0;right:0;top:0;height:20px;background:#2a0819;z-index:2;pointer-events:none}
+.drip i{position:absolute;top:10px;left:var(--l);width:var(--w);height:var(--h);background:#2a0819;border-radius:0 0 999px 999px;transform-origin:top;animation:escorre 3.6s ease-in-out var(--d) infinite alternate}
+.drip i.c{background:#fbf3e4;top:6px;z-index:-1}
+.drip i::after{content:"";position:absolute;left:50%;bottom:-2px;width:60%;aspect-ratio:1;transform:translateX(-50%);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:inherit;opacity:0;animation:gota 3.6s ease-in var(--d) infinite}
+@keyframes escorre{from{transform:scaleY(1)}to{transform:scaleY(1.45)}}
+@keyframes gota{0%,50%{transform:translate(-50%,0);opacity:0}56%{opacity:1}100%{transform:translate(-50%,190px);opacity:0}}
+.rain{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.rain svg{position:absolute;top:-60px;left:var(--l);width:var(--s);height:var(--s);opacity:.7;animation:cair var(--t) linear var(--d) infinite}
+@keyframes cair{from{transform:translateY(0) rotate(0)}to{transform:translateY(1100px) rotate(var(--r))}}
+.giant{position:absolute;left:50%;bottom:-2%;width:118%;max-width:none;z-index:0;animation:bob 4s ease-in-out infinite alternate;pointer-events:none}
+@keyframes bob{from{transform:translateX(-50%) translateY(0)}to{transform:translateX(-50%) translateY(-8px)}}
+.giant .pg{transform-box:fill-box;transform-origin:top;animation:escorre 3s ease-in-out infinite alternate}
+.giant .pg:nth-of-type(2n){animation-duration:3.8s;animation-delay:-1s}
+.giant .pg:nth-of-type(3n){animation-duration:2.6s;animation-delay:-.6s}
+.swing{z-index:1}
+.hint{z-index:2;text-decoration:none;transition:transform .2s}
+.hint:hover{transform:scale(1.06)}
+.tile .art svg{animation:flutua 3.4s ease-in-out infinite alternate}
+.tile:nth-child(2n) .art svg{animation-delay:-1.2s}.tile:nth-child(3n) .art svg{animation-delay:-2.1s}
+@keyframes flutua{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-7px) rotate(2deg)}}
+.gimg{animation:pulo 1.6s ease-in-out infinite}
+@keyframes pulo{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.game{position:relative}
+.novo{position:absolute;top:-10px;right:14px;background:#e8384f;color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px;transform:rotate(6deg);box-shadow:0 4px 10px #0003}
+.rol{flex-direction:column;text-align:center}
+.rol .roda{width:min(240px,70vw);margin:6px auto 8px}
+.rol .btn{margin:0 auto}
+.cf{position:fixed;width:9px;height:14px;border-radius:3px;z-index:60;pointer-events:none;animation:cf 1.3s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes cf{0%{transform:translate(0,0) rotate(0)}55%{transform:translate(var(--x),var(--y)) rotate(var(--r))}100%{transform:translate(var(--x),calc(var(--y) + 280px)) rotate(var(--r));opacity:0}}
+@media(prefers-reduced-motion:reduce){.drip i,.drip i::after,.rain svg,.giant,.giant .pg,.tile .art svg,.gimg{animation:none!important}.rain{display:none}}
+
 /* janelas */
 dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(560px,100vw);max-height:min(92vh,900px);border-radius:24px;overflow:hidden}
 dialog::backdrop{background:#1a061899}
@@ -268,6 +300,11 @@ label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
   <symbol id="i-milk" viewBox="0 0 120 120"><ellipse cx="60" cy="113" rx="22" ry="5" fill="#00000030"/><path d="M71 4l-9 42" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M71 4l-9 42" stroke="#e8384f" stroke-width="6" stroke-dasharray="5 5"/><path d="M48 112h24l-5-11H53z" fill="#e6cfe0"/><rect x="57" y="88" width="6" height="15" fill="#e6cfe0"/><path d="M35 44h50l-6 37q-2 11-19 11t-19-11z" fill="#c792c0"/><path d="M36 46h48l-1 6H37z" fill="#ffffff55"/><path d="M42 54l3 26" stroke="#ffffff88" stroke-width="4" stroke-linecap="round"/><path d="M33 47q-3-11 10-11 0-11 17-11 17 0 17 11 13 0 10 11z" fill="#fbf3e4"/><path d="M44 36q8 3 16 0" stroke="#e6cfe0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M60 17q2-9 9-11" stroke="#5e8a10" stroke-width="2.2" fill="none"/><circle cx="59" cy="23" r="7.5" fill="#e8384f"/><circle cx="56.5" cy="20.5" r="2.2" fill="#ffffffaa"/></symbol>
   <symbol id="i-gulo" viewBox="0 0 120 120"><ellipse cx="60" cy="109" rx="40" ry="5" fill="#00000030"/><path d="M82 106V56" stroke="#fbf3e4" stroke-width="4.5" stroke-linecap="round"/><circle cx="82" cy="40" r="21" fill="#e8384f"/><path d="M82 40m-13 0a13 13 0 1 1 13 13 8 8 0 1 1-8-8 4 4 0 1 1 4 4" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M12 70l15 13-15 13z" fill="#97c121"/><path d="M66 70l-15 13 15 13z" fill="#97c121"/><rect x="23" y="68" width="32" height="30" rx="15" fill="#ffb81f"/><path d="M32 70l-4 26M41 69l-4 28M50 72l-3 22" stroke="#f59f0b" stroke-width="3"/><path d="M28 74q3-3 7-4" stroke="#ffffffaa" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#fff"><circle cx="20" cy="40" r="2.5"/><circle cx="48" cy="30" r="2"/><circle cx="36" cy="52" r="1.8"/></g></symbol>
   <symbol id="i-bebidas" viewBox="0 0 120 120"><ellipse cx="60" cy="111" rx="40" ry="5" fill="#00000030"/><path d="M74 20h12v12q10 6 10 18v52a6 6 0 0 1-6 6H70a6 6 0 0 1-6-6V50q0-12 10-18z" fill="#cde9f7"/><rect x="73" y="13" width="14" height="9" rx="2" fill="#4fb3e8"/><rect x="64" y="62" width="32" height="20" fill="#4fb3e8"/><path d="M70 66h20" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M70 42v60" stroke="#ffffffaa" stroke-width="3" stroke-linecap="round"/><rect x="20" y="40" width="36" height="68" rx="7" fill="#e8384f"/><rect x="22" y="37" width="32" height="7" rx="3.5" fill="#d9d9df"/><rect x="22" y="104" width="32" height="6" rx="3" fill="#d9d9df"/><rect x="20" y="62" width="36" height="16" fill="#fff"/><circle cx="38" cy="70" r="5" fill="#97c121"/><path d="M28 48v52" stroke="#ffffff40" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="t-berry" viewBox="0 0 40 40"><circle cx="20" cy="22" r="15" fill="#4a1346"/><circle cx="20" cy="22" r="15" fill="none" stroke="#2f0a22" stroke-width="2"/><circle cx="14" cy="16" r="4" fill="#ffffff55"/><path d="M20 7q2-5 7-5" stroke="#5e8a10" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="t-straw" viewBox="0 0 40 40"><path d="M20 36c-14-8-14-24 0-22 14-2 14 14 0 22z" fill="#e8384f"/><path d="M13 11q7 4 14 0-7-8-14 0z" fill="#5e8a10"/><g fill="#ffe08a"><circle cx="16" cy="20" r="1.2"/><circle cx="24" cy="21" r="1.2"/><circle cx="20" cy="27" r="1.2"/><circle cx="15" cy="27" r="1.1"/><circle cx="25" cy="28" r="1.1"/></g></symbol>
+  <symbol id="t-banana" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#f7e39a"/><circle cx="20" cy="20" r="16" fill="none" stroke="#e9cf6c" stroke-width="2"/><circle cx="20" cy="20" r="5" fill="#e9cf6c"/></symbol>
+  <symbol id="t-kiwi" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#5e8a10"/><circle cx="20" cy="20" r="13" fill="#97c121"/><circle cx="20" cy="20" r="5" fill="#f4f7d9"/><g fill="#2b3a1a"><circle cx="20" cy="11" r="1.3"/><circle cx="28" cy="17" r="1.3"/><circle cx="27" cy="26" r="1.3"/><circle cx="18" cy="29" r="1.3"/><circle cx="11" cy="22" r="1.3"/><circle cx="13" cy="13" r="1.3"/></g></symbol>
+  <symbol id="t-leaf" viewBox="0 0 40 40"><path d="M36 4Q14 2 4 34q24 4 32-30z" fill="#97c121"/><path d="M36 4Q18 16 6 33" stroke="#5e8a10" stroke-width="2" fill="none"/></symbol>
  </defs>
 </svg>
 
@@ -282,7 +319,8 @@ label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
 </div>
 
 <header class="hero band">
- <svg class="canopy" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1200v26q-40 30-90 8-40 34-96 6-50 36-104 4-44 30-100 10-46 40-108 2-52 28-104 4-40 34-98 10-48 30-102 0-50 34-100 8-44 28-96 4-40 30-88 2-36 26-74 10z" fill="#2a0819"/></svg>
+ <div class="drip" aria-hidden="true"><i style="--l:1.5%;--w:26px;--h:35px;--d:-1.42s"></i><i class="c" style="--l:3.7%;--w:18px;--h:49px;--d:-2.42s"></i><i style="--l:9.3%;--w:18px;--h:49px;--d:-2.10s"></i><i style="--l:14.6%;--w:18px;--h:53px;--d:-1.51s"></i><i class="c" style="--l:16.8%;--w:10px;--h:67px;--d:-2.51s"></i><i style="--l:21.3%;--w:18px;--h:78px;--d:-2.04s"></i><i style="--l:28.4%;--w:34px;--h:29px;--d:-2.08s"></i><i style="--l:36.8%;--w:18px;--h:61px;--d:-3.09s"></i><i class="c" style="--l:39.0%;--w:10px;--h:75px;--d:-4.09s"></i><i style="--l:41.9%;--w:18px;--h:62px;--d:-1.11s"></i><i style="--l:47.1%;--w:34px;--h:62px;--d:-2.30s"></i><i style="--l:53.8%;--w:18px;--h:62px;--d:-0.21s"></i><i class="c" style="--l:56.0%;--w:10px;--h:76px;--d:-1.21s"></i><i style="--l:61.0%;--w:30px;--h:75px;--d:-1.13s"></i><i style="--l:67.3%;--w:26px;--h:41px;--d:-2.86s"></i><i style="--l:72.8%;--w:34px;--h:45px;--d:-1.89s"></i><i style="--l:80.2%;--w:26px;--h:64px;--d:-3.53s"></i><i class="c" style="--l:82.4%;--w:18px;--h:78px;--d:-4.53s"></i><i style="--l:86.4%;--w:26px;--h:35px;--d:-3.36s"></i><i style="--l:94.7%;--w:18px;--h:74px;--d:-2.01s"></i></div>
+ <div class="rain" aria-hidden="true"><svg style="--l:66.7%;--s:37px;--t:15.5s;--d:-15.9s;--r:-167deg"><use href="#t-berry"/></svg><svg style="--l:45.5%;--s:39px;--t:11.6s;--d:-14.6s;--r:415deg"><use href="#t-berry"/></svg><svg style="--l:78.9%;--s:27px;--t:17.4s;--d:-17.7s;--r:131deg"><use href="#t-kiwi"/></svg><svg style="--l:34.1%;--s:37px;--t:12.1s;--d:-1.2s;--r:186deg"><use href="#t-straw"/></svg><svg style="--l:23.8%;--s:30px;--t:19.3s;--d:-9.9s;--r:-349deg"><use href="#t-kiwi"/></svg><svg style="--l:52.7%;--s:22px;--t:18.4s;--d:-17.3s;--r:332deg"><use href="#t-straw"/></svg><svg style="--l:65.5%;--s:30px;--t:19.6s;--d:-3.0s;--r:-197deg"><use href="#t-berry"/></svg><svg style="--l:63.2%;--s:18px;--t:15.4s;--d:-11.8s;--r:264deg"><use href="#t-berry"/></svg><svg style="--l:14.0%;--s:35px;--t:14.3s;--d:-11.3s;--r:-383deg"><use href="#t-berry"/></svg><svg style="--l:62.9%;--s:19px;--t:15.1s;--d:-17.4s;--r:323deg"><use href="#t-banana"/></svg><svg style="--l:37.8%;--s:33px;--t:16.7s;--d:-1.2s;--r:-226deg"><use href="#t-straw"/></svg><svg style="--l:15.6%;--s:28px;--t:16.4s;--d:-2.0s;--r:-394deg"><use href="#t-straw"/></svg><svg style="--l:91.1%;--s:37px;--t:11.2s;--d:-17.5s;--r:196deg"><use href="#t-berry"/></svg><svg style="--l:24.2%;--s:29px;--t:16.4s;--d:-9.5s;--r:-369deg"><use href="#t-kiwi"/></svg><svg style="--l:46.1%;--s:27px;--t:11.8s;--d:-2.0s;--r:255deg"><use href="#t-straw"/></svg><svg style="--l:79.6%;--s:23px;--t:15.6s;--d:-4.1s;--r:195deg"><use href="#t-straw"/></svg><svg style="--l:52.1%;--s:18px;--t:17.8s;--d:-6.0s;--r:-253deg"><use href="#t-kiwi"/></svg><svg style="--l:35.2%;--s:23px;--t:14.2s;--d:-4.5s;--r:234deg"><use href="#t-banana"/></svg></div>
  <div class="wrap">
   <div class="top">
    <a class="logo" href="#"><img src="logo.webp" alt="Logo Açaí Club" width="60" height="68"><span>Açaí Club</span></a>
@@ -302,15 +340,39 @@ label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
      <li>Atendimento até 23h59</li>
      <li class="hl"><a href="#club">Cadastre e ganhe R$ 2,50</a></li>
      <li><a href="#club" style="color:inherit;text-decoration:none">Jogue e ganhe desconto</a></li>
+     <li><a href="#club" style="color:inherit;text-decoration:none">Gire a roleta grátis</a></li>
     </ul>
    </div>
    <div class="stage">
-    <div class="swing" id="arara" role="img" aria-label="Mascote arara do Açaí Club pendurada num cipó, segurando um copo de açaí">
+    <svg class="giant" viewBox="0 0 400 300" aria-hidden="true">
+     <ellipse cx="200" cy="288" rx="168" ry="11" fill="#1c0512" opacity=".55"/>
+     <path d="M18 122h364q-10 152-182 160Q28 274 18 122z" fill="#fbf3e4"/>
+     <path d="M18 122h364q-2 26-10 46H28q-8-20-10-46z" fill="#e6cfe0"/>
+     <path d="M372 132q-10 120-172 150 154-4 176-150z" fill="#5a154022"/>
+     <path d="M50 182q22 70 110 92" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".6"/>
+     <circle cx="200" cy="214" r="30" fill="#5a1540"/><path d="M190 214q8-18 24-14-6 16-24 14z" fill="#97c121"/><circle cx="198" cy="222" r="9" fill="#e6cfe0"/>
+     <path d="M24 126q6-98 176-102 170 4 176 102z" fill="#6b1f5f"/>
+     <circle cx="108" cy="88" r="46" fill="#8a2c7a"/><circle cx="200" cy="66" r="52" fill="#93318a"/><circle cx="292" cy="90" r="44" fill="#8a2c7a"/>
+     <path d="M84 66q12-16 30-18M176 40q14-14 34-14M272 68q10-12 26-14" stroke="#ffffff55" stroke-width="7" fill="none" stroke-linecap="round"/>
+     <path class="pg" d="M64 120v28a9 9 0 0 0 18 0v-28z" fill="#6b1f5f"/>
+     <path class="pg" d="M128 122v44a10 10 0 0 0 20 0v-44z" fill="#6b1f5f"/>
+     <path class="pg" d="M236 122v34a9 9 0 0 0 18 0v-34z" fill="#6b1f5f"/>
+     <path class="pg" d="M318 120v50a10 10 0 0 0 20 0v-50z" fill="#6b1f5f"/>
+     <path d="M38 112q30-30 60 0t60-4 60 4 60-4 60 4" stroke="#fbf3e4" stroke-width="10" fill="none" stroke-linecap="round"/>
+     <path class="pg" d="M96 112v30a7 7 0 0 0 14 0v-30z" fill="#fbf3e4"/>
+     <path class="pg" d="M272 110v40a7 7 0 0 0 14 0v-40z" fill="#fbf3e4"/>
+     <circle cx="132" cy="58" r="15" fill="#f7e39a"/><circle cx="132" cy="58" r="5" fill="#e9cf6c"/>
+     <circle cx="274" cy="62" r="15" fill="#f7e39a"/><circle cx="274" cy="62" r="5" fill="#e9cf6c"/>
+     <circle cx="164" cy="36" r="13" fill="#5e8a10"/><circle cx="164" cy="36" r="10.5" fill="#97c121"/><circle cx="164" cy="36" r="4" fill="#f4f7d9"/>
+     <path d="M228 44c-20-12-18-34 2-30 20-4 22 18-2 30z" fill="#e8384f"/><path d="M216 16q12 6 24 0-12-10-24 0z" fill="#5e8a10"/>
+     <g fill="#c08a45"><circle cx="90" cy="70" r="4"/><circle cx="104" cy="60" r="3.5"/><circle cx="190" cy="50" r="4"/><circle cx="250" cy="80" r="4"/><circle cx="306" cy="76" r="3.5"/><circle cx="180" cy="70" r="3"/></g>
+    </svg>
+        <div class="swing" id="arara" role="img" aria-label="Mascote arara do Açaí Club pendurada num cipó, segurando um copo de açaí">
      <svg class="lf" viewBox="0 0 44 30" aria-hidden="true"><path d="M42 4Q20-4 3 22q22 10 39-18z" fill="#97c121"/><path d="M42 4Q22 10 5 21" stroke="#5e8a10" stroke-width="2" fill="none"/></svg>
      <svg class="lf lf2" viewBox="0 0 44 30" aria-hidden="true"><path d="M42 4Q20-4 3 22q22 10 39-18z" fill="#97c121"/><path d="M42 4Q22 10 5 21" stroke="#5e8a10" stroke-width="2" fill="none"/></svg>
      <img src="arara.webp" alt="" width="648" height="815">
     </div>
-    <span class="hint" aria-hidden="true">Bora de açaí?</span>
+    <a class="hint" href="#club" id="fala">Bora de açaí?</a>
    </div>
   </div>
  </div>
@@ -323,9 +385,10 @@ label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
 <section class="club band" id="club">
  <div class="wrap">
   <h2>Club da Arara</h2>
-  <p class="lead2">Jogue, junte carimbos e ganhe desconto no seu açaí.</p>
+  <p class="lead2">Jogue, gire a roleta, junte carimbos e ganhe desconto no seu açaí.</p>
   <div class="cgrid">
    <div class="game">
+    <span class="novo">Novo!</span>
     <img class="gimg" src="arara.webp" alt="" width="648" height="815">
     <div>
      <h3>Jogo da Arara</h3>
@@ -333,6 +396,7 @@ label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
      <button class="btn p" id="openGame">Jogar agora</button>
     </div>
    </div>
+   <div class="game rol" id="rolDia"></div>
    <div class="fid" id="fid"></div>
   </div>
  </div>
@@ -602,6 +666,7 @@ function afterSend(){
  $('cBody').innerHTML=`<div class="done"><img src="arara.webp" alt="" width="648" height="815"><h3>Seu pedido abriu no WhatsApp</h3><p>Agora é só tocar em enviar lá na conversa com o Açaí Club.</p>${novo?'<p><b>Cartão Club criado!</b> Da próxima vez é só digitar seu número.</p>':''}${logado&&n?`<p><b>+${n} ${n>1?'carimbos':'carimbo'}</b> no seu Cartão Club.</p>`:''}${ganhou.length?`<p><b>Você ganhou ${ganhou.join(' e ')}!</b> Já está nos seus cupons.</p>`:''}</div>`;
  $('cSend').hidden=true;
  $('cBody').querySelector('.done').insertAdjacentHTML('beforeend',rodaHtml());
+ if(ganhou.length||novo)confete($('cBody').querySelector('.done'));
 }
 function readFormSafe(){try{localStorage.setItem('acaiclub-dados',JSON.stringify(form))}catch(e){}}
 
@@ -630,30 +695,43 @@ $('fid').addEventListener('submit',e=>{e.preventDefault();
  const miss=[nome.split(/\s+/).filter(Boolean).length<2&&'nome completo (nome e sobrenome)',d.length<10&&'WhatsApp com DDD',!rua&&'rua e número',!bairro&&'bairro'].filter(Boolean);
  if(miss.length){r.textContent='Falta preencher: '+miss.join(', ')+'.';r.hidden=false;return}
  if(contas[d]){entrar(d);toast('Você já tinha cadastro. Puxamos seus dados!')}
- else{cadastrar(nome,tel,{rua,bairro,ref},false);toast('Cartão criado! Você ganhou R$ 2,50 de desconto')}
+ else{cadastrar(nome,tel,{rua,bairro,ref},false);toast('Cartão criado! Você ganhou R$ 2,50 de desconto');confete($('fid'))}
  form.tel=tel;form.end='0';readFormSafe();
 });
 renderClub();
 
 
-// roleta depois do pedido
+// roleta (depois do pedido e 1x por dia)
 const FATIAS=[['5% off','#5a1540','#fff',['5% de desconto (Roleta)','ROLETA5','pct',5],30],['+1 adicional','#97c121','#2a0819',['Adicional grátis (até R$ 4)','ROLETAADD','val',4],22],['10% off','#ffb81f','#2a0819',['10% de desconto (Roleta)','ROLETA10','pct',10],18],['Quase!','#e6cfe0','#2a0819',null,20],['15% off','#400e2b','#ffb81f',['15% de desconto (Roleta)','ROLETA15','pct',15],4],['5% off','#97c121','#2a0819',['5% de desconto (Roleta)','ROLETA5','pct',5],6]];
-function rodaHtml(){
- const n=FATIAS.length,R=100;let g='';
+const calmo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function rodaG(){const n=FATIAS.length,R=100;let g='';
  FATIAS.forEach(([t,bg,fg],i)=>{const a0=(i/n)*2*Math.PI-Math.PI/2,a1=((i+1)/n)*2*Math.PI-Math.PI/2,am=(a0+a1)/2;
   g+=`<path d="M${R} ${R}L${R+R*Math.cos(a0)} ${R+R*Math.sin(a0)}A${R} ${R} 0 0 1 ${R+R*Math.cos(a1)} ${R+R*Math.sin(a1)}Z" fill="${bg}" stroke="#fff" stroke-width="2"/>`;
   const tx=R+64*Math.cos(am),ty=R+64*Math.sin(am),deg=am*180/Math.PI+90;
-  g+=`<text x="${tx}" y="${ty}" transform="rotate(${deg} ${tx} ${ty})" text-anchor="middle" dominant-baseline="middle" fill="${fg}" font-family="Outfit,system-ui,sans-serif" font-weight="700" font-size="${t.length>9?10:13}">${esc(t)}</text>`});
- return `<h3 style="margin-top:18px">Gire a roleta e ganhe um cupom</h3><p>Um giro por pedido. O prêmio fica guardado pro próximo açaí.</p><div class="roda"><span class="pin"></span><svg class="w" id="wheel" viewBox="0 0 200 200" aria-hidden="true">${g}</svg><span class="hub"><img src="logo.webp" alt="" width="44" height="50"></span></div><p class="res" id="rRes" aria-live="polite"></p><button class="btn y" id="rGo">Girar a roleta</button>`;
-}
-$('cBody').addEventListener('click',e=>{if(!e.target.closest('#rGo'))return;const b=$('rGo');b.disabled=true;b.textContent='Girando...';
+  g+=`<text x="${tx}" y="${ty}" transform="rotate(${deg} ${tx} ${ty})" text-anchor="middle" dominant-baseline="middle" fill="${fg}" font-family="Outfit,system-ui,sans-serif" font-weight="700" font-size="${t.length>9?10:13}">${esc(t)}</text>`});return g}
+const rodaBox=(tipo,txt)=>`<div class="rbox"><div class="roda"><span class="pin"></span><svg class="w" viewBox="0 0 200 200" aria-hidden="true">${rodaG()}</svg><span class="hub"><img src="logo.webp" alt="" width="44" height="50"></span></div><p class="res" aria-live="polite"></p><button class="btn y" data-spin="${tipo}">${txt}</button></div>`;
+function rodaHtml(){return `<h3 style="margin-top:18px">Gire a roleta e ganhe um cupom</h3><p>Um giro por pedido. O prêmio fica guardado pro próximo açaí.</p>${rodaBox('pedido','Girar a roleta')}`}
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+let giro='';try{giro=localStorage.getItem('acaiclub-giro')||''}catch(e){}
+$('rolDia').innerHTML=`<h3>Roleta da Sorte</h3><p>Gire grátis uma vez por dia e ganhe cupom pro seu açaí. A cada pedido, mais um giro.</p>${rodaBox('dia','Girar grátis')}`;
+if(giro===hoje()){const b=$('rolDia').querySelector('[data-spin]');b.disabled=true;b.textContent='Volte amanhã pra girar de novo'}
+function confete(el){if(calmo())return;const host=el.closest('dialog')||document.body,r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/3,cores=['#ffb81f','#97c121','#e8384f','#e6cfe0','#4fb3e8','#ffffff'];
+ for(let k=0;k<40;k++){const c=document.createElement('i');c.className='cf';c.style.cssText=`left:${cx}px;top:${cy}px;background:${cores[k%6]};--x:${(Math.random()*2-1)*200}px;--y:${-70-Math.random()*170}px;--r:${Math.round(Math.random()*720)}deg;animation-delay:${(Math.random()*.12).toFixed(2)}s`;host.append(c);setTimeout(()=>c.remove(),1500)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-spin]');if(!b||b.disabled)return;
+ const box=b.closest('.rbox'),w=box.querySelector('.w'),res=box.querySelector('.res'),dia=b.dataset.spin==='dia';
+ if(dia){giro=hoje();try{localStorage.setItem('acaiclub-giro',giro)}catch(err){}}
+ b.disabled=true;b.textContent='Girando...';res.textContent='';
  const tot=FATIAS.reduce((s,f)=>s+f[4],0);let r=Math.random()*tot,i=0;for(;i<FATIAS.length;i++){r-=FATIAS[i][4];if(r<0)break}
  const n=FATIAS.length,meio=(i+.5)*360/n,ang=360*6+(360-meio)+(Math.random()*.5-.25)*360/n;
- $('wheel').style.transform=`rotate(${ang}deg)`;
- setTimeout(()=>{const f=FATIAS[i];let t;
-  if(f[3]){addCup(...f[3]);saveClub();renderClub();t=`Você ganhou: ${f[3][0]}! Já está nos seus cupons.`}else t='Quase! No próximo pedido tem outro giro.';
-  $('rRes').textContent=t;b.hidden=true},matchMedia('(prefers-reduced-motion:reduce)').matches?100:4400);
+ w.style.transform=`rotate(${ang}deg)`;
+ setTimeout(()=>{const f=FATIAS[i];
+  if(f[3]){addCup(...f[3]);saveClub();renderClub();res.textContent=`Você ganhou: ${f[3][0]}! Já está nos seus cupons.`;confete(box)}
+  else res.textContent=dia?'Quase! Amanhã tem outro giro.':'Quase! No próximo pedido tem outro giro.';
+  if(dia)b.textContent='Volte amanhã pra girar de novo';else b.hidden=true},calmo()?100:4400);
 });
+
+// fala da arara
+{const falas=['Bora de açaí?','Gira a roleta!','Joga comigo!','Cadastre e ganhe R$ 2,50','Toca em mim!'];let k=0;setInterval(()=>{const f=$('fala');if(f){k=(k+1)%falas.length;f.textContent=falas[k]}},3600)}
 
 // jogo da arara
 const dG=$('dGame'),cv=$('gc'),gx=cv.getContext('2d'),bird=new Image();bird.src='arara.webp';
@@ -701,7 +779,7 @@ function item(c,it){
 }
 function fim(sc){
  cancelAnimationFrame(raf);G=null;let pct=sc>=30?10:sc>=15?5:0,msg;
- if(pct){const old=club.cupons.find(c=>c.jogo);if(!old||old.v<pct){club.cupons=club.cupons.filter(c=>!c.jogo);addCup(pct+'% de desconto (Jogo da Arara)','ARARA'+pct,'pct',pct,1);saveClub();renderClub();msg=`<p><b>Você ganhou um cupom de ${pct}%!</b> Ele já está guardado e aparece no carrinho na hora de pedir.</p>`}
+ if(pct){const old=club.cupons.find(c=>c.jogo);if(!old||old.v<pct){club.cupons=club.cupons.filter(c=>!c.jogo);addCup(pct+'% de desconto (Jogo da Arara)','ARARA'+pct,'pct',pct,1);saveClub();renderClub();setTimeout(()=>confete($('gOver')),50);msg=`<p><b>Você ganhou um cupom de ${pct}%!</b> Ele já está guardado e aparece no carrinho na hora de pedir.</p>`}
   else msg=`<p>Você já tem um cupom de ${old.v}% do jogo guardado. Use ele no seu próximo pedido!</p>`}
  else msg=`<p>Faltou pouco! Faça 15 pontos pra ganhar um cupom de 5%.</p>`;
  over(`<h3>${sc} ${sc===1?'ponto':'pontos'}</h3>${msg}<div class="row"><button class="btn y" data-g="go">Jogar de novo</button><button class="btn ghost" data-g="${pct?'menu':'club'}">${pct?'Fazer meu pedido':'Ver o Cartão Club'}</button></div>`);
