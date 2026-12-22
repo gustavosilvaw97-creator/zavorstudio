@@ -16,6 +16,7 @@
 --bg:light-dark(#fbf5fa,#1a0818);--card:light-dark(#ffffff,#2a0f27);--ink:light-dark(#2a0927,#f6eaf4);--mut:light-dark(#7a5a75,#c3a7be);--line:light-dark(#ecdcea,#43203f);--tile:light-dark(#f4e7f2,#3a1636)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:120px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip;margin:0}
@@ -88,8 +89,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .item{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:12px;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .item:hover{transform:translateY(-2px);box-shadow:0 8px 24px #3a0f3518}
 .item[disabled]{cursor:default;opacity:.55;transform:none;box-shadow:none}
-.ic{flex:none;width:76px;height:76px;border-radius:14px;background:var(--tile);display:grid;place-items:center}
-.ic svg{width:56px;height:56px}
+.ic{flex:none;width:96px;height:96px;border-radius:16px;background:var(--tile);display:grid;place-items:center;overflow:hidden}
+.ic svg{width:64px;height:64px}
+.ic.ph{background:#fff}
+.ic.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.dh .ic{width:84px;height:84px}
 .it{flex:1}
 .it b{display:block;font-weight:600;font-size:16.5px;line-height:1.25}
 .it span{display:block;color:var(--mut);font-size:14px;line-height:1.35;margin-top:3px}
@@ -125,6 +129,83 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .fab{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));left:auto;box-shadow:0 10px 30px #2a092755;padding:0 20px 0 14px;min-height:56px}
 .fab i{font-style:normal;background:var(--plum);color:#fff;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center;font-size:14px;padding:0 8px}
 .fab[hidden]{display:none}
+
+/* club */
+.club{background:var(--lime);color:var(--plum2)}
+.club h2{color:var(--plum2)}
+.lead2{font-size:18px;margin:8px 0 22px;max-width:40em}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.game,.fid{background:var(--card);color:var(--ink);border-radius:22px;padding:20px}
+.game{display:flex;gap:18px;align-items:center}
+.gimg{width:118px;height:auto;flex:none}
+.game h3,.fid h2,.fid h3.t{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:26px;margin:0 0 6px;color:var(--ink)}
+.game p,.fid>p{margin:0 0 14px;color:var(--mut)}
+.btn.p{background:var(--plum);color:#fff}
+.card{background:var(--plum);color:#fff;border-radius:18px;padding:16px}
+.ch{display:flex;gap:12px;align-items:center}
+.ch img{height:50px;width:auto}
+.ch b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:20px}
+.ch span{color:#f0d6e6;font-size:15px}
+.stamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0 10px}
+.stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed #ffffff55;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;color:#ffffffaa}
+.stamps i.gift{border-color:var(--yel);color:var(--yel)}
+.stamps i.on{background:var(--lime);border:2px solid var(--lime);color:var(--plum2)}
+.cp{margin:0;font-size:14px;color:#f0d6e6}
+.ct{margin:16px 0 6px;font-size:16px}
+.cl{list-style:none;padding:0;margin:0}
+.cl li{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:8px 0}
+.cl span,.mut{color:var(--mut);font-size:14px}
+.cups{display:grid;gap:6px}
+.cup{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:48px}
+.cup input{accent-color:var(--acai);width:20px;height:20px;flex:none}
+.cup small{display:block;color:var(--mut)}
+.tot.desc{color:var(--leaf);font-weight:600}
+.gain{background:var(--tile);border-radius:12px;padding:10px 12px;font-size:14px;margin:12px 0 0}
+.done{text-align:center;padding:10px 0 20px}.done img{width:110px;height:auto}.done h3{margin:8px 0 4px;font-size:20px}.done p{margin:0 0 6px;color:var(--mut)}
+.chips li.hl{background:var(--lime)}.chips li.hl a{color:var(--plum2);font-weight:600;text-decoration:none}
+.gbox{position:relative;background:#400e2b}
+#gc{display:block;width:100%;height:min(62vh,520px);touch-action:none}
+.ghud{position:absolute;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;color:#fff;font-weight:700;font-size:18px;pointer-events:none}
+.gover{position:absolute;inset:0;background:#2a0819e8;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;gap:6px}
+.gover[hidden]{display:none}
+.gover h3{font-family:"Playfair Display",Georgia,serif;font-size:28px;margin:0}
+.gover p{margin:0 0 8px;color:#f0d6e6;max-width:30em}
+.gover b{color:var(--yel)}
+.gover .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+.roda{position:relative;width:min(280px,78vw);margin:14px auto 10px}
+.roda svg.w{width:100%;height:auto;display:block;transition:transform 4.2s cubic-bezier(.12,.75,.12,1)}
+.roda .pin{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:24px solid var(--plum2);z-index:2;filter:drop-shadow(0 2px 2px #0005)}
+.roda .hub{position:absolute;left:50%;top:50%;width:62px;height:62px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px #0003}
+.roda .hub img{width:46px;height:auto}
+.res{min-height:26px;font-weight:600}
+@media(prefers-reduced-motion:reduce){.roda svg.w{transition-duration:.01s}}
+
+.tabs{display:flex;gap:6px;background:var(--tile);border-radius:999px;padding:4px;margin:4px 0 6px}
+.tabs button{flex:1;min-height:40px;border:0;border-radius:999px;background:none;color:var(--ink);font-weight:600;cursor:pointer;font-size:15px}
+.tabs button.on{background:var(--acai);color:#fff}
+.ola{background:var(--tile);border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:15px}
+/* categorias */
+.mh{margin-bottom:18px}.mh h2{color:var(--acai)}.mh p{margin:6px 0 0;color:var(--mut);font-size:17px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-start;padding:16px 16px 15px;border-radius:26px;background:var(--tb);color:var(--tf);text-decoration:none;overflow:hidden;isolation:isolate;transition:transform .2s,box-shadow .2s}
+.tile::before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#ffffff2e;right:-34px;top:-40px;z-index:-1}
+.tile .art{position:relative;align-self:flex-end;width:62%;max-width:150px;aspect-ratio:1;margin:-8px -6px 2px 0;transition:transform .35s}
+.tile .art svg,.banner .art svg{width:100%;height:100%;display:block}
+.tile:hover{transform:translateY(-3px);box-shadow:0 14px 30px #2a081933}
+.tile:hover .art{transform:rotate(-6deg) scale(1.07)}
+.tile b{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:clamp(19px,2.2vw,24px);line-height:1.08}
+.tile span:not(.art){font-size:13.5px;opacity:.88;margin-top:5px;line-height:1.3}
+.tile em{font-style:normal;font-size:12.5px;font-weight:600;margin-top:7px;background:#ffffff3d;border-radius:999px;padding:3px 10px;align-self:flex-start}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:12px;border-radius:22px}.tile .art{width:78%;margin:-6px -4px 0 0}.tile b{font-size:18px}.tile em{font-size:11.5px;padding:2px 8px}}
+.back,.next{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--acai);text-decoration:none}
+.next{display:flex;justify-content:flex-end;margin-top:16px}
+:root:where([data-theme=dark]) :is(.back,.next,.mh h2){color:#e7b9df}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.back,.next,.mh h2){color:#e7b9df}}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--tb);color:var(--tf);border-radius:26px;padding:18px 22px;margin:6px 0 16px;overflow:hidden}
+.banner h2{color:var(--tf);font-size:clamp(28px,4vw,42px)}
+.banner p{margin:6px 0 0;opacity:.9}
+.banner .art{flex:none;width:clamp(96px,16vw,150px);aspect-ratio:1}
 
 /* janelas */
 dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(560px,100vw);max-height:min(92vh,900px);border-radius:24px;overflow:hidden}
@@ -176,14 +257,17 @@ label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
-  <symbol id="i-cup" viewBox="0 0 64 64"><path d="M14 26h36l-4 30a4 4 0 0 1-4 3H22a4 4 0 0 1-4-3z" fill="#5b1a55"/><path d="M16 26h32l-1 7H17z" fill="#7a2a72"/><path d="M13 26q2-14 19-14t19 14z" fill="#4a1346"/><circle cx="24" cy="18" r="4" fill="#f7e39a"/><circle cx="36" cy="16" r="4" fill="#e8384f"/><circle cx="43" cy="21" r="3" fill="#7cc36b"/><path d="M20 30l2 24" stroke="#ffffff55" stroke-width="2.5" stroke-linecap="round"/></symbol>
-  <symbol id="i-bowl" viewBox="0 0 64 64"><path d="M8 32h48a24 20 0 0 1-48 0z" fill="#5b1a55"/><path d="M10 32q4-14 22-14t22 14z" fill="#4a1346"/><circle cx="22" cy="24" r="4" fill="#f7e39a"/><circle cx="33" cy="21" r="4.5" fill="#e8384f"/><circle cx="44" cy="25" r="3.5" fill="#7cc36b"/><path d="M14 38q4 10 12 13" stroke="#ffffff55" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
-  <symbol id="i-boat" viewBox="0 0 64 64"><path d="M4 32h56l-8 14a6 6 0 0 1-5 3H17a6 6 0 0 1-5-3z" fill="#8a5a2b"/><path d="M8 32h48l-2 4H10z" fill="#a8743f"/><path d="M8 32q6-10 24-10t24 10z" fill="#4a1346"/><circle cx="16" cy="27" r="3.5" fill="#f7e39a"/><circle cx="26" cy="24" r="4" fill="#e8384f"/><circle cx="37" cy="24" r="3.5" fill="#7cc36b"/><circle cx="47" cy="27" r="3.5" fill="#f7e39a"/></symbol>
-  <symbol id="i-shake" viewBox="0 0 64 64"><path d="M38 4l-4 18" stroke="#ffcf3a" stroke-width="4" stroke-linecap="round"/><path d="M18 22h28l-4 34a4 4 0 0 1-4 3H26a4 4 0 0 1-4-3z" fill="#b06aa8"/><path d="M16 22q2-10 16-10t16 10z" fill="#fff3e0"/><circle cx="32" cy="12" r="3.5" fill="#e8384f"/><path d="M23 27l2 26" stroke="#ffffff66" stroke-width="2.5" stroke-linecap="round"/></symbol>
-  <symbol id="i-star" viewBox="0 0 64 64"><path d="M14 26h36l-4 30a4 4 0 0 1-4 3H22a4 4 0 0 1-4-3z" fill="#5b1a55"/><path d="M13 26q2-14 19-14t19 14z" fill="#4a1346"/><path d="M32 30l3 6 6.5 1-4.7 4.6 1.1 6.4L32 45l-5.9 3 1.1-6.4L22.5 37l6.5-1z" fill="#ffcf3a"/><circle cx="25" cy="18" r="3.5" fill="#e8384f"/><circle cx="39" cy="18" r="3.5" fill="#e8384f"/></symbol>
-  <symbol id="i-kids" viewBox="0 0 64 64"><path d="M18 30h28l-3 24a4 4 0 0 1-4 3H25a4 4 0 0 1-4-3z" fill="#7a2a72"/><path d="M17 30q2-11 15-11t15 11z" fill="#4a1346"/><circle cx="25" cy="24" r="2" fill="#ffcf3a"/><circle cx="32" cy="22" r="2" fill="#4fb3e8"/><circle cx="38" cy="25" r="2" fill="#e8384f"/><circle cx="29" cy="27" r="2" fill="#7cc36b"/><circle cx="26" cy="42" r="2.4" fill="#fff"/><circle cx="38" cy="42" r="2.4" fill="#fff"/><path d="M27 48q5 4 10 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
-  <symbol id="i-candy" viewBox="0 0 64 64"><path d="M10 22l10 10-10 10z" fill="#e8384f"/><path d="M54 22l-10 10 10 10z" fill="#e8384f"/><rect x="18" y="20" width="28" height="24" rx="12" fill="#ffcf3a"/><path d="M26 22l-4 20M34 22l-4 20M42 24l-3 16" stroke="#f2b705" stroke-width="3"/></symbol>
-  <symbol id="i-can" viewBox="0 0 64 64"><rect x="20" y="10" width="24" height="46" rx="5" fill="#0f7a45"/><rect x="21" y="10" width="22" height="5" rx="2" fill="#cfd8d3"/><rect x="21" y="51" width="22" height="5" rx="2" fill="#cfd8d3"/><rect x="25" y="18" width="4" height="30" rx="2" fill="#ffffff44"/><circle cx="35" cy="33" r="6" fill="#ffcf3a"/></symbol>
+  <clipPath id="cpO"><path d="M34 44h52l-6 62a6 6 0 0 1-6 5H46a6 6 0 0 1-6-5z"/></clipPath>
+  <symbol id="i-ondas" viewBox="0 0 120 120"><ellipse cx="60" cy="113" rx="30" ry="5" fill="#00000030"/><g clip-path="url(#cpO)"><rect x="30" y="40" width="60" height="76" fill="#6b1f5f"/><path d="M30 62q8-6 15 0t15 0 15 0 15 0v9q-8-6-15 0t-15 0-15 0-15 0z" fill="#fbf3e4"/><path d="M30 86q8-6 15 0t15 0 15 0 15 0v9q-8-6-15 0t-15 0-15 0-15 0z" fill="#f7e39a"/><rect x="30" y="40" width="11" height="76" fill="#ffffff26"/></g><path d="M32 46q2-27 28-28 26 1 28 28z" fill="#4a1346"/><path d="M36 41q10-5 12 3t14-1 14 3 10-5" stroke="#fbf3e4" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="48" cy="28" r="7" fill="#f7e39a"/><circle cx="48" cy="28" r="2.5" fill="#e9cf6c"/><path d="M60 26q4-13 14-11 3 10-5 15-7 2-9-4z" fill="#e8384f"/><circle cx="76" cy="33" r="5.5" fill="#97c121"/><circle cx="76" cy="33" r="2" fill="#e9f5c9"/><rect x="31" y="43" width="58" height="5" rx="2.5" fill="#e6cfe0"/></symbol>
+  <symbol id="i-especial" viewBox="0 0 120 120"><ellipse cx="60" cy="113" rx="28" ry="5" fill="#00000030"/><path d="M36 52h48l-6 54a6 6 0 0 1-6 5H48a6 6 0 0 1-6-5z" fill="#5a1540"/><path d="M39.5 70h41l-.9 8H40.4z" fill="#e8384f"/><path d="M41.5 88h37l-.8 7H42.3z" fill="#fbf3e4"/><path d="M38 56h8l5 52h-3a6 6 0 0 1-6-5z" fill="#ffffff22"/><path d="M33 53q-3-11 10-13-4-11 9-14 0-9 8-11 8 2 8 11 13 3 9 14 13 2 10 13z" fill="#fbf3e4"/><path d="M43 41q9 4 17 0M52 28q8 3 16 0" stroke="#e6cfe0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M60 22c-10-6-9-17 0-15 9-2 10 9 0 15z" fill="#e8384f"/><path d="M54 9q6 3 12 0-6-6-12 0z" fill="#5e8a10"/><g fill="#ffe08a"><circle cx="57" cy="13" r="1"/><circle cx="63" cy="14" r="1"/><circle cx="60" cy="18" r="1"/></g><path d="M96 20l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/><path d="M20 38l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/></symbol>
+  <symbol id="i-tigela" viewBox="0 0 120 120"><ellipse cx="60" cy="106" rx="40" ry="6" fill="#00000030"/><path d="M94 14l-18 32" stroke="#fbf3e4" stroke-width="5" stroke-linecap="round"/><ellipse cx="96" cy="11" rx="6.5" ry="9.5" transform="rotate(30 96 11)" fill="#fbf3e4"/><path d="M14 58h92q-4 41-46 43-42-2-46-43z" fill="#fff"/><path d="M14 58h92q-1 8-4 14H18q-3-6-4-14z" fill="#e6cfe0"/><path d="M24 74q7 18 26 23" stroke="#5a15401f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M17 59q4-27 43-29 39 2 43 29z" fill="#4a1346"/><circle cx="38" cy="46" r="13" fill="#5a1540"/><circle cx="61" cy="39" r="14" fill="#5a1540"/><circle cx="83" cy="47" r="12" fill="#5a1540"/><circle cx="48" cy="53" r="7" fill="#f7e39a"/><circle cx="48" cy="53" r="2.5" fill="#e9cf6c"/><circle cx="74" cy="55" r="7" fill="#f7e39a"/><circle cx="74" cy="55" r="2.5" fill="#e9cf6c"/><g fill="#c08a45"><circle cx="31" cy="55" r="2.4"/><circle cx="59" cy="57" r="2.4"/><circle cx="89" cy="56" r="2.4"/><circle cx="64" cy="50" r="2"/><circle cx="40" cy="38" r="2"/></g><circle cx="61" cy="29" r="7.5" fill="#97c121"/><circle cx="61" cy="29" r="3" fill="#e9f5c9"/><path d="M33 40q3-5 8-6" stroke="#ffffff40" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-barca" viewBox="0 0 120 120"><path d="M6 100q12-8 24 0t24 0 24 0 24 0 12-2" stroke="#4fb3e8" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/><path d="M60 40V8" stroke="#fbf3e4" stroke-width="3" stroke-linecap="round"/><path d="M61 9l18 8-18 8z" fill="#ffb81f"/><path d="M4 62h112l-15 26a8 8 0 0 1-7 4H26a8 8 0 0 1-7-4z" fill="#2f0a22"/><path d="M8 62h104l-3 6H11z" fill="#5a1540"/><path d="M28 76h64" stroke="#ffffff26" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="53" r="13" fill="#5a1540"/><circle cx="57" cy="48" r="14" fill="#4a1346"/><circle cx="80" cy="53" r="13" fill="#5a1540"/><path d="M24 50q10 6 20-2t22 2 22-2" stroke="#fbf3e4" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M94 60q2-15 13-11 0 11-13 11z" fill="#e8384f"/><circle cx="17" cy="57" r="8" fill="#97c121"/><circle cx="17" cy="57" r="3.2" fill="#e9f5c9"/><circle cx="68" cy="38" r="6.5" fill="#f7e39a"/><circle cx="68" cy="38" r="2.2" fill="#e9cf6c"/></symbol>
+  <symbol id="i-batidos" viewBox="0 0 120 120"><ellipse cx="60" cy="113" rx="24" ry="5" fill="#00000030"/><path d="M67 4l-9 42" stroke="#97c121" stroke-width="5.5" stroke-linecap="round"/><path d="M38 36h44l-5 71a5 5 0 0 1-5 4H48a5 5 0 0 1-5-4z" fill="#ffffff55" stroke="#fff" stroke-width="2"/><path d="M40 50h40l-4 56a5 5 0 0 1-5 4H49a5 5 0 0 1-5-4z" fill="#8a2c6e"/><path d="M40 50h40l-.6 7H40.6z" fill="#b25a95"/><g fill="#e6cfe0"><circle cx="46" cy="48" r="5"/><circle cx="55" cy="46" r="6"/><circle cx="66" cy="47" r="6"/><circle cx="75" cy="49" r="5"/></g><path d="M45 58l3 46" stroke="#ffffff55" stroke-width="4" stroke-linecap="round"/><circle cx="83" cy="38" r="10" fill="#ffb81f"/><circle cx="83" cy="38" r="6.5" fill="#ffd36b"/><path d="M83 31.5v13M76.5 38h13" stroke="#ffb81f" stroke-width="1.5"/></symbol>
+  <symbol id="i-kids" viewBox="0 0 120 120"><ellipse cx="56" cy="112" rx="26" ry="5" fill="#00000030"/><path d="M93 70q-5 14 0 32" stroke="#fbf3e4" stroke-width="1.6" fill="none"/><ellipse cx="93" cy="53" rx="14" ry="17" fill="#4fb3e8"/><path d="M88 44q2-5 7-5" stroke="#ffffff99" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M91 69h4l-2 4z" fill="#4fb3e8"/><path d="M32 58h48l-5 46a5 5 0 0 1-5 4H42a5 5 0 0 1-5-4z" fill="#b06aa8"/><path d="M34 60h7l4 46h-3a5 5 0 0 1-5-4z" fill="#ffffff22"/><path d="M30 59q2-23 26-23 24 0 26 23z" fill="#e6cfe0"/><g stroke-width="3" stroke-linecap="round"><path d="M40 49l4-2" stroke="#ffb81f"/><path d="M52 43l3 3" stroke="#4fb3e8"/><path d="M64 47l4-1" stroke="#e8384f"/><path d="M58 53l2 3" stroke="#97c121"/><path d="M46 55l3 1" stroke="#e8384f"/><path d="M71 54l2-3" stroke="#ffb81f"/></g><circle cx="48" cy="77" r="3.2" fill="#2f0a22"/><circle cx="64" cy="77" r="3.2" fill="#2f0a22"/><path d="M48 87q8 7 16 0" stroke="#2f0a22" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="42" cy="84" r="3.6" fill="#ff8fb0" opacity=".75"/><circle cx="70" cy="84" r="3.6" fill="#ff8fb0" opacity=".75"/><path d="M47 37l9-27 9 27z" fill="#ffb81f"/><path d="M50 29h12M53 21h6" stroke="#e8384f" stroke-width="3"/><circle cx="56" cy="9" r="4.5" fill="#e8384f"/></symbol>
+  <symbol id="i-cremes" viewBox="0 0 120 120"><ellipse cx="60" cy="109" rx="34" ry="5" fill="#00000030"/><path d="M86 26l-15 30" stroke="#ffb81f" stroke-width="5" stroke-linecap="round"/><ellipse cx="89" cy="20" rx="6.5" ry="9.5" transform="rotate(28 89 20)" fill="#ffb81f"/><path d="M28 62h64l-6 39a6 6 0 0 1-6 5H40a6 6 0 0 1-6-5z" fill="#fff"/><path d="M28 62h64l-1.5 10h-61z" fill="#e6cfe0"/><rect x="44" y="79" width="32" height="16" rx="8" fill="#5a1540"/><path d="M68 83q6-4 8 2-6 2-8-2z" fill="#97c121"/><path d="M26 63q0-13 14-13 0-12 20-12 20 0 20 12 14 0 14 13z" fill="#c792c0"/><path d="M40 51q20 6 40 0M49 41q11 4 22 0" stroke="#e6cfe0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M53 39q7-16 14 0z" fill="#c792c0"/><path d="M34 66l3 34" stroke="#5a15401a" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="i-milk" viewBox="0 0 120 120"><ellipse cx="60" cy="113" rx="22" ry="5" fill="#00000030"/><path d="M71 4l-9 42" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M71 4l-9 42" stroke="#e8384f" stroke-width="6" stroke-dasharray="5 5"/><path d="M48 112h24l-5-11H53z" fill="#e6cfe0"/><rect x="57" y="88" width="6" height="15" fill="#e6cfe0"/><path d="M35 44h50l-6 37q-2 11-19 11t-19-11z" fill="#c792c0"/><path d="M36 46h48l-1 6H37z" fill="#ffffff55"/><path d="M42 54l3 26" stroke="#ffffff88" stroke-width="4" stroke-linecap="round"/><path d="M33 47q-3-11 10-11 0-11 17-11 17 0 17 11 13 0 10 11z" fill="#fbf3e4"/><path d="M44 36q8 3 16 0" stroke="#e6cfe0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M60 17q2-9 9-11" stroke="#5e8a10" stroke-width="2.2" fill="none"/><circle cx="59" cy="23" r="7.5" fill="#e8384f"/><circle cx="56.5" cy="20.5" r="2.2" fill="#ffffffaa"/></symbol>
+  <symbol id="i-gulo" viewBox="0 0 120 120"><ellipse cx="60" cy="109" rx="40" ry="5" fill="#00000030"/><path d="M82 106V56" stroke="#fbf3e4" stroke-width="4.5" stroke-linecap="round"/><circle cx="82" cy="40" r="21" fill="#e8384f"/><path d="M82 40m-13 0a13 13 0 1 1 13 13 8 8 0 1 1-8-8 4 4 0 1 1 4 4" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M12 70l15 13-15 13z" fill="#97c121"/><path d="M66 70l-15 13 15 13z" fill="#97c121"/><rect x="23" y="68" width="32" height="30" rx="15" fill="#ffb81f"/><path d="M32 70l-4 26M41 69l-4 28M50 72l-3 22" stroke="#f59f0b" stroke-width="3"/><path d="M28 74q3-3 7-4" stroke="#ffffffaa" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#fff"><circle cx="20" cy="40" r="2.5"/><circle cx="48" cy="30" r="2"/><circle cx="36" cy="52" r="1.8"/></g></symbol>
+  <symbol id="i-bebidas" viewBox="0 0 120 120"><ellipse cx="60" cy="111" rx="40" ry="5" fill="#00000030"/><path d="M74 20h12v12q10 6 10 18v52a6 6 0 0 1-6 6H70a6 6 0 0 1-6-6V50q0-12 10-18z" fill="#cde9f7"/><rect x="73" y="13" width="14" height="9" rx="2" fill="#4fb3e8"/><rect x="64" y="62" width="32" height="20" fill="#4fb3e8"/><path d="M70 66h20" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M70 42v60" stroke="#ffffffaa" stroke-width="3" stroke-linecap="round"/><rect x="20" y="40" width="36" height="68" rx="7" fill="#e8384f"/><rect x="22" y="37" width="32" height="7" rx="3.5" fill="#d9d9df"/><rect x="22" y="104" width="32" height="6" rx="3" fill="#d9d9df"/><rect x="20" y="62" width="36" height="16" fill="#fff"/><circle cx="38" cy="70" r="5" fill="#97c121"/><path d="M28 48v52" stroke="#ffffff40" stroke-width="5" stroke-linecap="round"/></symbol>
  </defs>
 </svg>
 
@@ -216,7 +300,8 @@ label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
      <li><b>Entrega grátis</b> em todas as regiões</li>
      <li>Sem pedido mínimo</li>
      <li>Atendimento até 23h59</li>
-     <li>Itapuranga-GO</li>
+     <li class="hl"><a href="#club">Cadastre e ganhe R$ 2,50</a></li>
+     <li><a href="#club" style="color:inherit;text-decoration:none">Jogue e ganhe desconto</a></li>
     </ul>
    </div>
    <div class="stage">
@@ -233,7 +318,25 @@ label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
 
 <nav class="cats band" style="padding-block:10px" aria-label="Categorias"><div class="wrap" id="catnav"></div></nav>
 
-<main class="band" id="cardapio"><div class="wrap" id="menu"></div></main>
+<main class="band" id="cardapio" style="scroll-margin-top:64px"><div class="wrap" id="menu"></div></main>
+
+<section class="club band" id="club">
+ <div class="wrap">
+  <h2>Club da Arara</h2>
+  <p class="lead2">Jogue, junte carimbos e ganhe desconto no seu açaí.</p>
+  <div class="cgrid">
+   <div class="game">
+    <img class="gimg" src="arara.webp" alt="" width="648" height="815">
+    <div>
+     <h3>Jogo da Arara</h3>
+     <p>Pegue os açaís que caem em 30 segundos. Fez 15 pontos, ganha cupom de 5%. Fez 30, ganha 10%.</p>
+     <button class="btn p" id="openGame">Jogar agora</button>
+    </div>
+   </div>
+   <div class="fid" id="fid"></div>
+  </div>
+ </div>
+</section>
 
 <section class="info band">
  <div class="wrap">
@@ -254,6 +357,9 @@ label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
    <div><b>Pedido pronto no WhatsApp</b><span>O cliente monta o açaí, escolhe os acompanhamentos e o pedido chega organizado, com endereço e pagamento.</span></div>
    <div><b>Sua marca, seu endereço</b><span>Um link com o nome do Açaí Club pra colocar na bio do Instagram, no cartão e na embalagem.</span></div>
    <div><b>Feito pro celular</b><span>Rápido, bonito e fácil de usar na tela do telefone, que é onde seus clientes pedem.</span></div>
+   <div><b>Jogo da Arara</b><span>Um joguinho com o mascote que dá cupom de desconto e faz o cliente voltar pro site.</span></div>
+   <div><b>Roleta premiada</b><span>A cada pedido o cliente gira uma roletinha e ganha cupom pra próxima compra.</span></div>
+   <div><b>Cartão fidelidade</b><span>O cliente digita o WhatsApp e o site puxa nome e endereços salvos. R$ 2,50 off na 1ª compra, R$ 2,99 na 2ª e carimbo a cada açaí (5 dão 10%, 10 dão um açaí grátis).</span></div>
    <div><b>Cardápio sempre em dia</b><span>Preços, novidades, combos e itens esgotados atualizados sempre que precisar.</span></div>
   </div>
   <div class="pacts">
@@ -278,7 +384,12 @@ label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
 <dialog id="dCart"><div class="dl">
  <div class="dh"><div><h3>Seu pedido</h3><p>Entrega grátis em todas as regiões</p></div><button class="x" data-close aria-label="Fechar">×</button></div>
  <div class="db" id="cBody"></div>
- <div class="df"><a class="btn y" id="cSend" href="#">Enviar pedido pelo WhatsApp</a></div>
+ <div class="df"><a class="btn y" id="cSend" href="#" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a></div>
+</div></dialog>
+
+<dialog id="dGame"><div class="dl">
+ <div class="dh"><div><h3>Jogo da Arara</h3><p>Açaí vale 2, fruta vale 1, pedra tira 3.</p></div><button class="x" data-close aria-label="Fechar">×</button></div>
+ <div class="gbox"><canvas id="gc" aria-label="Jogo: mova a arara para pegar os açaís"></canvas><div class="ghud"><span id="gScore">0 pontos</span><span id="gTime">30s</span></div><div class="gover" id="gOver"></div></div>
 </div></dialog>
 
 <script>
@@ -311,18 +422,25 @@ const CATS=[
  {id:'bebidas',name:'Bebidas',icon:'can',items:[['Água sem gás 500ml',3],['Água com gás',4],['Coca-Cola lata 350ml',5],['Coca-Cola Zero 350ml',5],['Sukita laranja lata 350ml',5],['Guaraná lata 350ml',5],['H2O 500ml',6],['Energético Extra Power 270ml',7],['Energético Extra Power 473ml',12],['Energético Monster 473ml',12],['Schweppes lata 350ml',5,'',1],['Red Bull 250ml',12,'',1]]}
 ];
 const svg=n=>`<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
+{let n=0;CATS.forEach(c=>{if(c.id!=='gulo')c.items.forEach(it=>{it.img='img/p'+(n++)+'.webp'})})}
+const pic=(c,it)=>it.img?`<img src="${it.img}" alt="" loading="lazy" width="240" height="240">`:svg(c.icon);
 
 // menu
 const $=id=>document.getElementById(id);
-$('catnav').innerHTML=CATS.map(c=>`<a href="#${c.id}" data-c="${c.id}">${esc(c.name)}</a>`).join('');
-$('menu').innerHTML=CATS.map(c=>`<section class="sec" id="${c.id}"><div class="sh"><h2>${esc(c.name)}</h2>${c.note?`<small>${esc(c.note)}</small>`:''}</div><div class="grid">${
- c.items.map((it,i)=>`<button class="item" data-c="${c.id}" data-i="${i}" ${it[3]?'disabled':''}><span class="ic">${svg(c.icon)}</span><span class="it"><b>${esc(it[0])}</b>${it[2]?`<span>${esc(it[2])}</span>`:''}<em>${brl(it[1])}</em>${it[3]?'<i class="so">Esgotado</i>':''}</span><span class="plus" aria-hidden="true">+</span></button>`).join('')
-}</div></section>`).join('');
-
-// categoria ativa
-const links=[...document.querySelectorAll('#catnav a')];
-const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.c===e.target.id));const a=links.find(a=>a.dataset.c===e.target.id);a&&a.scrollIntoView({block:'nearest',inline:'center'})}},{rootMargin:'-130px 0px -60% 0px'});
-CATS.forEach(c=>spy.observe($(c.id)));
+CATS.forEach(c=>c.icon=c.id);
+const COR={ondas:['#5a1540','#fff'],especial:['#ffb81f','#2a0819'],tigela:['#97c121','#2a0819'],barca:['#e6cfe0','#2a0819'],batidos:['#2f0a22','#fff'],kids:['#ffb81f','#2a0819'],cremes:['#e6cfe0','#2a0819'],milk:['#97c121','#2a0819'],gulo:['#5a1540','#fff'],bebidas:['#e6cfe0','#2a0819']};
+const opc=n=>n+(n>1?' opções':' opção');
+$('catnav').innerHTML='<a href="#cardapio" data-c="">Todas</a>'+CATS.map(c=>`<a href="#${c.id}" data-c="${c.id}">${esc(c.name)}</a>`).join('')+'<a href="#club" data-c="x">Club da Arara</a>';
+function tiles(){return `<div class="mh"><h2>Cardápio</h2><p>Escolha uma categoria pra ver as opções</p></div><div class="tiles">${CATS.map(c=>{const [bg,fg]=COR[c.id];return `<a class="tile" href="#${c.id}" style="--tb:${bg};--tf:${fg}"><span class="art">${svg(c.id)}</span><b>${esc(c.name)}</b><span>${opc(c.items.length)} · a partir de ${brl(Math.min(...c.items.map(i=>i[1])))}</span>${c.note?`<em>${esc(c.note)}</em>`:''}</a>`}).join('')}</div>`}
+function catView(c){const i=CATS.indexOf(c),nx=CATS[(i+1)%CATS.length],[bg,fg]=COR[c.id];
+ return `<a class="back" href="#cardapio">← Todas as categorias</a><div class="banner" id="${c.id}" style="--tb:${bg};--tf:${fg}"><div><h2>${esc(c.name)}</h2><p>${c.note?esc(c.note)+' · ':''}${opc(c.items.length)}</p></div><span class="art">${svg(c.id)}</span></div><div class="grid">${
+ c.items.map((it,i)=>`<button class="item" data-c="${c.id}" data-i="${i}" ${it[3]?'disabled':''}><span class="ic${it.img?' ph':''}">${pic(c,it)}</span><span class="it"><b>${esc(it[0])}</b>${it[2]?`<span>${esc(it[2])}</span>`:''}<em>${brl(it[1])}</em>${it[3]?'<i class="so">Esgotado</i>':''}</span><span class="plus" aria-hidden="true">+</span></button>`).join('')
+ }</div><a class="next" href="#${nx.id}">Próxima: ${esc(nx.name)} →</a>`}
+function route(rolar){const h=location.hash.slice(1),c=CATS.find(x=>x.id===h);$('menu').innerHTML=c?catView(c):tiles();
+ document.querySelectorAll('#catnav a').forEach(a=>a.classList.toggle('on',a.dataset.c===(c?c.id:'')));
+ const on=document.querySelector('#catnav a.on');if(on){const w=$('catnav');w.scrollTo({left:Math.max(0,on.getBoundingClientRect().left-w.getBoundingClientRect().left+w.scrollLeft-16)})}
+ if(rolar&&c)$('cardapio').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+addEventListener('hashchange',()=>route(true));route(false);
 
 // carrinho
 let cart=[];
@@ -346,7 +464,7 @@ function openProd(cid,i){
  const c=CATS.find(x=>x.id===cid),it=c.items[i];
  const free=it[4]||c.free||0;
  cur={c,it,free};qty=1;$('qN').textContent=1;
- $('pIc').innerHTML=svg(c.icon);$('pName').textContent=it[0];$('pDesc').textContent=it[2]||c.note||'';
+ $('pIc').className='ic'+(it.img?' ph':'');$('pIc').innerHTML=pic(c,it);$('pName').textContent=it[0];$('pDesc').textContent=it[2]||c.note||'';
  let h='';
  if(c.base)h+=`<div class="grp"><div class="gh"><div><b>Escolha a base</b><small>Obrigatório</small></div><span class="tag" data-t="base">0 / 1</span></div>${c.base.map(b=>`<label class="op"><input type="radio" name="base" value="${esc(b)}"><span>${esc(b)}</span></label>`).join('')}</div>`;
  if(free)h+=`<div class="grp" data-g="free" data-max="${free}"><div class="gh"><div><b>Acompanhamentos grátis</b><small>Escolha ${free}</small></div><span class="tag" data-t="free">0 / ${free}</span></div>${FREE.map(f=>`<label class="op${f[1]?' off':''}"><input type="checkbox" value="${esc(f[0])}" ${f[1]?'disabled':''}><span>${esc(f[0])}</span>${f[1]?'<em>Esgotado</em>':''}</label>`).join('')}</div>`;
@@ -381,52 +499,213 @@ $('pAdd').onclick=()=>{
  if(c.base&&!p.base)err='Escolha se é açaí ou cupuaçu.';
  else if(free&&p.free.length<free)err=`Escolha ${free} acompanhamentos grátis (faltam ${free-p.free.length}).`;
  if(err){const e=$('pErr');e.textContent=err;e.hidden=false;e.scrollIntoView({block:'nearest'});return}
- cart.push({name:it[0],price:it[1],base:p.base||'',free:p.free,extras:p.extras,obs:$('pObs').value.trim(),q:qty});
+ cart.push({cat:c.id,name:it[0],price:it[1],base:p.base||'',free:p.free,extras:p.extras,obs:$('pObs').value.trim(),q:qty});
  save();fab();dP.close();toast(it[0]+' adicionado');
 };
 
-// pedido
+// pedido + cadastro pelo WhatsApp
 const dC=$('dCart');
-let form={nome:'',rua:'',bairro:'',ref:'',pag:'',troco:''};
+const ACAI=new Set(['ondas','especial','tigela','barca','batidos','kids','cremes','milk']);
+const dg=t=>String(t||'').replace(/\D/g,'');
+let contas={},atual='',guest={cupons:[]};
+try{contas=JSON.parse(localStorage.getItem('acaiclub-contas')||'{}')||{}}catch(e){}
+try{atual=localStorage.getItem('acaiclub-atual')||''}catch(e){}
+try{Object.assign(guest,JSON.parse(localStorage.getItem('acaiclub-guest')||'{}'))}catch(e){}
+if(!contas[atual])atual='';
+let club=contas[atual]||guest;
+function saveClub(){try{localStorage.setItem('acaiclub-contas',JSON.stringify(contas));localStorage.setItem('acaiclub-atual',atual);localStorage.setItem('acaiclub-guest',JSON.stringify(guest))}catch(e){}}
+const mkCup=(nome,cod,tipo,v,jogo)=>({id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nome,cod:cod+'-'+Math.random().toString(36).slice(2,6).toUpperCase(),tipo,v,jogo:!!jogo});
+function addCup(...a){club.cupons.push(mkCup(...a))}
+function entrar(d){const a=contas[d];if(!a)return false;if(atual!==d){a.cupons.push(...guest.cupons);guest.cupons=[];atual=d;club=a;cupSel='';saveClub();renderClub()}return true}
+function sair(){atual='';club=guest;cupSel='';form.tel='';saveClub();renderClub()}
+function cadastrar(nome,tel,end,usouBoas){const a={nome,tel,enderecos:end&&end.rua?[end]:[],selos:0,total:0,pedidos:0,cupons:[...guest.cupons],boas:1};guest.cupons=[];if(!usouBoas)a.cupons.push(mkCup('R$ 2,50 de desconto na 1ª compra','BEMVINDO','val',2.5));contas[dg(tel)]=a;atual=dg(tel);club=a;saveClub();renderClub();return a}
+
+let form={tel:'',nome:'',rua:'',bairro:'',ref:'',pag:'',troco:'',end:'0',cad:true};
 try{Object.assign(form,JSON.parse(localStorage.getItem('acaiclub-dados')||'{}'))}catch(e){}
-$('fab').onclick=()=>{renderCart();dC.showModal()};
+let cupSel='';
+const curCup=()=>club.cupons.find(c=>c.id===cupSel);
+const selosDo=()=>cart.filter(l=>ACAI.has(l.cat)).reduce((s,l)=>s+l.q,0);
+const modo=()=>{const d=dg(form.tel);return d.length<10?'':contas[d]?'conta':'novo'};
+const cadNovo=()=>modo()==='novo'&&form.cad;
+function disc(){const s=total();if(cadNovo())return Math.min(s,2.5);const c=curCup();if(!c)return 0;return Math.min(s,c.tipo==='pct'?Math.round(s*c.v)/100:c.v)}
+function autoCup(){if(!curCup()){const a=club.cupons.find(c=>/^(BEMVINDO|SEGUNDA)/.test(c.cod));cupSel=a?a.id:''}}
+function cupHtml(){if(cadNovo()||!club.cupons.length)return '';return `<label class="f">Seus cupons</label><div class="cups"><label class="cup"><input type="radio" name="cup" value="" ${cupSel?'':'checked'}><span>Não usar agora</span></label>${club.cupons.map(c=>`<label class="cup"><input type="radio" name="cup" value="${esc(c.id)}" ${cupSel===c.id?'checked':''}><span><b>${esc(c.nome)}</b><small>${esc(c.cod)}</small></span></label>`).join('')}</div>`}
+function totsHtml(){const d=disc(),n=selosDo(),w=n>1?'carimbos':'carimbo',m=modo();return `<div class="tot"><span>Subtotal</span><span>${brl(total())}</span></div>${d?`<div class="tot desc"><span>${cadNovo()?'Desconto do cadastro':'Desconto'}</span><span>− ${brl(d)}</span></div>`:''}<div class="tot"><span>Entrega</span><span>Grátis</span></div><div class="tot big"><span>Total</span><span>${brl(total()-d)}</span></div>${n&&(m==='conta'||cadNovo())?`<p class="gain">Com esse pedido você ganha ${n} ${w} no Cartão Club.</p>`:''}`}
+const endFields=()=>`<label class="f" for="fRua">Rua e número</label><input type="text" id="fRua" autocomplete="street-address" value="${esc(form.rua)}"><label class="f" for="fBairro">Bairro</label><input type="text" id="fBairro" value="${esc(form.bairro)}"><label class="f" for="fRef">Ponto de referência</label><input type="text" id="fRef" value="${esc(form.ref)}">`;
+function whoHtml(){
+ const m=modo();
+ if(m==='conta'){const a=contas[dg(form.tel)];if(!a.enderecos.length)form.end='novo';else if(form.end!=='novo'&&!a.enderecos[+form.end])form.end='0';
+  return `<p class="ola">Olá, <b>${esc(a.nome)}</b>! Puxamos seus dados pelo número.</p><label class="f">Entregar em</label><div class="cups">${a.enderecos.map((e,i)=>`<label class="cup"><input type="radio" name="end" value="${i}" ${form.end===String(i)?'checked':''}><span><b>${esc(e.rua)}</b><small>${esc(e.bairro)}${e.ref?' · '+esc(e.ref):''}</small></span></label>`).join('')}<label class="cup"><input type="radio" name="end" value="novo" ${form.end==='novo'?'checked':''}><span><b>Outro endereço</b><small>Fica salvo pro próximo pedido</small></span></label></div>${form.end==='novo'?endFields():''}`}
+ if(m==='novo')return `<p class="ola">Primeira vez por aqui? Faça seu cadastro e ganhe <b>R$ 2,50 de desconto</b> nesse pedido.</p><label class="f" for="fNome">Nome completo</label><input type="text" id="fNome" autocomplete="name" value="${esc(form.nome)}">${endFields()}<label class="cup" style="margin-top:12px"><input type="checkbox" id="fCad" ${form.cad?'checked':''}><span><b>Criar meu Cartão Club com esses dados</b><small>R$ 2,50 de desconto agora e R$ 2,99 na próxima compra</small></span></label>`;
+ return '<p class="mut" style="margin:8px 0 0">Digite seu WhatsApp com DDD. Se você já tem cadastro, puxamos seu nome e seus endereços.</p>';
+}
+function dados(){const m=modo();if(m==='conta'){const a=contas[dg(form.tel)];const e=form.end==='novo'?{rua:form.rua,bairro:form.bairro,ref:form.ref}:(a.enderecos[+form.end]||{});return{nome:a.nome,rua:e.rua||'',bairro:e.bairro||'',ref:e.ref||''}}return{nome:form.nome,rua:form.rua,bairro:form.bairro,ref:form.ref}}
+
+$('fab').onclick=()=>{if(atual&&!form.tel)form.tel=club.tel;autoCup();renderCart();dC.showModal()};
+let whoKey='';
 function renderCart(){
  if(!cart.length){$('cBody').innerHTML='<p class="empty">Seu pedido está vazio.<br>Escolha um açaí no cardápio.</p>';$('cSend').hidden=true;return}
  $('cSend').hidden=false;
  const det=l=>[l.base&&'Base: '+l.base,l.free.length&&'Grátis: '+l.free.join(', '),l.extras.length&&'Adicionais: '+l.extras.map(x=>x[0]).join(', '),l.obs&&'Obs.: '+l.obs].filter(Boolean);
- $('cBody').innerHTML=cart.map((l,i)=>`<div class="line"><div class="t"><b>${l.q}× ${esc(l.name)}</b>${det(l).map(d=>`<small>${esc(d)}</small>`).join('')}<button class="rm" data-rm="${i}">Remover</button></div><span class="p">${brl(lineTotal(l))}</span></div>`).join('')+
- `<div class="tot"><span>Subtotal</span><span>${brl(total())}</span></div><div class="tot"><span>Entrega</span><span>Grátis</span></div><div class="tot big"><span>Total</span><span>${brl(total())}</span></div>
- <label class="f" for="fNome">Seu nome</label><input type="text" id="fNome" autocomplete="name" value="${esc(form.nome)}">
- <label class="f" for="fRua">Rua e número</label><input type="text" id="fRua" autocomplete="street-address" value="${esc(form.rua)}">
- <label class="f" for="fBairro">Bairro</label><input type="text" id="fBairro" value="${esc(form.bairro)}">
- <label class="f" for="fRef">Ponto de referência</label><input type="text" id="fRef" value="${esc(form.ref)}">
+ const d=dg(form.tel);if(contas[d]&&atual!==d){entrar(d);autoCup()}
+ whoKey=keyWho();
+ $('cBody').innerHTML=cart.map((l,i)=>`<div class="line"><div class="t"><b>${l.q}× ${esc(l.name)}</b>${det(l).map(x=>`<small>${esc(x)}</small>`).join('')}<button class="rm" data-rm="${i}">Remover</button></div><span class="p">${brl(lineTotal(l))}</span></div>`).join('')+
+ `<label class="f" for="fTel">Seu WhatsApp</label><input type="tel" id="fTel" inputmode="tel" autocomplete="tel" placeholder="(62) 9 0000-0000" value="${esc(form.tel)}">
+ <div id="who">${whoHtml()}</div><div id="cupsBox">${cupHtml()}</div><div id="tots">${totsHtml()}</div>
  <label class="f">Pagamento na entrega</label><div class="pay"><label><input type="radio" name="pag" value="Dinheiro" ${form.pag==='Dinheiro'?'checked':''}>Dinheiro</label><label><input type="radio" name="pag" value="Cartão" ${form.pag==='Cartão'?'checked':''}>Cartão</label></div>
  <div id="trocoBox" ${form.pag==='Dinheiro'?'':'hidden'}><label class="f" for="fTroco">Troco para quanto?</label><input type="text" id="fTroco" inputmode="decimal" placeholder="Ex.: 50" value="${esc(form.troco)}"></div>
  <p class="err" id="cErr" hidden></p>`;
  link();
 }
+const keyWho=()=>{const m=modo();return m+(m==='conta'?dg(form.tel)+form.end:'')};
+function refresh(){const k=keyWho();if(k!==whoKey){whoKey=k;$('who').innerHTML=whoHtml()}$('cupsBox').innerHTML=cupHtml();$('tots').innerHTML=totsHtml()}
 function readForm(){
- const v=id=>($(id)?.value||'').trim();
- form={nome:v('fNome'),rua:v('fRua'),bairro:v('fBairro'),ref:v('fRef'),pag:(document.querySelector('input[name=pag]:checked')||{}).value||'',troco:v('fTroco')};
+ const v=id=>{const el=$(id);return el?el.value.trim():null};
+ for(const [k,id] of [['tel','fTel'],['nome','fNome'],['rua','fRua'],['bairro','fBairro'],['ref','fRef'],['troco','fTroco']]){const x=v(id);if(x!==null)form[k]=x}
+ const e=document.querySelector('#cBody input[name=end]:checked');if(e)form.end=e.value;
+ const c=$('fCad');if(c)form.cad=c.checked;
+ const p=document.querySelector('#cBody input[name=pag]:checked');if(p)form.pag=p.value;
  try{localStorage.setItem('acaiclub-dados',JSON.stringify(form))}catch(e){}
 }
 function msg(){
- const L=['*Novo pedido pelo site* 💜',''];
+ const L=['*Novo pedido pelo site* 💜',''],D=dados(),m=modo();
  cart.forEach(l=>{L.push(`*${l.q}x ${l.name}* — ${brl(lineTotal(l))}`);if(l.base)L.push('   Base: '+l.base);if(l.free.length)L.push('   Grátis: '+l.free.join(', '));if(l.extras.length)L.push('   Adicionais: '+l.extras.map(x=>x[0]+' ('+brl(x[1])+')').join(', '));if(l.obs)L.push('   Obs.: '+l.obs)});
- L.push('',`*Total: ${brl(total())}* (entrega grátis)`,'',`Nome: ${form.nome}`,`Endereço: ${form.rua} — ${form.bairro}`);
- if(form.ref)L.push('Referência: '+form.ref);
+ const cp=curCup(),d=disc();L.push('');
+ if(cadNovo())L.push(`Cupom: BEMVINDO — cadastro novo (− ${brl(d)})`);else if(cp)L.push(`Cupom: ${cp.cod} — ${cp.nome} (− ${brl(d)})`);
+ L.push(`*Total: ${brl(total()-d)}* (entrega grátis)`,'',`Nome: ${D.nome}`,`WhatsApp: ${form.tel}`,`Endereço: ${D.rua} — ${D.bairro}`);
+ if(D.ref)L.push('Referência: '+D.ref);
  L.push('Pagamento: '+form.pag+(form.pag==='Dinheiro'&&form.troco?' (troco para R$ '+form.troco+')':''));
+ if(m==='conta')L.push('Cartão Club: cliente cadastrado');else if(cadNovo())L.push('Cartão Club: cadastro novo');
  return L.join('\n');
 }
 function link(){readForm();$('cSend').href='https://wa.me/'+LOJA+'?text='+encodeURIComponent(msg())}
-$('cBody').addEventListener('input',link);
-$('cBody').addEventListener('change',()=>{link();const t=$('trocoBox');if(t)t.hidden=form.pag!=='Dinheiro'});
+$('cBody').addEventListener('input',e=>{readForm();if(e.target.id==='fTel'){const d=dg(form.tel);if(contas[d]&&atual!==d){entrar(d);autoCup()}refresh()}else if(e.target.id!=='fCad'&&e.target.type!=='radio')$('tots').innerHTML=totsHtml();link()});
+$('cBody').addEventListener('change',e=>{readForm();if(e.target.name==='cup')cupSel=e.target.value;if(e.target.name==='end'||e.target.id==='fCad'||e.target.name==='cup')refresh();const t=$('trocoBox');if(t)t.hidden=form.pag!=='Dinheiro';link()});
 $('cBody').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r){cart.splice(+r.dataset.rm,1);save();fab();renderCart()}});
 $('cSend').addEventListener('click',e=>{
- link();
- const miss=[!form.nome&&'seu nome',!form.rua&&'rua e número',!form.bairro&&'bairro',!form.pag&&'forma de pagamento'].filter(Boolean);
- if(miss.length){e.preventDefault();const er=$('cErr');er.textContent='Falta preencher: '+miss.join(', ')+'.';er.hidden=false;er.scrollIntoView({block:'nearest'})}
+ link();const m=modo(),D=dados();
+ const miss=[!m&&'seu WhatsApp com DDD',m&&!D.nome&&'nome completo',m==='novo'&&D.nome&&D.nome.split(/\s+/).length<2&&'nome completo (nome e sobrenome)',m&&!D.rua&&'rua e número',m&&!D.bairro&&'bairro',!form.pag&&'forma de pagamento'].filter(Boolean);
+ if(miss.length){e.preventDefault();const er=$('cErr');er.textContent='Falta preencher: '+miss.join(', ')+'.';er.hidden=false;er.scrollIntoView({block:'nearest'});return}
+ setTimeout(afterSend,80);
 });
+function afterSend(){
+ const n=selosDo(),m=modo(),D=dados(),usouCad=cadNovo();let ganhou=[],novo=false;
+ if(usouCad){cadastrar(D.nome,form.tel,{rua:D.rua,bairro:D.bairro,ref:D.ref},true);novo=true;form.end='0'}
+ else{if(cupSel){club.cupons=club.cupons.filter(c=>c.id!==cupSel)}
+  if(m==='conta'&&form.end==='novo'&&D.rua){club.enderecos.push({rua:D.rua,bairro:D.bairro,ref:D.ref});form.end=String(club.enderecos.length-1)}}
+ cupSel='';
+ const logado=!!atual&&(m==='conta'||usouCad);
+ if(logado){club.pedidos=(club.pedidos||0)+1;if(club.pedidos===1){addCup('R$ 2,99 de desconto na 2ª compra','SEGUNDA','val',2.99);ganhou.push('R$ 2,99 de desconto pra sua segunda compra')}
+  if(n){const a=club.selos;club.selos+=n;club.total+=n;for(let k=a+1;k<=club.selos;k++){if(k%10===5){addCup('10% de desconto','CLUB10','pct',10);ganhou.push('cupom de 10%')}if(k%10===0){addCup('Açaí 300ml grátis','CLUBFREE','val',22);ganhou.push('um açaí 300ml grátis')}}}}
+ form.rua=form.bairro=form.ref='';readFormSafe();
+ saveClub();cart=[];save();fab();renderClub();
+ $('cBody').innerHTML=`<div class="done"><img src="arara.webp" alt="" width="648" height="815"><h3>Seu pedido abriu no WhatsApp</h3><p>Agora é só tocar em enviar lá na conversa com o Açaí Club.</p>${novo?'<p><b>Cartão Club criado!</b> Da próxima vez é só digitar seu número.</p>':''}${logado&&n?`<p><b>+${n} ${n>1?'carimbos':'carimbo'}</b> no seu Cartão Club.</p>`:''}${ganhou.length?`<p><b>Você ganhou ${ganhou.join(' e ')}!</b> Já está nos seus cupons.</p>`:''}</div>`;
+ $('cSend').hidden=true;
+ $('cBody').querySelector('.done').insertAdjacentHTML('beforeend',rodaHtml());
+}
+function readFormSafe(){try{localStorage.setItem('acaiclub-dados',JSON.stringify(form))}catch(e){}}
+
+// cartao club na pagina
+let aba='cad';
+const cupList=()=>club.cupons.length?`<ul class="cl">${club.cupons.map(c=>`<li><b>${esc(c.nome)}</b><span>${esc(c.cod)}</span></li>`).join('')}</ul>`:'<p class="mut">Nenhum cupom ainda. Jogue o Jogo da Arara ou faça pedidos pra ganhar.</p>';
+function renderClub(){
+ const f=$('fid');
+ if(!atual){
+  f.innerHTML=`<h2>Cartão Club</h2><p><b style="color:var(--leaf)">Cadastre-se e ganhe R$ 2,50 de desconto na primeira compra.</b> Na segunda, mais R$ 2,99. E a cada açaí, um carimbo: 5 carimbos dão 10% de desconto e 10 dão um açaí 300ml grátis.</p>
+  <div class="tabs"><button type="button" data-aba="cad" class="${aba==='cad'?'on':''}">Quero me cadastrar</button><button type="button" data-aba="ent" class="${aba==='ent'?'on':''}">Já tenho cadastro</button></div>
+  ${aba==='cad'?`<form id="fCadForm" novalidate><label class="f" for="kNome">Nome completo</label><input type="text" id="kNome" autocomplete="name"><label class="f" for="kTel">WhatsApp</label><input type="tel" id="kTel" inputmode="tel" autocomplete="tel" placeholder="(62) 9 0000-0000"><label class="f" for="kRua">Rua e número</label><input type="text" id="kRua" autocomplete="street-address"><label class="f" for="kBairro">Bairro</label><input type="text" id="kBairro"><label class="f" for="kRef">Ponto de referência</label><input type="text" id="kRef"><p class="err" id="kErr" hidden></p><p style="margin:14px 0 0"><button class="btn y" type="submit">Criar meu cartão</button></p></form>`
+  :`<form id="fEntForm" novalidate><label class="f" for="eTel">Seu WhatsApp</label><input type="tel" id="eTel" inputmode="tel" autocomplete="tel" placeholder="(62) 9 0000-0000"><p class="err" id="eErr" hidden></p><p style="margin:14px 0 0"><button class="btn y" type="submit">Puxar meu cadastro</button></p></form>`}
+  ${club.cupons.length?`<h3 class="ct">Cupons que você já ganhou</h3>${cupList()}<p class="mut">Eles vão pro seu cartão quando você se cadastrar.</p>`:''}`;return}
+ const cur=club.selos%10;
+ f.innerHTML=`<div class="card"><div class="ch"><img src="logo.webp" alt="" width="44" height="50"><div><b>Cartão Club</b><span>${esc(club.nome)}</span></div></div><div class="stamps">${Array.from({length:10},(_,i)=>`<i class="${i<cur?'on':''}${i===4||i===9?' gift':''}">${i===4?'10%':i===9?'Grátis':i+1}</i>`).join('')}</div><p class="cp">${cur} de 10 carimbos · ${cur<5?`faltam ${5-cur} pros 10% de desconto`:`faltam ${10-cur} pro açaí grátis`}</p></div>
+ <h3 class="ct">Seus cupons</h3>${cupList()}
+ <h3 class="ct">Endereços salvos</h3>${club.enderecos.length?`<ul class="cl">${club.enderecos.map(e=>`<li><b>${esc(e.rua)}</b><span>${esc(e.bairro)}${e.ref?' · '+esc(e.ref):''}</span></li>`).join('')}</ul>`:'<p class="mut">Nenhum ainda.</p>'}<p class="mut">Pra adicionar outro endereço, escolha "Outro endereço" na hora do pedido.</p>
+ <p class="mut">${esc(club.tel)} · ${club.total} ${club.total===1?'açaí':'açaís'} no cartão · <button type="button" class="rm" id="kSair">Sair</button></p>`;
+}
+$('fid').addEventListener('click',e=>{const t=e.target.closest('[data-aba]');if(t){aba=t.dataset.aba;renderClub()}if(e.target.id==='kSair'){sair();toast('Você saiu do Cartão Club')}});
+$('fid').addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='fEntForm'){const d=dg($('eTel').value);if(d.length<10){const r=$('eErr');r.textContent='Coloque seu WhatsApp com DDD.';r.hidden=false;return}
+  if(entrar(d)){form.tel=club.tel;readFormSafe();toast('Olá, '+club.nome.split(' ')[0]+'!')}else{const r=$('eErr');r.textContent='Não achamos cadastro com esse número. Faça seu cadastro e ganhe R$ 2,50.';r.hidden=false}return}
+ const v=id=>$(id).value.trim(),nome=v('kNome'),tel=v('kTel'),d=dg(tel),rua=v('kRua'),bairro=v('kBairro'),ref=v('kRef'),r=$('kErr');
+ const miss=[nome.split(/\s+/).filter(Boolean).length<2&&'nome completo (nome e sobrenome)',d.length<10&&'WhatsApp com DDD',!rua&&'rua e número',!bairro&&'bairro'].filter(Boolean);
+ if(miss.length){r.textContent='Falta preencher: '+miss.join(', ')+'.';r.hidden=false;return}
+ if(contas[d]){entrar(d);toast('Você já tinha cadastro. Puxamos seus dados!')}
+ else{cadastrar(nome,tel,{rua,bairro,ref},false);toast('Cartão criado! Você ganhou R$ 2,50 de desconto')}
+ form.tel=tel;form.end='0';readFormSafe();
+});
+renderClub();
+
+
+// roleta depois do pedido
+const FATIAS=[['5% off','#5a1540','#fff',['5% de desconto (Roleta)','ROLETA5','pct',5],30],['+1 adicional','#97c121','#2a0819',['Adicional grátis (até R$ 4)','ROLETAADD','val',4],22],['10% off','#ffb81f','#2a0819',['10% de desconto (Roleta)','ROLETA10','pct',10],18],['Quase!','#e6cfe0','#2a0819',null,20],['15% off','#400e2b','#ffb81f',['15% de desconto (Roleta)','ROLETA15','pct',15],4],['5% off','#97c121','#2a0819',['5% de desconto (Roleta)','ROLETA5','pct',5],6]];
+function rodaHtml(){
+ const n=FATIAS.length,R=100;let g='';
+ FATIAS.forEach(([t,bg,fg],i)=>{const a0=(i/n)*2*Math.PI-Math.PI/2,a1=((i+1)/n)*2*Math.PI-Math.PI/2,am=(a0+a1)/2;
+  g+=`<path d="M${R} ${R}L${R+R*Math.cos(a0)} ${R+R*Math.sin(a0)}A${R} ${R} 0 0 1 ${R+R*Math.cos(a1)} ${R+R*Math.sin(a1)}Z" fill="${bg}" stroke="#fff" stroke-width="2"/>`;
+  const tx=R+64*Math.cos(am),ty=R+64*Math.sin(am),deg=am*180/Math.PI+90;
+  g+=`<text x="${tx}" y="${ty}" transform="rotate(${deg} ${tx} ${ty})" text-anchor="middle" dominant-baseline="middle" fill="${fg}" font-family="Outfit,system-ui,sans-serif" font-weight="700" font-size="${t.length>9?10:13}">${esc(t)}</text>`});
+ return `<h3 style="margin-top:18px">Gire a roleta e ganhe um cupom</h3><p>Um giro por pedido. O prêmio fica guardado pro próximo açaí.</p><div class="roda"><span class="pin"></span><svg class="w" id="wheel" viewBox="0 0 200 200" aria-hidden="true">${g}</svg><span class="hub"><img src="logo.webp" alt="" width="44" height="50"></span></div><p class="res" id="rRes" aria-live="polite"></p><button class="btn y" id="rGo">Girar a roleta</button>`;
+}
+$('cBody').addEventListener('click',e=>{if(!e.target.closest('#rGo'))return;const b=$('rGo');b.disabled=true;b.textContent='Girando...';
+ const tot=FATIAS.reduce((s,f)=>s+f[4],0);let r=Math.random()*tot,i=0;for(;i<FATIAS.length;i++){r-=FATIAS[i][4];if(r<0)break}
+ const n=FATIAS.length,meio=(i+.5)*360/n,ang=360*6+(360-meio)+(Math.random()*.5-.25)*360/n;
+ $('wheel').style.transform=`rotate(${ang}deg)`;
+ setTimeout(()=>{const f=FATIAS[i];let t;
+  if(f[3]){addCup(...f[3]);saveClub();renderClub();t=`Você ganhou: ${f[3][0]}! Já está nos seus cupons.`}else t='Quase! No próximo pedido tem outro giro.';
+  $('rRes').textContent=t;b.hidden=true},matchMedia('(prefers-reduced-motion:reduce)').matches?100:4400);
+});
+
+// jogo da arara
+const dG=$('dGame'),cv=$('gc'),gx=cv.getContext('2d'),bird=new Image();bird.src='arara.webp';
+let G=null,raf=0;
+function sizeCv(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);gx.setTransform(d,0,0,d,0,0);return r}
+function over(h){const o=$('gOver');o.innerHTML=h;o.hidden=false}
+function intro(){over(`<h3>Bora jogar?</h3><p>Arraste a arara com o dedo (ou use as setas) e pegue o que cai. Você tem 30 segundos.</p><p><b>15 pontos</b>: cupom de 5% · <b>30 pontos</b>: cupom de 10%</p><button class="btn y" data-g="go">Começar</button>`)}
+$('openGame').onclick=()=>{dG.showModal();const r=sizeCv();G=null;scene({w:r.width,h:r.height,x:r.width/2,items:[],pops:[]});$('gScore').textContent='0 pontos';$('gTime').textContent='30s';intro()};
+$('gOver').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;if(b.dataset.g==='go')begin();if(b.dataset.g==='menu'){dG.close();location.hash='cardapio'}if(b.dataset.g==='club'){dG.close();location.hash='club'}});
+dG.addEventListener('close',()=>{cancelAnimationFrame(raf);G=null});
+function begin(){$('gOver').hidden=true;const r=sizeCv();G={w:r.width,h:r.height,x:r.width/2,items:[],pops:[],score:0,t0:performance.now(),last:performance.now(),spawn:0,keys:{}};cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+cv.addEventListener('pointerdown',e=>{if(G){G.x=e.offsetX;cv.setPointerCapture(e.pointerId)}});
+cv.addEventListener('pointermove',e=>{if(G&&(e.buttons||e.pointerType==='mouse'))G.x=e.offsetX});
+dG.addEventListener('keydown',e=>{if(G&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){G.keys[e.key]=1;e.preventDefault()}});
+dG.addEventListener('keyup',e=>{if(G)G.keys[e.key]=0});
+function loop(now){
+ const g=G;if(!g)return;const dt=Math.min(.05,(now-g.last)/1000);g.last=now;const el=(now-g.t0)/1000,left=Math.max(0,30-el);
+ if(g.keys.ArrowLeft)g.x-=380*dt;if(g.keys.ArrowRight)g.x+=380*dt;g.x=Math.max(40,Math.min(g.w-40,g.x));
+ g.spawn-=dt;if(g.spawn<=0){g.spawn=Math.max(.3,.78-el*.016);const r=Math.random();g.items.push({x:22+Math.random()*(g.w-44),y:-30,v:130+el*7+Math.random()*70,k:r<.45?'a':r<.82?(Math.random()<.5?'m':'b'):'p',rot:Math.random()*6})}
+ const bw=Math.min(96,g.w*.24),bh=bw*815/648,by=g.h-bh-4;
+ for(const it of g.items){it.y+=it.v*dt;it.rot+=dt*2;if(!it.hit&&it.y>by-6&&it.y<by+44&&Math.abs(it.x-g.x)<bw/2+10){it.hit=1;const pt=it.k==='a'?2:it.k==='p'?-3:1;g.score=Math.max(0,g.score+pt);g.pops.push({x:it.x,y:by,t:0,s:pt})}}
+ g.items=g.items.filter(i=>!i.hit&&i.y<g.h+40);
+ for(const p of g.pops)p.t+=dt;g.pops=g.pops.filter(p=>p.t<.8);
+ scene(g);$('gScore').textContent=g.score+(g.score===1?' ponto':' pontos');$('gTime').textContent=Math.ceil(left)+'s';
+ if(left<=0){fim(g.score);return}
+ raf=requestAnimationFrame(loop);
+}
+function scene(g){
+ const c=gx;c.fillStyle='#400e2b';c.fillRect(0,0,g.w,g.h);
+ c.fillStyle='#4d1537';for(let i=0;i<6;i++){c.beginPath();c.arc((i*137)%g.w,(i*211)%g.h,60+i*12,0,7);c.fill()}
+ c.fillStyle='#5e8a10';for(let x=-20;x<g.w+40;x+=46){c.beginPath();c.ellipse(x,4,30,14,.5,0,7);c.fill()}
+ c.fillStyle='#97c121';for(let x=0;x<g.w+40;x+=46){c.beginPath();c.ellipse(x,10,24,10,-.4,0,7);c.fill()}
+ for(const it of g.items)item(c,it);
+ const bw=Math.min(96,g.w*.24),bh=bw*815/648;if(bird.complete)c.drawImage(bird,g.x-bw/2,g.h-bh-4,bw,bh);
+ c.font='700 22px Outfit,system-ui,sans-serif';c.textAlign='center';
+ for(const p of g.pops){c.globalAlpha=1-p.t/.8;c.fillStyle=p.s>0?'#ffb81f':'#ff6b8a';c.fillText((p.s>0?'+':'')+p.s,p.x,p.y-30-p.t*50)}c.globalAlpha=1;
+}
+function item(c,it){
+ c.save();c.translate(it.x,it.y);
+ if(it.k==='a'){c.fillStyle='#7a2a72';c.beginPath();c.moveTo(-15,-4);c.lineTo(15,-4);c.lineTo(11,22);c.lineTo(-11,22);c.closePath();c.fill();c.fillStyle='#3f0f3b';c.beginPath();c.arc(0,-4,16,Math.PI,0);c.fill();c.fillStyle='#fbf3e4';c.beginPath();c.ellipse(-2,-8,10,4,0,0,7);c.fill();c.fillStyle='#e8384f';c.beginPath();c.arc(6,-14,4,0,7);c.fill()}
+ else if(it.k==='m'){c.rotate(Math.sin(it.rot)*.4);c.fillStyle='#e8384f';c.beginPath();c.moveTo(0,16);c.bezierCurveTo(-16,4,-12,-12,0,-8);c.bezierCurveTo(12,-12,16,4,0,16);c.fill();c.fillStyle='#4f9a2a';c.beginPath();c.ellipse(0,-10,9,4,0,0,7);c.fill();c.fillStyle='#ffe08a';for(const [a,b] of [[-4,0],[4,2],[0,7],[-5,-4],[5,-5]]){c.fillRect(a,b,1.6,2.2)}}
+ else if(it.k==='b'){c.fillStyle='#f7e39a';c.beginPath();c.arc(0,0,13,0,7);c.fill();c.fillStyle='#e9cf6c';c.beginPath();c.arc(0,0,5,0,7);c.fill()}
+ else{c.rotate(it.rot*.3);c.fillStyle='#8a8790';c.beginPath();c.moveTo(-14,4);c.quadraticCurveTo(-12,-12,2,-12);c.quadraticCurveTo(16,-8,14,6);c.quadraticCurveTo(4,14,-14,4);c.fill();c.fillStyle='#6d6a73';c.beginPath();c.arc(4,2,3,0,7);c.fill()}
+ c.restore();
+}
+function fim(sc){
+ cancelAnimationFrame(raf);G=null;let pct=sc>=30?10:sc>=15?5:0,msg;
+ if(pct){const old=club.cupons.find(c=>c.jogo);if(!old||old.v<pct){club.cupons=club.cupons.filter(c=>!c.jogo);addCup(pct+'% de desconto (Jogo da Arara)','ARARA'+pct,'pct',pct,1);saveClub();renderClub();msg=`<p><b>Você ganhou um cupom de ${pct}%!</b> Ele já está guardado e aparece no carrinho na hora de pedir.</p>`}
+  else msg=`<p>Você já tem um cupom de ${old.v}% do jogo guardado. Use ele no seu próximo pedido!</p>`}
+ else msg=`<p>Faltou pouco! Faça 15 pontos pra ganhar um cupom de 5%.</p>`;
+ over(`<h3>${sc} ${sc===1?'ponto':'pontos'}</h3>${msg}<div class="row"><button class="btn y" data-g="go">Jogar de novo</button><button class="btn ghost" data-g="${pct?'menu':'club'}">${pct?'Fazer meu pedido':'Ver o Cartão Club'}</button></div>`);
+}
 
 // botões da proposta
 const zv=t=>'https://wa.me/'+ZAVOR+'?text='+encodeURIComponent(t);
