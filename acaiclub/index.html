@@ -213,11 +213,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .drip i.c{background:#fbf3e4;top:6px;z-index:-1}
 .drip i::after{content:"";position:absolute;left:50%;bottom:-2px;width:60%;aspect-ratio:1;transform:translateX(-50%);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:inherit;opacity:0;animation:gota 3.6s ease-in var(--d) infinite}
 @keyframes escorre{from{transform:scaleY(1)}to{transform:scaleY(1.45)}}
-@keyframes gota{0%,50%{transform:translate(-50%,0);opacity:0}56%{opacity:1}100%{transform:translate(-50%,190px);opacity:0}}
+@keyframes gota{0%,50%{transform:translate(-50%,0);opacity:0}56%{opacity:1}100%{transform:translate(-50%,70px);opacity:0}}
 .rain{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
-.rain svg{position:absolute;top:-60px;left:var(--l);width:var(--s);height:var(--s);opacity:.7;animation:cair var(--t) linear var(--d) infinite}
+.rain svg{position:absolute;top:-60px;left:var(--l);width:var(--s);height:var(--s);opacity:.45;animation:cair var(--t) linear var(--d) infinite}
 @keyframes cair{from{transform:translateY(0) rotate(0)}to{transform:translateY(1100px) rotate(var(--r))}}
-.giant{position:absolute;left:50%;bottom:-2%;width:118%;max-width:none;z-index:0;animation:bob 4s ease-in-out infinite alternate;pointer-events:none}
+.halo{position:absolute;left:50%;top:18%;width:92%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#ffffff0d;z-index:0}
+.giant{display:none;position:absolute;left:50%;bottom:-2%;width:118%;max-width:none;z-index:0;animation:bob 4s ease-in-out infinite alternate;pointer-events:none}
 @keyframes bob{from{transform:translateX(-50%) translateY(0)}to{transform:translateX(-50%) translateY(-8px)}}
 .giant .pg{transform-box:fill-box;transform-origin:top;animation:escorre 3s ease-in-out infinite alternate}
 .giant .pg:nth-of-type(2n){animation-duration:3.8s;animation-delay:-1s}
@@ -335,8 +336,8 @@ label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
 </div>
 
 <header class="hero band">
- <div class="drip" aria-hidden="true"><i style="--l:1.5%;--w:26px;--h:35px;--d:-1.42s"></i><i class="c" style="--l:3.7%;--w:18px;--h:49px;--d:-2.42s"></i><i style="--l:9.3%;--w:18px;--h:49px;--d:-2.10s"></i><i style="--l:14.6%;--w:18px;--h:53px;--d:-1.51s"></i><i class="c" style="--l:16.8%;--w:10px;--h:67px;--d:-2.51s"></i><i style="--l:21.3%;--w:18px;--h:78px;--d:-2.04s"></i><i style="--l:28.4%;--w:34px;--h:29px;--d:-2.08s"></i><i style="--l:36.8%;--w:18px;--h:61px;--d:-3.09s"></i><i class="c" style="--l:39.0%;--w:10px;--h:75px;--d:-4.09s"></i><i style="--l:41.9%;--w:18px;--h:62px;--d:-1.11s"></i><i style="--l:47.1%;--w:34px;--h:62px;--d:-2.30s"></i><i style="--l:53.8%;--w:18px;--h:62px;--d:-0.21s"></i><i class="c" style="--l:56.0%;--w:10px;--h:76px;--d:-1.21s"></i><i style="--l:61.0%;--w:30px;--h:75px;--d:-1.13s"></i><i style="--l:67.3%;--w:26px;--h:41px;--d:-2.86s"></i><i style="--l:72.8%;--w:34px;--h:45px;--d:-1.89s"></i><i style="--l:80.2%;--w:26px;--h:64px;--d:-3.53s"></i><i class="c" style="--l:82.4%;--w:18px;--h:78px;--d:-4.53s"></i><i style="--l:86.4%;--w:26px;--h:35px;--d:-3.36s"></i><i style="--l:94.7%;--w:18px;--h:74px;--d:-2.01s"></i></div>
- <div class="rain" aria-hidden="true"><svg style="--l:66.7%;--s:37px;--t:15.5s;--d:-15.9s;--r:-167deg"><use href="#t-berry"/></svg><svg style="--l:45.5%;--s:39px;--t:11.6s;--d:-14.6s;--r:415deg"><use href="#t-berry"/></svg><svg style="--l:78.9%;--s:27px;--t:17.4s;--d:-17.7s;--r:131deg"><use href="#t-kiwi"/></svg><svg style="--l:34.1%;--s:37px;--t:12.1s;--d:-1.2s;--r:186deg"><use href="#t-straw"/></svg><svg style="--l:23.8%;--s:30px;--t:19.3s;--d:-9.9s;--r:-349deg"><use href="#t-kiwi"/></svg><svg style="--l:52.7%;--s:22px;--t:18.4s;--d:-17.3s;--r:332deg"><use href="#t-straw"/></svg><svg style="--l:65.5%;--s:30px;--t:19.6s;--d:-3.0s;--r:-197deg"><use href="#t-berry"/></svg><svg style="--l:63.2%;--s:18px;--t:15.4s;--d:-11.8s;--r:264deg"><use href="#t-berry"/></svg><svg style="--l:14.0%;--s:35px;--t:14.3s;--d:-11.3s;--r:-383deg"><use href="#t-berry"/></svg><svg style="--l:62.9%;--s:19px;--t:15.1s;--d:-17.4s;--r:323deg"><use href="#t-banana"/></svg><svg style="--l:37.8%;--s:33px;--t:16.7s;--d:-1.2s;--r:-226deg"><use href="#t-straw"/></svg><svg style="--l:15.6%;--s:28px;--t:16.4s;--d:-2.0s;--r:-394deg"><use href="#t-straw"/></svg><svg style="--l:91.1%;--s:37px;--t:11.2s;--d:-17.5s;--r:196deg"><use href="#t-berry"/></svg><svg style="--l:24.2%;--s:29px;--t:16.4s;--d:-9.5s;--r:-369deg"><use href="#t-kiwi"/></svg><svg style="--l:46.1%;--s:27px;--t:11.8s;--d:-2.0s;--r:255deg"><use href="#t-straw"/></svg><svg style="--l:79.6%;--s:23px;--t:15.6s;--d:-4.1s;--r:195deg"><use href="#t-straw"/></svg><svg style="--l:52.1%;--s:18px;--t:17.8s;--d:-6.0s;--r:-253deg"><use href="#t-kiwi"/></svg><svg style="--l:35.2%;--s:23px;--t:14.2s;--d:-4.5s;--r:234deg"><use href="#t-banana"/></svg></div>
+ <div class="drip" aria-hidden="true"><i style="--l:1.5%;--w:26px;--h:22px;--d:-1.42s"></i><i style="--l:9.3%;--w:18px;--h:28px;--d:-2.10s"></i><i style="--l:14.6%;--w:18px;--h:29px;--d:-1.51s"></i><i style="--l:21.3%;--w:18px;--h:39px;--d:-2.04s"></i><i style="--l:28.4%;--w:34px;--h:20px;--d:-2.08s"></i><i style="--l:36.8%;--w:18px;--h:32px;--d:-3.09s"></i><i style="--l:41.9%;--w:18px;--h:33px;--d:-1.11s"></i><i style="--l:47.1%;--w:34px;--h:33px;--d:-2.30s"></i><i style="--l:53.8%;--w:18px;--h:33px;--d:-0.21s"></i><i class="c" style="--l:56.0%;--w:10px;--h:38px;--d:-1.21s"></i><i style="--l:61.0%;--w:30px;--h:38px;--d:-1.13s"></i><i style="--l:67.3%;--w:26px;--h:24px;--d:-2.86s"></i><i style="--l:72.8%;--w:34px;--h:26px;--d:-1.89s"></i><i style="--l:80.2%;--w:26px;--h:34px;--d:-3.53s"></i><i class="c" style="--l:82.4%;--w:18px;--h:39px;--d:-4.53s"></i><i style="--l:86.4%;--w:26px;--h:22px;--d:-3.36s"></i><i style="--l:94.7%;--w:18px;--h:38px;--d:-2.01s"></i></div>
+ <div class="rain" aria-hidden="true"><svg style="--l:66.7%;--s:37px;--t:15.5s;--d:-15.9s;--r:-167deg"><use href="#t-berry"/></svg><svg style="--l:78.9%;--s:27px;--t:17.4s;--d:-17.7s;--r:131deg"><use href="#t-kiwi"/></svg><svg style="--l:23.8%;--s:30px;--t:19.3s;--d:-9.9s;--r:-349deg"><use href="#t-kiwi"/></svg><svg style="--l:65.5%;--s:30px;--t:19.6s;--d:-3.0s;--r:-197deg"><use href="#t-berry"/></svg><svg style="--l:14.0%;--s:35px;--t:14.3s;--d:-11.3s;--r:-383deg"><use href="#t-berry"/></svg><svg style="--l:37.8%;--s:33px;--t:16.7s;--d:-1.2s;--r:-226deg"><use href="#t-straw"/></svg><svg style="--l:91.1%;--s:37px;--t:11.2s;--d:-17.5s;--r:196deg"><use href="#t-berry"/></svg><svg style="--l:46.1%;--s:27px;--t:11.8s;--d:-2.0s;--r:255deg"><use href="#t-straw"/></svg></div>
  <div class="wrap">
   <div class="top">
    <a class="logo" href="#"><img src="logo.webp" alt="Logo Açaí Club" width="60" height="68"><span>Açaí Club</span></a>
@@ -353,36 +354,11 @@ label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
     <ul class="chips">
      <li><b>Entrega grátis</b> em todas as regiões</li>
      <li>Sem pedido mínimo</li>
-     <li>Atendimento até 23h59</li>
      <li class="hl"><a href="#club">Cadastre e ganhe R$ 2,50</a></li>
-     <li><a href="#club" style="color:inherit;text-decoration:none">Jogue e ganhe desconto</a></li>
-     <li><a href="#club" style="color:inherit;text-decoration:none">Gire a roleta grátis</a></li>
     </ul>
    </div>
    <div class="stage">
-    <svg class="giant" viewBox="0 0 400 300" aria-hidden="true">
-     <ellipse cx="200" cy="288" rx="168" ry="11" fill="#1c0512" opacity=".55"/>
-     <path d="M18 122h364q-10 152-182 160Q28 274 18 122z" fill="#fbf3e4"/>
-     <path d="M18 122h364q-2 26-10 46H28q-8-20-10-46z" fill="#e6cfe0"/>
-     <path d="M372 132q-10 120-172 150 154-4 176-150z" fill="#5a154022"/>
-     <path d="M50 182q22 70 110 92" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".6"/>
-     <circle cx="200" cy="214" r="30" fill="#5a1540"/><path d="M190 214q8-18 24-14-6 16-24 14z" fill="#97c121"/><circle cx="198" cy="222" r="9" fill="#e6cfe0"/>
-     <path d="M24 126q6-98 176-102 170 4 176 102z" fill="#6b1f5f"/>
-     <circle cx="108" cy="88" r="46" fill="#8a2c7a"/><circle cx="200" cy="66" r="52" fill="#93318a"/><circle cx="292" cy="90" r="44" fill="#8a2c7a"/>
-     <path d="M84 66q12-16 30-18M176 40q14-14 34-14M272 68q10-12 26-14" stroke="#ffffff55" stroke-width="7" fill="none" stroke-linecap="round"/>
-     <path class="pg" d="M64 120v28a9 9 0 0 0 18 0v-28z" fill="#6b1f5f"/>
-     <path class="pg" d="M128 122v44a10 10 0 0 0 20 0v-44z" fill="#6b1f5f"/>
-     <path class="pg" d="M236 122v34a9 9 0 0 0 18 0v-34z" fill="#6b1f5f"/>
-     <path class="pg" d="M318 120v50a10 10 0 0 0 20 0v-50z" fill="#6b1f5f"/>
-     <path d="M38 112q30-30 60 0t60-4 60 4 60-4 60 4" stroke="#fbf3e4" stroke-width="10" fill="none" stroke-linecap="round"/>
-     <path class="pg" d="M96 112v30a7 7 0 0 0 14 0v-30z" fill="#fbf3e4"/>
-     <path class="pg" d="M272 110v40a7 7 0 0 0 14 0v-40z" fill="#fbf3e4"/>
-     <circle cx="132" cy="58" r="15" fill="#f7e39a"/><circle cx="132" cy="58" r="5" fill="#e9cf6c"/>
-     <circle cx="274" cy="62" r="15" fill="#f7e39a"/><circle cx="274" cy="62" r="5" fill="#e9cf6c"/>
-     <circle cx="164" cy="36" r="13" fill="#5e8a10"/><circle cx="164" cy="36" r="10.5" fill="#97c121"/><circle cx="164" cy="36" r="4" fill="#f4f7d9"/>
-     <path d="M228 44c-20-12-18-34 2-30 20-4 22 18-2 30z" fill="#e8384f"/><path d="M216 16q12 6 24 0-12-10-24 0z" fill="#5e8a10"/>
-     <g fill="#c08a45"><circle cx="90" cy="70" r="4"/><circle cx="104" cy="60" r="3.5"/><circle cx="190" cy="50" r="4"/><circle cx="250" cy="80" r="4"/><circle cx="306" cy="76" r="3.5"/><circle cx="180" cy="70" r="3"/></g>
-    </svg>
+    <span class="halo" aria-hidden="true"></span>
         <div class="swing" id="arara" role="img" aria-label="Mascote arara do Açaí Club pendurada num cipó, segurando um copo de açaí">
      <svg class="lf" viewBox="0 0 44 30" aria-hidden="true"><path d="M42 4Q20-4 3 22q22 10 39-18z" fill="#97c121"/><path d="M42 4Q22 10 5 21" stroke="#5e8a10" stroke-width="2" fill="none"/></svg>
      <svg class="lf lf2" viewBox="0 0 44 30" aria-hidden="true"><path d="M42 4Q20-4 3 22q22 10 39-18z" fill="#97c121"/><path d="M42 4Q22 10 5 21" stroke="#5e8a10" stroke-width="2" fill="none"/></svg>
