@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="logo.webp">
+<meta name="description" content="Açaí Club Itapuranga: monte seu açaí e peça direto pelo WhatsApp.">
+<meta property="og:title" content="Açaí Club Itapuranga">
+<meta property="og:image" content="arara.webp">
+<title>Açaí Club Itapuranga</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--plum:#400e2b;--plum2:#2a0819;--acai:#5a1540;--lil:#f6e9f1;--lil2:#e6cfe0;--leaf:#5e8a10;--lime:#97c121;--yel:#ffb81f;--yel2:#f59f0b;
+--bg:light-dark(#fbf5fa,#1a0818);--card:light-dark(#ffffff,#2a0f27);--ink:light-dark(#2a0927,#f6eaf4);--mut:light-dark(#7a5a75,#c3a7be);--line:light-dark(#ecdcea,#43203f);--tile:light-dark(#f4e7f2,#3a1636)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.brand{font-family:"Playfair Display",Georgia,serif;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,44px)}
+button,input,textarea,select{font:inherit}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:600;cursor:pointer;text-decoration:none;font-size:16px}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.y{background:var(--yel);color:var(--plum2)}.y:hover{background:var(--yel2)}
+.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff66}.ghost:hover{box-shadow:inset 0 0 0 2px #fff}
+
+/* faixa da proposta */
+.prop{background:var(--plum2);color:#f1dcec;font-size:14px;padding-block:8px;padding-top:calc(8px + env(safe-area-inset-top,0px));margin-top:calc(-1*env(safe-area-inset-top,0px))}
+.prop .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.prop b{color:#fff;font-weight:600}
+.prop nav{display:flex;gap:8px;flex-wrap:wrap}
+.prop a{min-height:36px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600;font-size:14px}
+.prop .ok{background:var(--yel);color:var(--plum2)}.prop .of{box-shadow:inset 0 0 0 1.5px #ffffff55;color:#fff}
+
+/* topo */
+.hero{background:var(--plum);color:#fff;position:relative;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(20px,4vw,40px)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo img{width:auto;height:68px}
+.logo span{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:24px}
+.top .ig{font-size:15px;color:#e9cfe4;text-decoration:none}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(42px,6.4vw,76px);color:#fff}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:#f0dcec;max-width:30em;margin:18px 0 26px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.chips li{background:#ffffff14;border-radius:999px;padding:7px 14px;font-size:14px;color:#f6e6f2}
+.chips li b{color:var(--yel);font-weight:600}
+.top,.hgrid>div:first-child{position:relative;z-index:3}
+.canopy{position:absolute;left:0;right:0;top:0;width:100%;height:70px;z-index:2;pointer-events:none}
+.stage{position:relative;justify-self:center;width:min(100%,430px);z-index:1}
+.swing{position:relative;transform-origin:16% -520px;animation:balanco 3.4s ease-in-out infinite alternate;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.swing::before{content:"";position:absolute;left:calc(16% - 5px);bottom:97%;width:10px;height:1200px;border-radius:6px;background:repeating-linear-gradient(160deg,#6d9a14 0 9px,#4f7410 9px 13px);box-shadow:inset -2px 0 0 #00000030}
+.swing img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 22px #12030c66)}
+.swing .lf{position:absolute;width:44px;left:calc(16% - 40px);top:-110px}
+.swing .lf2{left:calc(16% + 2px);top:-230px;transform:scaleX(-1)}
+.swing.zoom{animation:festa .9s ease-in-out 2}
+@keyframes balanco{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes festa{0%,100%{transform:rotate(0)}25%{transform:rotate(-11deg)}75%{transform:rotate(11deg)}}
+.hint{position:absolute;right:0;bottom:16%;background:var(--yel);color:var(--plum2);font-weight:600;font-size:14px;border-radius:14px 14px 4px 14px;padding:8px 12px;box-shadow:0 8px 20px #12030c55}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.stage{width:min(72%,300px);order:-1;margin-top:20px}.top .ig{display:none}.hint{font-size:13px;right:-8%}.canopy{height:44px}}
+
+/* nav de categorias */
+.cats{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+.cats .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.cats .wrap::-webkit-scrollbar{display:none}
+.cats a{flex:none;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:var(--tile);color:var(--ink);font-weight:500;font-size:15px;white-space:nowrap}
+.cats a.on{background:var(--acai);color:#fff}
+
+/* cardápio */
+.sec{margin-top:clamp(28px,4vw,48px)}
+.sec:first-child{margin-top:0}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:16px}
+.sh h2{color:var(--acai)}
+:root:where([data-theme=dark]) .sh h2{color:#e7b9df}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sh h2{color:#e7b9df}}
+.sh small{color:var(--leaf);font-weight:600;font-size:15px}
+:root:where([data-theme=dark]) .sh small{color:#59c98d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sh small{color:#59c98d}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.item{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:12px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.item:hover{transform:translateY(-2px);box-shadow:0 8px 24px #3a0f3518}
+.item[disabled]{cursor:default;opacity:.55;transform:none;box-shadow:none}
+.ic{flex:none;width:76px;height:76px;border-radius:14px;background:var(--tile);display:grid;place-items:center}
+.ic svg{width:56px;height:56px}
+.it{flex:1}
+.it b{display:block;font-weight:600;font-size:16.5px;line-height:1.25}
+.it span{display:block;color:var(--mut);font-size:14px;line-height:1.35;margin-top:3px}
+.it em{display:inline-block;font-style:normal;font-weight:700;margin-top:6px;color:var(--ink)}
+.so{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:600;color:#b4235a;background:#fde6ee;border-radius:6px;padding:1px 7px}
+.plus{flex:none;width:36px;height:36px;border-radius:50%;background:var(--yel);color:var(--plum2);display:grid;place-items:center;font-weight:700;font-size:22px;line-height:1}
+.item[disabled] .plus{display:none}
+
+/* info */
+.info{background:var(--acai);color:#fff}
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;margin-top:22px}
+.igrid h3{margin:0 0 6px;font-size:15px;color:var(--yel);font-weight:600}
+.igrid p{margin:0;color:#f3e0ee}
+.igrid a{color:#fff}
+
+/* bloco da proposta */
+.pitch{background:var(--lil)}
+:root:where([data-theme=dark]) .pitch{background:#24091f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pitch{background:#24091f}}
+.pitch h2{color:var(--acai)}
+:root:where([data-theme=dark]) .pitch h2{color:#e7b9df}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pitch h2{color:#e7b9df}}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:22px 0 26px}
+.pgrid div{background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--line)}
+.pgrid b{display:block;font-size:17px;margin-bottom:4px}
+.pgrid span{color:var(--mut);font-size:15px}
+.pacts{display:flex;flex-wrap:wrap;gap:12px}
+.pacts .o{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+footer{background:var(--plum2);color:#cfb2c9;font-size:14px;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+/* botão do carrinho */
+.fab{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));left:auto;box-shadow:0 10px 30px #2a092755;padding:0 20px 0 14px;min-height:56px}
+.fab i{font-style:normal;background:var(--plum);color:#fff;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center;font-size:14px;padding:0 8px}
+.fab[hidden]{display:none}
+
+/* janelas */
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(560px,100vw);max-height:min(92vh,900px);border-radius:24px;overflow:hidden}
+dialog::backdrop{background:#1a061899}
+@media(max-width:600px){dialog{width:100vw;max-width:100vw;max-height:94vh;margin:auto 0 0;border-radius:24px 24px 0 0}}
+.dl{display:flex;flex-direction:column;max-height:inherit}
+.dh{padding:20px 20px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+.dh h3{margin:0;font-size:21px;line-height:1.2}
+.dh p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.x{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--tile);color:var(--ink);font-size:22px;cursor:pointer}
+.db{overflow-y:auto;padding:4px 20px 16px;flex:1}
+.df{padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.grp{margin-top:16px}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--tile);border-radius:12px;padding:10px 12px;margin-bottom:4px}
+.gh b{font-size:15.5px}
+.gh small{display:block;color:var(--mut);font-size:13px}
+.tag{font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--acai);color:#fff;white-space:nowrap}
+.tag.ok{background:var(--leaf)}
+.op{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.op:last-child{border-bottom:0}
+.op input{width:22px;height:22px;accent-color:var(--acai);flex:none}
+.op span{flex:1}
+.op em{font-style:normal;color:var(--mut);font-size:15px}
+.op.off{opacity:.5;cursor:default}
+textarea,input[type=text],input[type=tel]{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px;font-size:16px}
+textarea{min-height:76px;resize:vertical}
+label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;flex:none}
+.qty button{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:22px;cursor:pointer;border-radius:50%}
+.qty span{min-width:22px;text-align:center;font-weight:600}
+.df .btn{flex:1}
+.err{color:#c2185b;font-size:14px;margin:8px 0 0;font-weight:500}
+.line{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.line .t{flex:1}
+.line b{display:block}
+.line small{display:block;color:var(--mut);font-size:14px;line-height:1.4}
+.line .p{font-weight:700;white-space:nowrap}
+.rm{border:0;background:none;color:#c2185b;font-size:14px;cursor:pointer;padding:6px 0;min-height:32px}
+.tot{display:flex;justify-content:space-between;margin-top:6px;font-size:15px;color:var(--mut)}
+.tot.big{font-size:19px;color:var(--ink);font-weight:700}
+.pay{display:flex;gap:8px;flex-wrap:wrap}
+.pay label{flex:1;min-width:130px;display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;min-height:48px}
+.pay input{accent-color:var(--acai);width:20px;height:20px}
+.empty{text-align:center;color:var(--mut);padding:30px 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));background:var(--plum2);color:#fff;border-radius:999px;padding:10px 18px;font-size:15px;z-index:40}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-cup" viewBox="0 0 64 64"><path d="M14 26h36l-4 30a4 4 0 0 1-4 3H22a4 4 0 0 1-4-3z" fill="#5b1a55"/><path d="M16 26h32l-1 7H17z" fill="#7a2a72"/><path d="M13 26q2-14 19-14t19 14z" fill="#4a1346"/><circle cx="24" cy="18" r="4" fill="#f7e39a"/><circle cx="36" cy="16" r="4" fill="#e8384f"/><circle cx="43" cy="21" r="3" fill="#7cc36b"/><path d="M20 30l2 24" stroke="#ffffff55" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-bowl" viewBox="0 0 64 64"><path d="M8 32h48a24 20 0 0 1-48 0z" fill="#5b1a55"/><path d="M10 32q4-14 22-14t22 14z" fill="#4a1346"/><circle cx="22" cy="24" r="4" fill="#f7e39a"/><circle cx="33" cy="21" r="4.5" fill="#e8384f"/><circle cx="44" cy="25" r="3.5" fill="#7cc36b"/><path d="M14 38q4 10 12 13" stroke="#ffffff55" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-boat" viewBox="0 0 64 64"><path d="M4 32h56l-8 14a6 6 0 0 1-5 3H17a6 6 0 0 1-5-3z" fill="#8a5a2b"/><path d="M8 32h48l-2 4H10z" fill="#a8743f"/><path d="M8 32q6-10 24-10t24 10z" fill="#4a1346"/><circle cx="16" cy="27" r="3.5" fill="#f7e39a"/><circle cx="26" cy="24" r="4" fill="#e8384f"/><circle cx="37" cy="24" r="3.5" fill="#7cc36b"/><circle cx="47" cy="27" r="3.5" fill="#f7e39a"/></symbol>
+  <symbol id="i-shake" viewBox="0 0 64 64"><path d="M38 4l-4 18" stroke="#ffcf3a" stroke-width="4" stroke-linecap="round"/><path d="M18 22h28l-4 34a4 4 0 0 1-4 3H26a4 4 0 0 1-4-3z" fill="#b06aa8"/><path d="M16 22q2-10 16-10t16 10z" fill="#fff3e0"/><circle cx="32" cy="12" r="3.5" fill="#e8384f"/><path d="M23 27l2 26" stroke="#ffffff66" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 64 64"><path d="M14 26h36l-4 30a4 4 0 0 1-4 3H22a4 4 0 0 1-4-3z" fill="#5b1a55"/><path d="M13 26q2-14 19-14t19 14z" fill="#4a1346"/><path d="M32 30l3 6 6.5 1-4.7 4.6 1.1 6.4L32 45l-5.9 3 1.1-6.4L22.5 37l6.5-1z" fill="#ffcf3a"/><circle cx="25" cy="18" r="3.5" fill="#e8384f"/><circle cx="39" cy="18" r="3.5" fill="#e8384f"/></symbol>
+  <symbol id="i-kids" viewBox="0 0 64 64"><path d="M18 30h28l-3 24a4 4 0 0 1-4 3H25a4 4 0 0 1-4-3z" fill="#7a2a72"/><path d="M17 30q2-11 15-11t15 11z" fill="#4a1346"/><circle cx="25" cy="24" r="2" fill="#ffcf3a"/><circle cx="32" cy="22" r="2" fill="#4fb3e8"/><circle cx="38" cy="25" r="2" fill="#e8384f"/><circle cx="29" cy="27" r="2" fill="#7cc36b"/><circle cx="26" cy="42" r="2.4" fill="#fff"/><circle cx="38" cy="42" r="2.4" fill="#fff"/><path d="M27 48q5 4 10 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-candy" viewBox="0 0 64 64"><path d="M10 22l10 10-10 10z" fill="#e8384f"/><path d="M54 22l-10 10 10 10z" fill="#e8384f"/><rect x="18" y="20" width="28" height="24" rx="12" fill="#ffcf3a"/><path d="M26 22l-4 20M34 22l-4 20M42 24l-3 16" stroke="#f2b705" stroke-width="3"/></symbol>
+  <symbol id="i-can" viewBox="0 0 64 64"><rect x="20" y="10" width="24" height="46" rx="5" fill="#0f7a45"/><rect x="21" y="10" width="22" height="5" rx="2" fill="#cfd8d3"/><rect x="21" y="51" width="22" height="5" rx="2" fill="#cfd8d3"/><rect x="25" y="18" width="4" height="30" rx="2" fill="#ffffff44"/><circle cx="35" cy="33" r="6" fill="#ffcf3a"/></symbol>
+ </defs>
+</svg>
+
+<div class="prop band" style="padding-block:8px">
+ <div class="wrap">
+  <span><b>Proposta de site</b> · prévia feita pela ZAVOR Studio para o Açaí Club</span>
+  <nav>
+   <a class="ok" id="pApr" href="#">Aprovar proposta</a>
+   <a class="of" id="pOf" href="#">Fazer uma oferta</a>
+  </nav>
+ </div>
+</div>
+
+<header class="hero band">
+ <svg class="canopy" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1200v26q-40 30-90 8-40 34-96 6-50 36-104 4-44 30-100 10-46 40-108 2-52 28-104 4-40 34-98 10-48 30-102 0-50 34-100 8-44 28-96 4-40 30-88 2-36 26-74 10z" fill="#2a0819"/></svg>
+ <div class="wrap">
+  <div class="top">
+   <a class="logo" href="#"><img src="logo.webp" alt="Logo Açaí Club" width="60" height="68"><span>Açaí Club</span></a>
+   <a class="ig" href="https://instagram.com/acaiclubcompany">@acaiclubcompany</a>
+  </div>
+  <div class="hgrid">
+   <div>
+    <h1>O sabor que conquistou a cidade</h1>
+    <p class="lead">Açaí cremoso montado do seu jeito, com os acompanhamentos que você ama. Escolha aqui e o pedido chega pronto no nosso WhatsApp.</p>
+    <div class="acts">
+     <a class="btn y" href="#ondas">Montar meu açaí</a>
+     <a class="btn ghost" href="#cardapio">Ver cardápio</a>
+    </div>
+    <ul class="chips">
+     <li><b>Entrega grátis</b> em todas as regiões</li>
+     <li>Sem pedido mínimo</li>
+     <li>Atendimento até 23h59</li>
+     <li>Itapuranga-GO</li>
+    </ul>
+   </div>
+   <div class="stage">
+    <div class="swing" id="arara" role="img" aria-label="Mascote arara do Açaí Club pendurada num cipó, segurando um copo de açaí">
+     <svg class="lf" viewBox="0 0 44 30" aria-hidden="true"><path d="M42 4Q20-4 3 22q22 10 39-18z" fill="#97c121"/><path d="M42 4Q22 10 5 21" stroke="#5e8a10" stroke-width="2" fill="none"/></svg>
+     <svg class="lf lf2" viewBox="0 0 44 30" aria-hidden="true"><path d="M42 4Q20-4 3 22q22 10 39-18z" fill="#97c121"/><path d="M42 4Q22 10 5 21" stroke="#5e8a10" stroke-width="2" fill="none"/></svg>
+     <img src="arara.webp" alt="" width="648" height="815">
+    </div>
+    <span class="hint" aria-hidden="true">Bora de açaí?</span>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="cats band" style="padding-block:10px" aria-label="Categorias"><div class="wrap" id="catnav"></div></nav>
+
+<main class="band" id="cardapio"><div class="wrap" id="menu"></div></main>
+
+<section class="info band">
+ <div class="wrap">
+  <h2>Onde estamos</h2>
+  <div class="igrid">
+   <div><h3>Endereço</h3><p>Rua 49 com Rua 48, Galeria 1975<br>Centro, Itapuranga-GO</p></div>
+   <div><h3>Atendimento</h3><p>Pedidos até 23h59<br>Sem pedido mínimo</p></div>
+   <div><h3>Pagamento</h3><p>Dinheiro ou cartão,<br>na entrega</p></div>
+   <div><h3>Fale com a gente</h3><p>WhatsApp (62) 98453-9544<br><a href="https://instagram.com/acaiclubcompany">@acaiclubcompany</a></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="pitch band">
+ <div class="wrap">
+  <h2>Seu açaí com site próprio</h2>
+  <div class="pgrid">
+   <div><b>Pedido pronto no WhatsApp</b><span>O cliente monta o açaí, escolhe os acompanhamentos e o pedido chega organizado, com endereço e pagamento.</span></div>
+   <div><b>Sua marca, seu endereço</b><span>Um link com o nome do Açaí Club pra colocar na bio do Instagram, no cartão e na embalagem.</span></div>
+   <div><b>Feito pro celular</b><span>Rápido, bonito e fácil de usar na tela do telefone, que é onde seus clientes pedem.</span></div>
+   <div><b>Cardápio sempre em dia</b><span>Preços, novidades, combos e itens esgotados atualizados sempre que precisar.</span></div>
+  </div>
+  <div class="pacts">
+   <a class="btn y" id="pApr2" href="#">Aprovar proposta</a>
+   <a class="btn o" id="pOf2" href="#">Fazer uma oferta</a>
+  </div>
+ </div>
+</section>
+
+<footer class="band" style="padding-block:22px 0">
+ <div class="wrap"><span>Açaí Club · Itapuranga-GO</span><span>Site por ZAVOR Studio</span></div>
+</footer>
+
+<button class="btn y fab" id="fab" hidden><i id="fabN">0</i><span id="fabT">Ver pedido</span></button>
+
+<dialog id="dProd"><div class="dl">
+ <div class="dh"><div class="ic" id="pIc"></div><div><h3 id="pName"></h3><p id="pDesc"></p></div><button class="x" data-close aria-label="Fechar">×</button></div>
+ <div class="db" id="pBody"></div>
+ <div class="df"><div class="qty"><button id="qMinus" aria-label="Menos">−</button><span id="qN">1</span><button id="qPlus" aria-label="Mais">+</button></div><button class="btn y" id="pAdd">Adicionar</button></div>
+</div></dialog>
+
+<dialog id="dCart"><div class="dl">
+ <div class="dh"><div><h3>Seu pedido</h3><p>Entrega grátis em todas as regiões</p></div><button class="x" data-close aria-label="Fechar">×</button></div>
+ <div class="db" id="cBody"></div>
+ <div class="df"><a class="btn y" id="cSend" href="#">Enviar pedido pelo WhatsApp</a></div>
+</div></dialog>
+
+<script>
+{
+const LOJA='5562984539544', ZAVOR='5562999005775';
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const FREE=[['Leite Ninho'],['Paçoca'],['Ovomaltine em pó'],['Oreo'],['Nutella'],['Kit Kat'],['Gotas de chocolate'],['Flocos de chocolate'],['Confete'],['Banana'],['Kiwi'],['Pêssego'],['Morango',1],['Granola'],['Amendoim'],['Castanha de caju'],['Mix de castanhas'],['Calda de leite condensado'],['Calda de trufa Ninho'],['Calda de morango'],['Calda de maracujá'],['Calda quente',1],['Trufa de morango',1],['Trufa de pistache',1]];
+const ADD=[
+ ['Frutas',5,[['Banana',3],['Pêssego',5],['Kiwi',5],['Morango',6,1]]],
+ ['Caldas',5,[['Leite condensado',3],['Calda de maracujá',3],['Calda de morango',3.5],['Calda de trufa Ninho',7],['Calda quente',4,1],['Trufa de caramelo',5,1],['Trufa de morango',5,1],['Trufa de pistache',5,1]]],
+ ['Guloseimas',9,[['Paçoca',3],['Gotas de chocolate',3],['Ovomaltine em pó',3],['Confete',3.5],['Flocos de chocolate',3.5],['Leite Ninho',4],['Oreo',4],['Kit Kat',5],['Nutella',7]]],
+ ['Cereais',4,[['Amendoim',3],['Granola',3.5],['Mix de castanhas',4],['Castanha de caju',4]]]
+];
+const ms='Milk-shake de açaí com trufa Ninho e leite Ninho';
+const pn='Amendoim torrado, cacau em pó, gengibre, catuaba e rapadura. Polpa de uva opcional';
+const rk='Creme de Ovomaltine e chocolate Rocks';
+// item: [nome, preço, descrição, esgotado, grátis]
+const CATS=[
+ {id:'ondas',name:'Açaí em Ondas',note:'3 acompanhamentos grátis',icon:'cup',free:3,add:1,items:[['Açaí 300ml',22],['Açaí 400ml',25],['Açaí 500ml',30],['Açaí 700ml',35]]},
+ {id:'especial',name:'Especial Club',icon:'star',items:[['Sensação 400ml',28,'Feito com frutas vermelhas'],['Sensação 500ml',32,'Feito com frutas vermelhas'],['Banana Split',30],['Club Toys',28,'300ml: açaí, leite Ninho e confete'],['Club Cars',28,'Açaí 300ml com leite Ninho, gotas de chocolate e biju + 1 carrinho surpresa'],['Milk-shake de Açaí 300ml',20,ms],['Milk-shake de Açaí 500ml',24,ms],['Milk-shake de Açaí 700ml',26,ms],['Rocks 300ml',24,rk,1],['Rocks 400ml',28,rk,1],['Rocks 500ml',32,rk,1],['Especial Kinder Bueno',39.99,'Açaí + creme de Kinder Bueno + 1 personagem colecionável',1],['Brownie Cookies',26,'Açaí cremoso com brownie macio e intenso, finalizado com creme de cookies',1],['Milk-shake com Surpresa',28,'Milk-shake de açaí 500ml, trufa Ninho, leite Ninho + 1 ursinho surpresa',1]]},
+ {id:'tigela',name:'Tigela Açaí ou Cupuaçu',note:'1 acompanhamento grátis',icon:'bowl',free:1,base:['Açaí','Cupuaçu'],add:1,items:[['Tigela 300ml',22],['Tigela 500ml',27],['Tigela 700ml',32]]},
+ {id:'barca',name:'Barca',note:'Para dividir',icon:'boat',add:1,items:[['Barca Pequena',40,'4 acompanhamentos grátis',0,4],['Barca Média',50,'5 acompanhamentos grátis',0,5],['Barca Grande',60,'6 acompanhamentos grátis',0,6]]},
+ {id:'batidos',name:'Batidos',icon:'shake',items:[['Batidos 500ml',26],['Batidos 700ml',28],['Pantera Negra 500ml',26,pn],['Pantera Negra 700ml',28,pn]]},
+ {id:'kids',name:'Kids',icon:'kids',items:[['Pocoyo',17,'Confete e biju'],['Peppa Pig',17,'Confete e biju'],['Dino',17,'Flocos de chocolate, marshmallow e biju']]},
+ {id:'cremes',name:'Cremes',icon:'cup',items:[['Creme 500ml',22]]},
+ {id:'milk',name:'Milk-shake',icon:'shake',items:[['Milk Shake 300ml',20],['Milk Shake 500ml',24],['Milk Shake 700ml',26]]},
+ {id:'gulo',name:'Guloseimas',icon:'candy',items:[['Bala de caramelo',.5],['Mini Xclé',2],['Halls',3],['Bala Fini',3],['Trident',4],['Chocolate Prestígio',4],['Chocolate Lacta',4],['Trento Bites',4],['Trento',5]]},
+ {id:'bebidas',name:'Bebidas',icon:'can',items:[['Água sem gás 500ml',3],['Água com gás',4],['Coca-Cola lata 350ml',5],['Coca-Cola Zero 350ml',5],['Sukita laranja lata 350ml',5],['Guaraná lata 350ml',5],['H2O 500ml',6],['Energético Extra Power 270ml',7],['Energético Extra Power 473ml',12],['Energético Monster 473ml',12],['Schweppes lata 350ml',5,'',1],['Red Bull 250ml',12,'',1]]}
+];
+const svg=n=>`<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
+
+// menu
+const $=id=>document.getElementById(id);
+$('catnav').innerHTML=CATS.map(c=>`<a href="#${c.id}" data-c="${c.id}">${esc(c.name)}</a>`).join('');
+$('menu').innerHTML=CATS.map(c=>`<section class="sec" id="${c.id}"><div class="sh"><h2>${esc(c.name)}</h2>${c.note?`<small>${esc(c.note)}</small>`:''}</div><div class="grid">${
+ c.items.map((it,i)=>`<button class="item" data-c="${c.id}" data-i="${i}" ${it[3]?'disabled':''}><span class="ic">${svg(c.icon)}</span><span class="it"><b>${esc(it[0])}</b>${it[2]?`<span>${esc(it[2])}</span>`:''}<em>${brl(it[1])}</em>${it[3]?'<i class="so">Esgotado</i>':''}</span><span class="plus" aria-hidden="true">+</span></button>`).join('')
+}</div></section>`).join('');
+
+// categoria ativa
+const links=[...document.querySelectorAll('#catnav a')];
+const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.c===e.target.id));const a=links.find(a=>a.dataset.c===e.target.id);a&&a.scrollIntoView({block:'nearest',inline:'center'})}},{rootMargin:'-130px 0px -60% 0px'});
+CATS.forEach(c=>spy.observe($(c.id)));
+
+// carrinho
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem('acaiclub-cart')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('acaiclub-cart',JSON.stringify(cart))}catch(e){}};
+const lineTotal=l=>(l.price+l.extras.reduce((s,x)=>s+x[1],0))*l.q;
+const total=()=>cart.reduce((s,l)=>s+lineTotal(l),0);
+function fab(){const n=cart.reduce((s,l)=>s+l.q,0);$('fab').hidden=!n;$('fabN').textContent=n;$('fabT').textContent='Ver pedido · '+brl(total())}
+fab();
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),1800)}
+
+// montar produto
+const dP=$('dProd');let cur=null,qty=1;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.item');if(b&&!b.disabled)openProd(b.dataset.c,+b.dataset.i);
+ if(e.target.closest('[data-close]'))e.target.closest('dialog').close();
+});
+for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
+
+function openProd(cid,i){
+ const c=CATS.find(x=>x.id===cid),it=c.items[i];
+ const free=it[4]||c.free||0;
+ cur={c,it,free};qty=1;$('qN').textContent=1;
+ $('pIc').innerHTML=svg(c.icon);$('pName').textContent=it[0];$('pDesc').textContent=it[2]||c.note||'';
+ let h='';
+ if(c.base)h+=`<div class="grp"><div class="gh"><div><b>Escolha a base</b><small>Obrigatório</small></div><span class="tag" data-t="base">0 / 1</span></div>${c.base.map(b=>`<label class="op"><input type="radio" name="base" value="${esc(b)}"><span>${esc(b)}</span></label>`).join('')}</div>`;
+ if(free)h+=`<div class="grp" data-g="free" data-max="${free}"><div class="gh"><div><b>Acompanhamentos grátis</b><small>Escolha ${free}</small></div><span class="tag" data-t="free">0 / ${free}</span></div>${FREE.map(f=>`<label class="op${f[1]?' off':''}"><input type="checkbox" value="${esc(f[0])}" ${f[1]?'disabled':''}><span>${esc(f[0])}</span>${f[1]?'<em>Esgotado</em>':''}</label>`).join('')}</div>`;
+ if(c.add)h+=ADD.map(([g,max,list],gi)=>`<div class="grp" data-g="a${gi}" data-max="${max}"><div class="gh"><div><b>Adicionais · ${esc(g)}</b><small>Até ${max}, opcional</small></div></div>${list.map(a=>`<label class="op${a[2]?' off':''}"><input type="checkbox" value="${esc(a[0])}" data-p="${a[1]}" ${a[2]?'disabled':''}><span>${esc(a[0])}</span><em>${a[2]?'Esgotado':'+ '+brl(a[1])}</em></label>`).join('')}</div>`).join('');
+ h+=`<label class="f" for="pObs">Alguma observação?</label><textarea id="pObs" placeholder="Ex.: sem granola, caprichar no leite condensado"></textarea><p class="err" id="pErr" hidden></p>`;
+ $('pBody').innerHTML=h;$('pBody').scrollTop=0;
+ upd();dP.showModal();
+}
+function picks(){
+ const q=s=>[...$('pBody').querySelectorAll(s)];
+ return{base:q('input[name=base]:checked').map(x=>x.value)[0],
+  free:q('[data-g=free] input:checked').map(x=>x.value),
+  extras:q('[data-g^=a] input:checked').map(x=>[x.value,+x.dataset.p])};
+}
+function upd(){
+ for(const g of $('pBody').querySelectorAll('[data-g]')){
+  const max=+g.dataset.max,on=g.querySelectorAll('input:checked').length;
+  g.querySelectorAll('input[type=checkbox]').forEach(x=>{if(!x.closest('.off'))x.disabled=!x.checked&&on>=max});
+  const t=g.querySelector('.tag');if(t){t.textContent=on+' / '+max;t.classList.toggle('ok',on===max)}
+ }
+ const bt=$('pBody').querySelector('[data-t=base]');const p=picks();
+ if(bt){bt.textContent=(p.base?1:0)+' / 1';bt.classList.toggle('ok',!!p.base)}
+ const unit=cur.it[1]+p.extras.reduce((s,x)=>s+x[1],0);
+ $('pAdd').textContent='Adicionar · '+brl(unit*qty);
+}
+$('pBody').addEventListener('change',()=>{$('pErr').hidden=true;upd()});
+$('qMinus').onclick=()=>{qty=Math.max(1,qty-1);$('qN').textContent=qty;upd()};
+$('qPlus').onclick=()=>{qty=Math.min(20,qty+1);$('qN').textContent=qty;upd()};
+$('pAdd').onclick=()=>{
+ const p=picks(),{c,it,free}=cur;
+ let err='';
+ if(c.base&&!p.base)err='Escolha se é açaí ou cupuaçu.';
+ else if(free&&p.free.length<free)err=`Escolha ${free} acompanhamentos grátis (faltam ${free-p.free.length}).`;
+ if(err){const e=$('pErr');e.textContent=err;e.hidden=false;e.scrollIntoView({block:'nearest'});return}
+ cart.push({name:it[0],price:it[1],base:p.base||'',free:p.free,extras:p.extras,obs:$('pObs').value.trim(),q:qty});
+ save();fab();dP.close();toast(it[0]+' adicionado');
+};
+
+// pedido
+const dC=$('dCart');
+let form={nome:'',rua:'',bairro:'',ref:'',pag:'',troco:''};
+try{Object.assign(form,JSON.parse(localStorage.getItem('acaiclub-dados')||'{}'))}catch(e){}
+$('fab').onclick=()=>{renderCart();dC.showModal()};
+function renderCart(){
+ if(!cart.length){$('cBody').innerHTML='<p class="empty">Seu pedido está vazio.<br>Escolha um açaí no cardápio.</p>';$('cSend').hidden=true;return}
+ $('cSend').hidden=false;
+ const det=l=>[l.base&&'Base: '+l.base,l.free.length&&'Grátis: '+l.free.join(', '),l.extras.length&&'Adicionais: '+l.extras.map(x=>x[0]).join(', '),l.obs&&'Obs.: '+l.obs].filter(Boolean);
+ $('cBody').innerHTML=cart.map((l,i)=>`<div class="line"><div class="t"><b>${l.q}× ${esc(l.name)}</b>${det(l).map(d=>`<small>${esc(d)}</small>`).join('')}<button class="rm" data-rm="${i}">Remover</button></div><span class="p">${brl(lineTotal(l))}</span></div>`).join('')+
+ `<div class="tot"><span>Subtotal</span><span>${brl(total())}</span></div><div class="tot"><span>Entrega</span><span>Grátis</span></div><div class="tot big"><span>Total</span><span>${brl(total())}</span></div>
+ <label class="f" for="fNome">Seu nome</label><input type="text" id="fNome" autocomplete="name" value="${esc(form.nome)}">
+ <label class="f" for="fRua">Rua e número</label><input type="text" id="fRua" autocomplete="street-address" value="${esc(form.rua)}">
+ <label class="f" for="fBairro">Bairro</label><input type="text" id="fBairro" value="${esc(form.bairro)}">
+ <label class="f" for="fRef">Ponto de referência</label><input type="text" id="fRef" value="${esc(form.ref)}">
+ <label class="f">Pagamento na entrega</label><div class="pay"><label><input type="radio" name="pag" value="Dinheiro" ${form.pag==='Dinheiro'?'checked':''}>Dinheiro</label><label><input type="radio" name="pag" value="Cartão" ${form.pag==='Cartão'?'checked':''}>Cartão</label></div>
+ <div id="trocoBox" ${form.pag==='Dinheiro'?'':'hidden'}><label class="f" for="fTroco">Troco para quanto?</label><input type="text" id="fTroco" inputmode="decimal" placeholder="Ex.: 50" value="${esc(form.troco)}"></div>
+ <p class="err" id="cErr" hidden></p>`;
+ link();
+}
+function readForm(){
+ const v=id=>($(id)?.value||'').trim();
+ form={nome:v('fNome'),rua:v('fRua'),bairro:v('fBairro'),ref:v('fRef'),pag:(document.querySelector('input[name=pag]:checked')||{}).value||'',troco:v('fTroco')};
+ try{localStorage.setItem('acaiclub-dados',JSON.stringify(form))}catch(e){}
+}
+function msg(){
+ const L=['*Novo pedido pelo site* 💜',''];
+ cart.forEach(l=>{L.push(`*${l.q}x ${l.name}* — ${brl(lineTotal(l))}`);if(l.base)L.push('   Base: '+l.base);if(l.free.length)L.push('   Grátis: '+l.free.join(', '));if(l.extras.length)L.push('   Adicionais: '+l.extras.map(x=>x[0]+' ('+brl(x[1])+')').join(', '));if(l.obs)L.push('   Obs.: '+l.obs)});
+ L.push('',`*Total: ${brl(total())}* (entrega grátis)`,'',`Nome: ${form.nome}`,`Endereço: ${form.rua} — ${form.bairro}`);
+ if(form.ref)L.push('Referência: '+form.ref);
+ L.push('Pagamento: '+form.pag+(form.pag==='Dinheiro'&&form.troco?' (troco para R$ '+form.troco+')':''));
+ return L.join('\n');
+}
+function link(){readForm();$('cSend').href='https://wa.me/'+LOJA+'?text='+encodeURIComponent(msg())}
+$('cBody').addEventListener('input',link);
+$('cBody').addEventListener('change',()=>{link();const t=$('trocoBox');if(t)t.hidden=form.pag!=='Dinheiro'});
+$('cBody').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r){cart.splice(+r.dataset.rm,1);save();fab();renderCart()}});
+$('cSend').addEventListener('click',e=>{
+ link();
+ const miss=[!form.nome&&'seu nome',!form.rua&&'rua e número',!form.bairro&&'bairro',!form.pag&&'forma de pagamento'].filter(Boolean);
+ if(miss.length){e.preventDefault();const er=$('cErr');er.textContent='Falta preencher: '+miss.join(', ')+'.';er.hidden=false;er.scrollIntoView({block:'nearest'})}
+});
+
+// botões da proposta
+const zv=t=>'https://wa.me/'+ZAVOR+'?text='+encodeURIComponent(t);
+const apr=zv('Olá, Gustavo! Vi a prévia do site do Açaí Club e quero aprovar a proposta.');
+const of=zv('Olá, Gustavo! Vi a prévia do site do Açaí Club e quero fazer uma oferta.');
+const ar=$('arara');ar.addEventListener('click',()=>{ar.classList.remove('zoom');void ar.offsetWidth;ar.classList.add('zoom')});ar.addEventListener('animationend',e=>{if(e.animationName==='festa')ar.classList.remove('zoom')});
+$('pApr').href=$('pApr2').href=apr;$('pOf').href=$('pOf2').href=of;
+}
+</script>
+
+</body>
+</html>
