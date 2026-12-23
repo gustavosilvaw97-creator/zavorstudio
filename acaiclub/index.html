@@ -340,7 +340,9 @@ body{background:var(--bg);color:var(--ink)}
 .hero2 h1 em{font-style:normal;color:var(--gold);display:block}
 .hero2 .lead{color:var(--mut);font-size:18px;max-width:30em;margin:18px 0 28px}
 .hi{position:relative}
-.hphoto{width:100%;height:auto;display:block;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%)}
+.hi::before{content:"";position:absolute;left:50%;top:52%;width:92%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#7a2a6b 0,#4a1240 38%,transparent 70%);z-index:0}
+.hphoto{position:relative;z-index:1;width:92%;margin:4% auto;height:auto;display:block;filter:drop-shadow(0 30px 30px #0009)}
+.fbg{z-index:2}
 .fbg{position:absolute;display:flex;gap:10px;align-items:center;background:#1e0b19eb;border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 14px 30px #0009;animation:flutua 4s ease-in-out infinite alternate}
 .fbg svg{width:34px;height:34px;padding:6px;border-radius:50%;background:#ffb81f1f;color:var(--gold);flex:none}
 .fbg b{display:block;font-size:14px}.fbg small{color:var(--mut);font-size:12.5px}
@@ -403,8 +405,8 @@ body{background:var(--bg);color:var(--ink)}
 .ctx{padding:clamp(24px,4vw,52px)}
 .cta h2{font-size:clamp(28px,3.6vw,42px);color:var(--ink)}
 .cta p{color:#e7cfe0;margin:10px 0 22px;font-size:17px}
-.cta img{width:100%;height:100%;max-height:360px;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
-@media(max-width:760px){.cta{grid-template-columns:1fr}.cta img{order:-1;max-height:240px;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}}
+.cta img{width:100%;height:auto;max-height:340px;object-fit:contain;padding:24px 24px 0;align-self:end;filter:drop-shadow(0 20px 24px #0008)}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cta img{order:-1;max-height:240px}}
 :root .pitch{background:transparent}
 .pbox{border:1px dashed #6b2a5c;border-radius:28px;padding:clamp(20px,4vw,40px)}
 :root .pitch h2{color:var(--ink)}
@@ -471,7 +473,7 @@ body{background:var(--bg);color:var(--ink)}
    <div class="acts"><a class="btn y" href="#ondas">Montar meu açaí <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="#cardapio">Ver cardápio</a></div>
   </div>
   <div class="hi">
-   <img class="hphoto" src="hero.webp" alt="Copos de açaí com morango, banana e granola e uma tigela de açaí com frutas" width="664" height="579">
+   <img class="hphoto" src="hero-copos.webp" alt="Dois copos de açaí com leite condensado, um com amendoim e leite em pó, outro com wafer de chocolate e confeitos coloridos" width="859" height="706">
    <div class="fbg f1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><div><b>Entrega grátis</b><small>Em todas as regiões</small></div></div>
    <div class="fbg f2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 9 4 20c11 0 16-5 16-16z"/><path d="M4 20L14 10"/></svg><div><b>Monte do seu jeito</b><small><span id="stAc2">24</span> acompanhamentos</small></div></div>
   </div>
@@ -551,7 +553,7 @@ body{background:var(--bg);color:var(--ink)}
    <p>Monte o seu agora e receba em casa, com entrega grátis em todas as regiões.</p>
    <a class="btn y" href="#ondas">Pedir agora <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-  <img src="hero.webp" alt="" width="664" height="579">
+  <img src="hero-copos.webp" alt="" width="859" height="706">
  </div>
 </section>
 
