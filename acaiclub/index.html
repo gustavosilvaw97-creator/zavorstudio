@@ -640,6 +640,7 @@ const CATS=[
 const svg=n=>`<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
 {const AN='1712330432524,1712330447495,1712330456802,1712330485731,1713453726561,1713453743189,1740064492846,1795708557778,1795975595595,1789404003665,1789404058812,1789404162525,1777832486635,1777832596908,1777832656963,1779983827294,1787670410739,1791649595752,1712330533813,1712330542381,1712330567967,1712330686211,1712330697471,1712330701741,1712333531943,1712333527088,1778169507996,1778169549462,1712330870309,1712330892863,1712330900063,1712330907787,1712331000166,1712331019360,1712331031801,1713801641553,1713801647979,1712938225659,1712938232416,1712938241620,1712939156077,1712938520307,1712938540496,1712938545346,1712940271674,1712938512074,1712938527193'.split(','),FOTO='https://client-assets.anota.ai/produtos/64f34f0454810f001952c5be/-';let n=0;CATS.forEach(c=>{if(c.id!=='gulo')c.items.forEach(it=>{it.big=FOTO+AN[n]+'blob_600';it.img='img/p'+(n++)+'.webp'})})}
 CATS.find(c=>c.id==='ondas').items.forEach(it=>{it.big=it.img='img/ia-copos.webp'});
+CATS.find(c=>c.id==='especial').items.slice(0,2).forEach(it=>{it.big=it.img='img/ia-sensacao.webp'});
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.lo&&!t.dataset.caiu){t.dataset.caiu=1;t.src=t.dataset.lo}},true);
 const pic=(c,it)=>it.img?`<img src="${it.big}" data-lo="${it.img}" alt="" loading="lazy" width="600" height="600">`:svg(c.icon);
 
