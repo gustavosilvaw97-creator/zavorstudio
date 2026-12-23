@@ -264,6 +264,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .somb.toca svg{animation:pulo 1.1s ease-in-out infinite}
 @media(max-width:600px){.somb span{display:none}.somb{padding:0 14px}}
 
+.forca{position:absolute;z-index:3;right:-1%;top:-2%;display:flex;align-items:center;gap:8px;background:#97c121;color:#13050e;border-radius:18px;padding:8px 14px 8px 8px;box-shadow:0 14px 30px #0009;transform:rotate(4deg);animation:sacode 2.6s ease-in-out infinite}
+.forca .braco{width:46px;height:46px;flex:none}
+.forca b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:21px;line-height:1}
+.forca small{font-weight:600;font-size:12.5px}
+.puff{position:absolute;left:14px;top:-4px}
+.puff i{position:absolute;width:16px;height:16px;border-radius:50%;background:#c6f06a;opacity:0;animation:fumaca 2.2s ease-out infinite}
+.puff i:nth-child(2){animation-delay:.7s;left:14px}.puff i:nth-child(3){animation-delay:1.4s;left:-8px}
+@keyframes fumaca{0%{transform:translateY(0) scale(.5);opacity:.9}100%{transform:translateY(-38px) scale(1.8);opacity:0}}
+@keyframes sacode{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-2deg) scale(1.05)}}
+.forca.mini{position:relative;right:auto;top:auto;display:inline-flex;margin-top:12px}
+@media(max-width:760px){.forca{top:0;right:0;padding:6px 10px 6px 6px}.forca .braco{width:36px;height:36px}.forca b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.forca,.puff i{animation:none!important}.puff{display:none}}
+
 /* janelas */
 dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(560px,100vw);max-height:min(92vh,900px);border-radius:24px;overflow:hidden}
 dialog::backdrop{background:#1a061899}
@@ -346,7 +359,7 @@ body{background:var(--bg);color:var(--ink)}
 .fbg{position:absolute;display:flex;gap:10px;align-items:center;background:#1e0b19eb;border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 14px 30px #0009;animation:flutua 4s ease-in-out infinite alternate}
 .fbg svg{width:34px;height:34px;padding:6px;border-radius:50%;background:#ffb81f1f;color:var(--gold);flex:none}
 .fbg b{display:block;font-size:14px}.fbg small{color:var(--mut);font-size:12.5px}
-.f1{left:0;top:8%}.f2{right:0;bottom:10%;animation-delay:-2s}
+.f1{left:0;top:6%}.f2{left:0;bottom:6%;animation-delay:-2s}
 @media(max-width:760px){.hg{grid-template-columns:1fr}.hi{order:-1}.f1{top:0}.f2{bottom:0}.fbg{padding:8px 12px}}
 .st{text-align:center;margin:0 auto 26px;max-width:640px}
 .st h2{font-size:clamp(28px,3.6vw,40px);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:16px}
@@ -473,7 +486,8 @@ body{background:var(--bg);color:var(--ink)}
    <div class="acts"><a class="btn y" href="#ondas">Montar meu açaí <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="#cardapio">Ver cardápio</a></div>
   </div>
   <div class="hi">
-   <img class="hphoto" src="hero-copos.webp" alt="Dois copos de açaí com leite condensado, um com amendoim e leite em pó, outro com wafer de chocolate e confeitos coloridos" width="859" height="706">
+   <img class="hphoto" src="hero-trio.webp" alt="Dois copos de açaí com leite condensado e confeitos e um copo de batida de açaí com canudinho listrado" width="1086" height="771">
+   <div class="forca f3"><span class="puff" aria-hidden="true"><i></i><i></i><i></i></span><svg class="braco" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 54c-3-9 0-18 7-24l8-8c-3-3-3-9 1-12 4-3 10-2 12 3l2 5c-1 4-4 6-7 7l-3 4c6-3 13-3 18 2 6 5 6 14-1 19-7 5-17 6-26 5-4 0-8 0-11-1z" fill="#13050e"/><path d="M12 50c-2-7 1-14 6-19l9-9c-3-2-3-6-1-8 3-2 6-1 8 2l1 4c-1 2-3 4-6 4l-5 7c6-4 13-4 18 0 5 4 4 11-1 14-6 4-15 5-23 5-2 0-4 0-6-1z" fill="#c6f06a"/><path d="M33 40c3-2 7-2 9 0" stroke="#13050e" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><div><b>700 ml</b><small>Recarrega suas energias!</small></div></div>
    <div class="fbg f1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><div><b>Entrega grátis</b><small>Em todas as regiões</small></div></div>
    <div class="fbg f2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 9 4 20c11 0 16-5 16-16z"/><path d="M4 20L14 10"/></svg><div><b>Monte do seu jeito</b><small><span id="stAc2">24</span> acompanhamentos</small></div></div>
   </div>
@@ -630,7 +644,7 @@ const CATS=[
  {id:'especial',name:'Especial Club',icon:'star',items:[['Sensação 400ml',28,'Feito com frutas vermelhas'],['Sensação 500ml',32,'Feito com frutas vermelhas'],['Banana Split',30],['Club Toys',28,'300ml: açaí, leite Ninho e confete'],['Club Cars',28,'Açaí 300ml com leite Ninho, gotas de chocolate e biju + 1 carrinho surpresa'],['Milk-shake de Açaí 300ml',20,ms],['Milk-shake de Açaí 500ml',24,ms],['Milk-shake de Açaí 700ml',26,ms],['Rocks 300ml',24,rk,1],['Rocks 400ml',28,rk,1],['Rocks 500ml',32,rk,1],['Especial Kinder Bueno',39.99,'Açaí + creme de Kinder Bueno + 1 personagem colecionável',1],['Brownie Cookies',26,'Açaí cremoso com brownie macio e intenso, finalizado com creme de cookies',1],['Milk-shake com Surpresa',28,'Milk-shake de açaí 500ml, trufa Ninho, leite Ninho + 1 ursinho surpresa',1]]},
  {id:'tigela',name:'Tigela Açaí ou Cupuaçu',note:'1 acompanhamento grátis',icon:'bowl',free:1,base:['Açaí','Cupuaçu'],add:1,items:[['Tigela 300ml',22],['Tigela 500ml',27],['Tigela 700ml',32]]},
  {id:'barca',name:'Barca',note:'Para dividir',icon:'boat',add:1,items:[['Barca Pequena',40,'4 acompanhamentos grátis',0,4],['Barca Média',50,'5 acompanhamentos grátis',0,5],['Barca Grande',60,'6 acompanhamentos grátis',0,6]]},
- {id:'batidos',name:'Batidos',icon:'shake',items:[['Batidos 500ml',26],['Batidos 700ml',28],['Pantera Negra 500ml',26,pn],['Pantera Negra 700ml',28,pn]]},
+ {id:'batidos',name:'Batidos',note:'700 ml recarrega suas energias',icon:'shake',items:[['Batidos 500ml',26],['Batidos 700ml',28],['Pantera Negra 500ml',26,pn],['Pantera Negra 700ml',28,pn]]},
  {id:'kids',name:'Kids',icon:'kids',items:[['Pocoyo',17,'Confete e biju'],['Peppa Pig',17,'Confete e biju'],['Dino',17,'Flocos de chocolate, marshmallow e biju']]},
  {id:'cremes',name:'Cremes',icon:'cup',items:[['Creme 500ml',22]]},
  {id:'milk',name:'Milk-shake',icon:'shake',items:[['Milk Shake 300ml',20],['Milk Shake 500ml',24],['Milk Shake 700ml',26]]},
@@ -643,18 +657,20 @@ CATS.find(c=>c.id==='ondas').items.forEach(it=>{it.big=it.img='img/ia-copos.webp
 CATS.find(c=>c.id==='especial').items.slice(0,2).forEach(it=>{it.big=it.img='img/ia-sensacao.webp'});
 CATS.find(c=>c.id==='tigela').items.forEach(it=>{it.big=it.img='img/ia-tigela.webp'});
 CATS.find(c=>c.id==='barca').items.forEach(it=>{it.big=it.img='img/ia-barca.webp'});
+CATS.find(c=>c.id==='batidos').items.slice(0,2).forEach(it=>{it.big=it.img='img/ia-batida.webp'});
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.lo&&!t.dataset.caiu){t.dataset.caiu=1;t.src=t.dataset.lo}},true);
 const pic=(c,it)=>it.img?`<img src="${it.big}" data-lo="${it.img}" alt="" loading="lazy" width="600" height="600">`:svg(c.icon);
 
 // menu
 const $=id=>document.getElementById(id);
 CATS.forEach(c=>c.icon=c.id);
+const FORCA=document.querySelector('.forca.f3').outerHTML.replace('forca f3','forca mini');
 const COR={ondas:['#5a1540','#fff'],especial:['#ffb81f','#2a0819'],tigela:['#97c121','#2a0819'],barca:['#e6cfe0','#2a0819'],batidos:['#2f0a22','#fff'],kids:['#ffb81f','#2a0819'],cremes:['#e6cfe0','#2a0819'],milk:['#97c121','#2a0819'],gulo:['#5a1540','#fff'],bebidas:['#e6cfe0','#2a0819']};
 const opc=n=>n+(n>1?' opções':' opção');
 $('catnav').innerHTML='<a href="#cardapio" data-c="">Todas</a>'+CATS.map(c=>`<a href="#${c.id}" data-c="${c.id}">${esc(c.name)}</a>`).join('')+'<a href="#club" data-c="x">Club da Arara</a>';
 function tiles(){return `<div class="mh"><h2>Cardápio</h2><p>Escolha uma categoria pra ver as opções</p></div><div class="tiles">${CATS.map(c=>{const [bg,fg]=COR[c.id];return `<a class="tile" href="#${c.id}" style="--tb:${bg};--tf:${fg}"><span class="art">${svg(c.id)}</span><b>${esc(c.name)}</b><span>${opc(c.items.length)} · a partir de ${brl(Math.min(...c.items.map(i=>i[1])))}</span>${c.note?`<em>${esc(c.note)}</em>`:''}</a>`}).join('')}</div>`}
 function catView(c){const i=CATS.indexOf(c),nx=CATS[(i+1)%CATS.length],[bg,fg]=COR[c.id];
- return `<a class="back" href="#cardapio">← Todas as categorias</a><div class="banner" id="${c.id}" style="--tb:${bg};--tf:${fg}"><div><h2>${esc(c.name)}</h2><p>${c.note?esc(c.note)+' · ':''}${opc(c.items.length)}</p></div><span class="art">${svg(c.id)}</span></div><div class="grid">${
+ return `<a class="back" href="#cardapio">← Todas as categorias</a><div class="banner" id="${c.id}" style="--tb:${bg};--tf:${fg}"><div><h2>${esc(c.name)}</h2><p>${c.note&&c.id!=='batidos'?esc(c.note)+' · ':''}${opc(c.items.length)}</p>${c.id==='batidos'?FORCA:''}</div><span class="art">${svg(c.id)}</span></div><div class="grid">${
  c.items.map((it,i)=>`<button class="item" data-c="${c.id}" data-i="${i}" ${it[3]?'disabled':''}><span class="ic${it.img?' ph':''}">${pic(c,it)}</span><span class="it"><b>${esc(it[0])}</b>${it[2]?`<span>${esc(it[2])}</span>`:''}<em>${brl(it[1])}</em>${it[3]?'<i class="so">Esgotado</i>':''}</span><span class="plus" aria-hidden="true">+</span></button>`).join('')
  }</div><a class="next" href="#${nx.id}">Próxima: ${esc(nx.name)} →</a>`}
 function route(rolar){const h=location.hash.slice(1),c=CATS.find(x=>x.id===h);$('menu').innerHTML=c?catView(c):tiles();
