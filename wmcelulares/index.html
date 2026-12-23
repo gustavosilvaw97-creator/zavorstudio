@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WM Celulares · Itapuranga</title>
+<meta name="description" content="WM Celulares: iPhone, Samsung, Xiaomi, JBL, PS5 e TV em Itapuranga. Até 18x e seu usado na troca.">
+<meta property="og:title" content="WM Celulares · Itapuranga">
+<meta property="og:description" content="Proposta de site para a WM Celulares, por ZAVOR Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0a6cff;--blue2:#0050d8;--navy:#062a6e;--sky:#e8f1ff;--bg:#f2f4f8;--ink:#1a1f2b;--soft:#5d6577;--line:#e2e6ee;--green:#00a650;--yellow:#ffd200;--red:#e4002b;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;padding-bottom:76px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1240px,94vw);margin-inline:auto}
+.ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;transition:.15s}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue2)}
+.btn-green{background:var(--green);color:#fff}.btn-green:hover{filter:brightness(.95)}
+.btn-wa{background:var(--wa);color:#063d1c}
+.btn-line{border:1.5px solid var(--blue);color:var(--blue);background:#fff}
+.strip{background:var(--navy);color:#dbe7ff;font-size:12.5px}
+.strip .wrap{display:flex;gap:26px;justify-content:center;height:34px;align-items:center;white-space:nowrap;overflow:hidden}
+.strip b{color:#fff}
+@media(max-width:760px){.strip span:nth-child(n+2){display:none}}
+header.top{background:var(--blue);color:#fff;position:sticky;top:0;z-index:40;box-shadow:0 2px 10px #0003}
+.hdr{display:flex;align-items:center;gap:22px;height:76px}
+.logo{display:flex;align-items:center;gap:8px;flex:none}
+.logo img{height:30px}
+.logo span{font:800 14px/1.05 Inter,sans-serif;letter-spacing:.02em}
+.search{flex:1;display:flex;background:#fff;border-radius:10px;overflow:hidden;height:46px}
+.search input{flex:1;border:0;outline:0;padding:0 16px;font:inherit;font-size:15px;color:var(--ink);min-width:0}
+.search button{width:52px;color:var(--blue);display:grid;place-items:center}
+.hact{display:flex;gap:6px;align-items:center}
+.hbtn{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;font-size:12.5px;line-height:1.15;text-align:left}
+.hbtn:hover{background:#ffffff1f}
+.hbtn b{display:block;font-size:13.5px}
+.cartb{position:relative}
+.badge{position:absolute;top:2px;left:24px;min-width:19px;height:19px;border-radius:10px;background:var(--yellow);color:#1a1f2b;font:800 11px/19px Inter,sans-serif;text-align:center;padding:0 4px}
+@media(max-width:860px){.hdr{flex-wrap:wrap;height:auto;padding:12px 0;gap:10px}.search{order:3;flex-basis:100%;height:42px}.hact{margin-left:auto}.hbtn .t{display:none}}
+.menu{background:#fff;border-bottom:1px solid var(--line)}
+.menu .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;height:48px;align-items:center}
+.menu .wrap::-webkit-scrollbar{display:none}
+.menu button,.menu a{white-space:nowrap;padding:8px 12px;border-radius:8px;font-weight:600;font-size:14px;color:#2c3446}
+.menu button:hover,.menu a:hover,.menu .on{background:var(--sky);color:var(--blue)}
+.menu .all{display:flex;gap:6px;align-items:center;color:var(--blue)}
+.menu .hot{color:var(--red)}
+.banners{position:relative;margin-top:16px;border-radius:16px;overflow:hidden;height:340px}
+.slide{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;padding:0 56px;opacity:0;transition:opacity .6s;pointer-events:none}
+.slide.on{opacity:1;pointer-events:auto}
+.s1{background:radial-gradient(circle at 75% 50%,#4fb4ff 0%,#0a6cff 38%,#062a6e 100%)}
+.s2{background:linear-gradient(110deg,#062a6e,#0a6cff 70%,#38a3ff)}
+.s3{background:linear-gradient(110deg,#00843f,#00a650 60%,#3fd17f)}
+.slide .k{display:inline-block;background:var(--yellow);color:#1a1f2b;font:900 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:6px}
+.slide h2{color:#fff;font:900 clamp(28px,4vw,50px)/1.02 Inter,sans-serif;letter-spacing:-.03em;margin:14px 0 10px}
+.slide p{color:#e6efff;font-size:17px;max-width:440px;margin-bottom:20px}
+.slide .btn{background:#fff;color:var(--blue);padding:13px 22px;font-size:15px}
+.s3 .btn{color:var(--green)}
+.slide .art{position:relative;height:100%}
+.slide .art img{position:absolute;filter:drop-shadow(0 20px 24px #0006)}
+.s1 .a1{width:300px;right:4%;top:50%;translate:0 -50%;transform:rotate(-5deg)}
+.s1 .a2{width:150px;left:0;top:18px}
+.s2 .a1{width:200px;right:6%;top:50%;translate:0 -50%}
+.s2 .a2{width:120px;left:4%;bottom:26px;opacity:.95}
+.s3 .a1{width:190px;right:30%;top:50%;translate:0 -50%;transform:rotate(-8deg)}
+.s3 .a2{width:190px;right:2%;top:50%;translate:0 -46%;transform:rotate(6deg)}
+.s3 .swap{position:absolute;right:23%;top:50%;translate:0 -50%;width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--green);box-shadow:0 10px 20px #0003;z-index:2}
+.s3 .swap .ico{width:32px;height:32px}
+.dots{position:absolute;left:50%;bottom:14px;translate:-50% 0;display:flex;gap:8px;z-index:3}
+.dots button{width:9px;height:9px;border-radius:5px;background:#ffffff80;transition:.3s}
+.dots button.on{width:26px;background:#fff}
+.arr{position:absolute;top:50%;translate:0 -50%;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;box-shadow:0 4px 12px #0003;z-index:3}
+.arr.l{left:12px}.arr.r{right:12px}
+@media(max-width:760px){.banners{height:430px}.slide{grid-template-columns:1fr;padding:26px 24px 40px;align-content:start}.slide .art{height:190px}.s1 .a1{width:190px;right:10%}.s1 .a2{width:96px}.s2 .a1{width:140px}.s3 .a1,.s3 .a2{width:130px}.s3 .a1{right:44%}.s3 .swap{right:34%;width:48px;height:48px}.arr{display:none}.slide p{font-size:15px}}
+.bens{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.ben{background:#fff;border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:13px;color:var(--soft)}
+.ben b{display:block;color:var(--ink);font-size:14px}
+.ben .ico{color:var(--blue);width:28px;height:28px}
+@media(max-width:860px){.bens{grid-template-columns:1fr 1fr}}
+.circles{display:flex;justify-content:space-between;gap:10px;margin:26px 0 6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 8px}
+.circ{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:600;min-width:86px}
+.circ .c{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;border:2px solid transparent;transition:.15s;box-shadow:0 2px 8px #0a6cff14}
+.circ .c img{width:58px;height:58px;object-fit:contain}
+.circ .c svg{width:36px;height:36px;stroke:var(--blue);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.circ:hover .c,.circ.on .c{border-color:var(--blue);transform:translateY(-2px)}
+.circ.on{color:var(--blue)}
+section{margin-top:28px}
+.box{background:#fff;border-radius:16px;padding:22px}
+.sh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.sh h2{font:800 22px Inter,sans-serif;letter-spacing:-.01em}
+.sh .more{margin-left:auto;color:var(--blue);font-weight:700;font-size:14px}
+.timer{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);font-weight:600}
+.timer span{background:var(--red);color:#fff;font:800 14px/1 Inter,sans-serif;padding:6px 7px;border-radius:6px;min-width:32px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;position:relative;background:#fff;transition:.15s}
+.card:hover{box-shadow:0 10px 26px #0a1f4a1f;border-color:#cfd9ea}
+.card .ph{height:190px;display:grid;place-items:center;margin-bottom:10px}
+.card .ph img{max-height:180px;max-width:94%;object-fit:contain}
+.card .ph img.tvimg{border:5px solid #15171c;border-bottom-width:8px;border-radius:5px;max-height:120px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;min-height:22px}
+.tg{font:700 11px/1 Inter,sans-serif;padding:5px 7px;border-radius:5px;background:var(--sky);color:var(--blue)}
+.tg.y{background:var(--yellow);color:#1a1f2b}
+.tg.g{background:#e3f7ec;color:var(--green)}
+.card h4{font-weight:500;font-size:14.5px;line-height:1.3;margin-bottom:10px;min-height:38px;color:#2c3446}
+.card .vista{font:900 26px/1 Inter,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.card .vl{font-size:12.5px;color:var(--green);font-weight:700;margin:4px 0 6px}
+.card .inst{font-size:13px;color:var(--soft);margin-bottom:12px;flex:1}
+.card .inst b{color:var(--ink)}
+.card .add{width:100%}
+.card .cons{font:800 20px Inter,sans-serif;color:var(--blue)}
+.empty{grid-column:1/-1;text-align:center;color:var(--soft);padding:36px;border:1px dashed #c9d3e4;border-radius:12px}
+@media(max-width:600px){.card{padding:10px}.card .ph{height:140px}.card .ph img{max-height:130px}.card .vista{font-size:21px}.card h4{font-size:13px}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:860px){.duo{grid-template-columns:1fr}}
+.mini{border-radius:16px;overflow:hidden;position:relative;min-height:190px;padding:26px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.mini h3{font:900 26px/1.05 Inter,sans-serif;letter-spacing:-.02em;max-width:60%}
+.mini p{font-size:14px;opacity:.9;max-width:55%;margin:8px 0 14px}
+.mini .btn{align-self:flex-start;background:#fff;color:var(--ink)}
+.mini img{position:absolute;right:16px;bottom:50%;translate:0 50%;filter:drop-shadow(0 14px 16px #0006)}
+.m1{background:linear-gradient(120deg,#111,#2b2f3a)}
+.m1 img{width:220px}
+.m2{background:linear-gradient(120deg,#062a6e,#0a6cff)}
+.m2 img{width:170px}
+@media(max-width:600px){.m1 img{width:150px}.m2 img{width:120px}}
+.trade{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+@media(max-width:900px){.trade{grid-template-columns:1fr}}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+select{width:100%;background:#fff;border:1.5px solid #cfd8e8;color:var(--ink);border-radius:10px;padding:12px 14px;font:inherit;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#5d6577 50%),linear-gradient(135deg,#5d6577 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:9px 13px;border-radius:9px;border:1.5px solid #cfd8e8;font-size:13.5px;font-weight:600;color:#2c3446}
+.chips button.on{border-color:var(--blue);background:var(--sky);color:var(--blue)}
+.result{background:var(--sky);border-radius:14px;padding:22px;display:flex;flex-direction:column}
+.result .k{font-size:13px;color:var(--soft);font-weight:600}
+.result .v{font:900 38px/1.1 Inter,sans-serif;color:var(--green);margin:4px 0 14px;letter-spacing:-.02em}
+.result .row{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid #cfdcf5;font-size:14.5px}
+.result .note{font-size:12px;color:var(--soft);margin:12px 0 16px}
+.result .btn{margin-top:auto}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.cmp{grid-template-columns:1fr}}
+.cmp .c{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;grid-template-columns:100px 1fr;gap:14px;align-items:center}
+.cmp .c.best{border:2px solid var(--blue)}
+.cmp img{width:100px}
+.cmp h4{font-size:16px;font-weight:800}
+.cmp .p{font-weight:900;color:var(--blue);margin:2px 0 8px}
+.cmp ul{list-style:none;font-size:13px;color:var(--soft);display:grid;gap:4px}
+.cmp li::before{content:"✓ ";color:var(--green);font-weight:800}
+.raffle{border-radius:16px;overflow:hidden;background:linear-gradient(110deg,#062a6e,#0a6cff);color:#fff;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding:26px 34px}
+.raffle .seal{width:130px}
+.raffle .big{font:900 clamp(26px,3.4vw,40px)/1 Inter,sans-serif;letter-spacing:-.02em}
+.raffle .big img{height:.8em;display:inline-block;margin-right:10px;vertical-align:-.04em}
+.raffle p{opacity:.92;margin:8px 0 14px;max-width:520px}
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.steps span{background:#ffffff26;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+.raffle .prize{width:170px;filter:drop-shadow(0 18px 22px #0007)}
+@media(max-width:860px){.raffle{grid-template-columns:1fr;padding:24px}.raffle .seal{display:none}.raffle .prize{width:130px}}
+.store{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:860px){.store{grid-template-columns:1fr}}
+.store p{display:flex;gap:10px;margin-bottom:10px;color:#2c3446}
+.store .ico{color:var(--blue)}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nums div{background:var(--sky);border-radius:12px;padding:14px}
+.nums b{display:block;font:900 26px Inter,sans-serif;color:var(--blue)}
+.nums span{font-size:13px;color:var(--soft)}
+footer{background:var(--navy);color:#c9d7f2;margin-top:34px;padding:34px 0 24px;font-size:13.5px}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px}
+footer h5{color:#fff;font-size:14px;margin-bottom:10px}
+footer li{list-style:none;margin-bottom:6px}
+footer .legal{border-top:1px solid #ffffff1f;margin-top:24px;padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr 1fr}}
+.ov{position:fixed;inset:0;background:#0007;opacity:0;pointer-events:none;transition:.2s;z-index:60}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100vw);background:#fff;z-index:61;transform:translateX(100%);transition:.28s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer .top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--blue);color:#fff}
+.drawer .top h3{font-size:17px}
+.drawer .items{flex:1;overflow:auto;padding:8px 20px}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it img{width:64px;height:64px;object-fit:contain}
+.it h5{font-size:13.5px;font-weight:600}
+.it small{color:var(--soft)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:8px;border:1.5px solid #cfd8e8;font-weight:800}
+.drawer .bot{padding:18px 20px;border-top:1px solid var(--line)}
+.drawer .tot{display:flex;justify-content:space-between;font:900 20px Inter,sans-serif;margin-bottom:4px}
+.drawer .sub{font-size:13px;color:var(--soft);margin-bottom:12px}
+.pay{display:flex;gap:8px;margin-bottom:12px}
+.pay button{flex:1;padding:10px 6px;border-radius:9px;border:1.5px solid #cfd8e8;font-size:13px;font-weight:700}
+.pay button.on{border-color:var(--blue);background:var(--sky);color:var(--blue)}
+.drawer .btn{width:100%}
+.iconbtn{width:38px;height:38px;border-radius:10px;display:grid;place-items:center}
+.toast{position:fixed;left:50%;bottom:92px;translate:-50% 20px;background:var(--ink);color:#fff;font-weight:700;padding:12px 18px;border-radius:10px;opacity:0;transition:.2s;z-index:70;pointer-events:none;font-size:14px}
+.toast.on{opacity:1;translate:-50% 0}
+.prop{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#1a1f2b;color:#fff;box-shadow:0 -6px 20px #0004}
+.prop .wrap{display:flex;align-items:center;gap:12px;height:66px}
+.prop .t{font-size:14px;line-height:1.25}
+.prop .t span{color:#b9c3d6}
+.prop .b{margin-left:auto;display:flex;gap:8px}
+.prop .g2{border:1.5px solid #ffffff55;color:#fff}
+@media(max-width:640px){.prop .t span{display:none}.prop .btn{padding:10px 11px;font-size:12.5px}}
+</style>
+</head>
+<body>
+
+<div class="strip"><div class="wrap">
+  <span>🎄 <b>Natal Mágico WM</b> · compre e concorra a um iPhone 18 Pro Max</span>
+  <span>💳 Até <b>18x</b> no cartão</span>
+  <span>🔄 Seu <b>usado na troca</b></span>
+</div></div>
+
+<header class="top"><div class="wrap hdr">
+  <a class="logo" href="#top"><img src="img/wm-logo.svg" alt="WM Celulares"><span>CELULARES</span></a>
+  <form class="search" id="sForm" role="search"><input id="q" type="search" placeholder="Busque iPhone, Xiaomi, JBL, PS5..." autocomplete="off"><button aria-label="Buscar"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
+  <div class="hact">
+    <a class="hbtn" target="_blank" href="https://wa.me/5562995753951?text=Ol%C3%A1%2C%20vim%20pelo%20site"><svg class="ico" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7l-4.2 1 1.1-4A8 8 0 1 1 20 12z"/></svg><span class="t">Atendimento<b>WhatsApp</b></span></a>
+    <button class="hbtn cartb" id="cartBtn"><svg class="ico" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg><span class="badge" id="count">0</span><span class="t">Meu<b>carrinho</b></span></button>
+  </div>
+</div></header>
+
+<nav class="menu"><div class="wrap" id="menu"></div></nav>
+
+<main class="wrap" id="top">
+  <div class="banners" id="banners">
+    <div class="slide s1 on">
+      <div><span class="k">Oferta especial</span><h2>iPhone 18 Pro Max no Natal Mágico</h2><p>O mais avançado da Apple, com seu usado na troca e parcelado no cartão.</p><button class="btn" data-add="iphone18pm">Quero o meu</button></div>
+      <div class="art"><img class="a2" src="img/natal.webp" alt=""><img class="a1" src="img/iphone18pm.webp" alt="iPhone 18 Pro Max"></div>
+    </div>
+    <div class="slide s2">
+      <div><span class="k">Sorteio WM 10 anos</span><h2>Compre e concorra a um iPhone 18 Pro Max</h2><p>Cada compra na WM vira um número da sorte. Tem super prêmios também.</p><a class="btn" href="#sorteio">Como participar</a></div>
+      <div class="art"><img class="a2" src="img/wm-logo.svg" alt=""><img class="a1" src="img/iphone18pm.webp" alt=""></div>
+    </div>
+    <div class="slide s3">
+      <div><span class="k">Usado na troca</span><h2>Seu celular antigo vale desconto</h2><p>Descubra em segundos quanto vale o seu e pague só a diferença.</p><a class="btn" href="#troca">Simular agora</a></div>
+      <div class="art"><img class="a1" src="img/redmi17.webp" alt=""><span class="swap"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></span><img class="a2" src="img/iphone17.webp" alt=""></div>
+    </div>
+    <button class="arr l" id="prev" aria-label="Anterior"><svg class="ico" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="arr r" id="next" aria-label="Próximo"><svg class="ico" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="bens">
+    <div class="ben"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg><div><b>Até 18x</b>no cartão de crédito</div></div>
+    <div class="ben"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><div><b>Usado na troca</b>pague só a diferença</div></div>
+    <div class="ben"><svg class="ico" viewBox="0 0 24 24"><path d="M3 9l1-5h16l1 5M4 9v11h16V9M9 20v-6h6v6"/></svg><div><b>Retire na loja</b>centro de Itapuranga</div></div>
+    <div class="ben"><svg class="ico" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7l-4.2 1 1.1-4A8 8 0 1 1 20 12z"/></svg><div><b>Atendimento</b>direto no WhatsApp</div></div>
+  </div>
+
+  <div class="circles" id="circles"></div>
+
+  <section class="box" id="ofertas">
+    <div class="sh"><h2 id="gridTitle">Ofertas do dia</h2><div class="timer" id="timer"></div><a class="more" href="#ofertas" data-cat="todos">Ver tudo</a></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="duo">
+    <div class="mini m1"><h3>Som que vira festa</h3><p>JBL Boombox 4 à prova d'água, 34h de bateria.</p><button class="btn" data-cat="som">Ver caixas de som</button><img src="img/jbl.webp" alt="JBL Boombox 4"></div>
+    <div class="mini m2"><h3>Natal gamer</h3><p>PlayStation 5 Digital com controle DualSense.</p><button class="btn" data-cat="games">Ver games</button><img src="img/ps5.webp" alt="PlayStation 5"></div>
+  </section>
+
+  <section class="box" id="troca">
+    <div class="sh"><h2>Usado na troca: quanto vale o seu?</h2></div>
+    <div class="trade">
+      <div>
+        <div class="field"><label>Seu aparelho</label><select id="tModel"></select></div>
+        <div class="field"><label>Armazenamento</label><div class="chips" id="tStore"></div></div>
+        <div class="field"><label>Estado</label><div class="chips" id="tCond"></div></div>
+        <div class="field"><label>Saúde da bateria</label><div class="chips" id="tBat"></div></div>
+        <div class="field" style="margin-bottom:0"><label>Quero trocar por</label><select id="tNew"></select></div>
+      </div>
+      <div class="result">
+        <span class="k">Seu usado vale em torno de</span>
+        <div class="v" id="tVal">R$ 0</div>
+        <div class="row"><span>Aparelho novo</span><b id="tNewP">-</b></div>
+        <div class="row"><span>Você paga só a diferença</span><b id="tDiff">-</b></div>
+        <div class="row"><span>Ou parcelado</span><b id="tInst">-</b></div>
+        <p class="note">Valor estimado. A loja confirma na avaliação presencial.</p>
+        <button class="btn btn-wa" id="tSend"><svg class="ico" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7l-4.2 1 1.1-4A8 8 0 1 1 20 12z"/></svg>Agendar avaliação no WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="box" id="comparar">
+    <div class="sh"><h2>Compare os mais vendidos</h2></div>
+    <div class="cmp" id="cmp"></div>
+  </section>
+
+  <section id="sorteio">
+    <div class="raffle">
+      <img class="seal" src="img/natal.webp" alt="">
+      <div>
+        <div class="big"><img src="img/wm-logo.svg" alt="WM">10 anos</div>
+        <p>Compre na WM e concorra a um iPhone 18 Pro Max e super prêmios. Cada compra vira um número da sorte.</p>
+        <div class="steps"><span>1 · Compre na WM</span><span>2 · Receba seu número</span><span>3 · Acompanhe no Instagram</span></div>
+      </div>
+      <img class="prize" src="img/iphone18pm.webp" alt="iPhone 18 Pro Max">
+    </div>
+  </section>
+
+  <section class="box" id="loja">
+    <div class="sh"><h2>Nossa loja em Itapuranga</h2></div>
+    <div class="store">
+      <div>
+        <p><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Rua 48, Centro · Itapuranga, GO</p>
+        <p><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Seg a sex 8h às 18h30 · Sáb 8h às 13h</p>
+        <p><svg class="ico" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7l-4.2 1 1.1-4A8 8 0 1 1 20 12z"/></svg>(62) 99575-3951</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <a class="btn btn-wa" target="_blank" href="https://wa.me/5562995753951?text=Ol%C3%A1%2C%20vim%20pelo%20site">Falar no WhatsApp</a>
+          <a class="btn btn-line" target="_blank" href="https://www.google.com/maps/search/?api=1&query=WM+Celulares+Itapuranga">Como chegar</a>
+        </div>
+      </div>
+      <div class="nums">
+        <div><b>10 anos</b><span>comemorando com sorteio</span></div>
+        <div><b>25,8 mil</b><span>seguidores no Instagram</span></div>
+        <div><b>18x</b><span>no cartão</span></div>
+        <div><b>1.258</b><span>posts de novidades</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><img src="img/wm-logo.svg" alt="WM Celulares" style="height:30px;margin-bottom:12px"><p>Há quase 10 anos entregando inovação e experiência em Itapuranga.</p></div>
+    <div><h5>Departamentos</h5><ul><li>iPhone</li><li>Xiaomi</li><li>Samsung</li><li>Som e TVs</li><li>Games</li></ul></div>
+    <div><h5>Atendimento</h5><ul><li>(62) 99575-3951</li><li>Seg a sex 8h às 18h30</li><li>Sáb 8h às 13h</li></ul></div>
+    <div><h5>Siga a WM</h5><ul><li><a target="_blank" href="https://www.instagram.com/wmcelulares_/">Instagram @wmcelulares_</a></li></ul></div>
+  </div>
+  <div class="legal"><span>WM Celulares · Itapuranga, GO</span><span>Site por ZAVOR Studio</span></div>
+</div></footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer">
+  <div class="top"><h3>Meu carrinho</h3><button class="iconbtn" id="closeCart" aria-label="Fechar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="items" id="items"></div>
+  <div class="bot">
+    <div class="tot"><span>Total à vista</span><span id="total">R$ 0,00</span></div>
+    <div class="sub" id="totInst"></div>
+    <div class="pay" id="pay"></div>
+    <button class="btn btn-green" id="send"><svg class="ico" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7l-4.2 1 1.1-4A8 8 0 1 1 20 12z"/></svg>Finalizar pedido no WhatsApp</button>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<div class="prop"><div class="wrap">
+  <div class="t"><b>Proposta ZAVOR Studio</b><span> · prévia do site da WM Celulares</span></div>
+  <div class="b">
+    <a class="btn btn-blue" target="_blank" href="https://wa.me/5562999005775?text=Ol%C3%A1%20Gustavo!%20Gostei%20da%20proposta%20do%20site%20da%20WM%20Celulares%20e%20quero%20aprovar.">Aprovar proposta</a>
+    <a class="btn g2" target="_blank" href="https://wa.me/5562999005775?text=Ol%C3%A1%20Gustavo!%20Vi%20a%20proposta%20do%20site%20da%20WM%20Celulares%20e%20quero%20fazer%20uma%20oferta.">Fazer uma oferta</a>
+  </div>
+</div></div>
+
+<script>
+const WA='5562995753951';
+const P=[
+ {id:'iphone18pm',cat:'iphone',name:'iPhone 18 Pro Max 256GB · Tela 6,9" 120Hz, Chip A20 Pro, Câmeras 48MP',short:'iPhone 18 Pro Max 256GB',price:null,img:'img/iphone18pm.webp',tags:[['Oferta especial','y']]},
+ {id:'iphone17',cat:'iphone',name:'iPhone 17 256GB · Tela Super Retina XDR 6,3" 120Hz, Chip A19',short:'iPhone 17 256GB',price:5749.99,inst:543.76,img:'img/iphone17.webp',tags:[['Natal Mágico','']]},
+ {id:'redmi17',cat:'xiaomi',name:'Redmi Note 17 4G 256GB · Bateria 7.700mAh, AMOLED 6,99", IP65',short:'Redmi Note 17 4G 256GB',price:1699.99,inst:160.76,img:'img/redmi17.webp',tags:[['Natal Mágico',''],['Bateria gigante','g']]},
+ {id:'ps5',cat:'games',name:'PlayStation 5 Digital · Controle DualSense, jogos em até 4K',short:'PlayStation 5 Digital',price:4690,inst:443.52,img:'img/ps5.webp',tags:[['Natal Mágico','']]},
+ {id:'jbl',cat:'som',name:'Caixa de Som JBL Boombox 4 · À prova d\'água IP68, 34h de bateria',short:'JBL Boombox 4',price:2199.99,inst:208.05,img:'img/jbl.webp',tags:[['Natal Mágico','']]},
+ {id:'tv50',cat:'tv',name:'Smart TV LG QNED 4K 50" · webOS, Tecnologia QNED',short:'TV LG QNED 4K 50"',price:2420,inst:228.69,img:'img/tv.webp',tv:1,tags:[['Natal Mágico','']]},
+ {id:'tv85',cat:'tv',name:'Smart TV LG QNED 4K 85" · Cinema em casa, webOS',short:'TV LG QNED 4K 85"',price:6560,inst:619.92,img:'img/tv.webp',tv:1,tags:[['Natal Mágico','']]},
+ {id:'starlink',cat:'internet',name:'Starlink Mini X · Internet rápida na fazenda, estrada e viagem',short:'Starlink Mini X',price:579.99,inst:54.85,img:'img/starlink.webp',tags:[['Natal Mágico',''],['Só 1,1 kg','g']]},
+];
+const ICON={
+ todos:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+ samsung:'<rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="5" r=".5"/><path d="M10 19h4"/>',
+ acess:'<path d="M3 14a9 9 0 0 1 18 0v4a2 2 0 0 1-2 2h-1v-6h3M3 14v4a2 2 0 0 0 2 2h1v-6H3"/>',
+};
+const CATS=[['todos','Todos',null],['iphone','iPhone','img/iphone17.webp'],['xiaomi','Xiaomi','img/redmi17.webp'],['samsung','Samsung',null],['som','Som','img/jbl.webp'],['games','Games','img/ps5.webp'],['tv','TVs','img/tv.webp'],['internet','Internet','img/starlink.webp'],['acess','Acessórios',null]];
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+let cat='todos',query='',cart={},pay='Pix';
+try{cart=JSON.parse(localStorage.getItem('wm_cart')||'{}')}catch(e){}
+const $=s=>document.querySelector(s);
+
+$('#menu').innerHTML=`<button class="all" data-cat="todos"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Todos os departamentos</button>`+
+ CATS.slice(1).map(([k,n])=>`<button data-cat="${k}">${n}</button>`).join('')+`<a class="hot" href="#troca">Usado na troca</a><a class="hot" href="#sorteio">Sorteio 10 anos</a>`;
+$('#circles').innerHTML=CATS.map(([k,n,img])=>`<button class="circ" data-cat="${k}"><span class="c">${img?`<img src="${img}" alt="">`:`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`}</span>${n}</button>`).join('');
+
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-cat]');if(c){e.preventDefault();cat=c.dataset.cat;query='';$('#q').value='';renderGrid();$('#ofertas').scrollIntoView({behavior:'smooth',block:'start'});return}
+ const a=e.target.closest('[data-add]');if(a)add(a.dataset.add);
+});
+$('#sForm').onsubmit=e=>{e.preventDefault();query=$('#q').value.trim().toLowerCase();cat='todos';renderGrid();$('#ofertas').scrollIntoView({behavior:'smooth'})};
+$('#q').oninput=()=>{query=$('#q').value.trim().toLowerCase();if(query)cat='todos';renderGrid()};
+
+function renderGrid(){
+ const list=P.filter(p=>(cat=='todos'||p.cat==cat)&&(!query||p.name.toLowerCase().includes(query)));
+ const cn=CATS.find(c=>c[0]==cat)[1];
+ $('#gridTitle').textContent=query?`Resultados para "${$('#q').value}"`:cat=='todos'?'Ofertas do dia':cn;
+ document.querySelectorAll('.circ,.menu [data-cat]').forEach(b=>b.classList.toggle('on',b.dataset.cat==cat&&!query));
+ $('#grid').innerHTML=list.length?list.map(p=>`<div class="card">
+  <div class="ph"><img class="${p.tv?'tvimg':''}" src="${p.img}" alt="${p.short}"></div>
+  <div class="tags">${p.tags.map(([t,c])=>`<span class="tg ${c}">${t}</span>`).join('')}</div>
+  <h4>${p.name}</h4>
+  ${p.price?`<div class="vista">${brl(p.price)}</div><div class="vl">à vista no Pix ou dinheiro</div><div class="inst">ou <b>12x de ${brl(p.inst)}</b> no cartão</div>`
+   :`<div class="cons">Preço especial</div><div class="vl">condição exclusiva de Natal</div><div class="inst">consulte no WhatsApp</div>`}
+  <button class="btn btn-green add" data-add="${p.id}">${p.price?'Comprar':'Quero esse'}</button></div>`).join('')
+ :`<div class="empty">${query?'Nenhum produto encontrado.':`Os produtos de ${cn} entram aqui com fotos e preços da loja.`}<br><br><a class="btn btn-wa" target="_blank" href="https://wa.me/${WA}?text=${encodeURIComponent('Olá! Vocês têm '+(query||cn)+'?')}">Perguntar no WhatsApp</a></div>`;
+}
+renderGrid();
+
+function tick(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);let s=Math.floor((m-n)/1000);const h=Math.floor(s/3600);s%=3600;const mi=Math.floor(s/60),se=s%60;
+ $('#timer').innerHTML=`Acaba em <span>${String(h).padStart(2,'0')}</span>:<span>${String(mi).padStart(2,'0')}</span>:<span>${String(se).padStart(2,'0')}</span>`}
+tick();setInterval(tick,1000);
+
+const S=[...document.querySelectorAll('.slide')];let si=0,st;
+$('#dots').innerHTML=S.map((_,i)=>`<button aria-label="Banner ${i+1}"></button>`).join('');
+function go(i){si=(i+S.length)%S.length;S.forEach((s,k)=>s.classList.toggle('on',k==si));[...$('#dots').children].forEach((d,k)=>d.classList.toggle('on',k==si));clearInterval(st);st=setInterval(()=>go(si+1),5000)}
+$('#dots').onclick=e=>{const b=e.target.closest('button');if(b)go([...$('#dots').children].indexOf(b))};
+$('#prev').onclick=()=>go(si-1);$('#next').onclick=()=>go(si+1);go(0);
+
+function add(id){cart[id]=(cart[id]||0)+1;save();toast('Adicionado ao carrinho');$('#count').animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:350})}
+function save(){try{localStorage.setItem('wm_cart',JSON.stringify(cart))}catch(e){};renderCart()}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1600)}
+function renderCart(){
+ const ids=Object.keys(cart).filter(k=>cart[k]>0&&P.find(x=>x.id==k));
+ $('#count').textContent=ids.reduce((s,k)=>s+cart[k],0);
+ let tot=0,consult=false;
+ $('#items').innerHTML=ids.length?ids.map(k=>{const p=P.find(x=>x.id==k);if(p.price)tot+=p.price*cart[k];else consult=true;
+  return `<div class="it"><img src="${p.img}" alt=""><div><h5>${p.short}</h5><small>${p.price?brl(p.price)+' à vista':'Preço especial'}</small></div>
+  <div class="qty"><button data-q="${k}" data-d="-1">−</button><b>${cart[k]}</b><button data-q="${k}" data-d="1">+</button></div></div>`}).join('')
+ :'<p style="color:var(--soft);padding:30px 0;text-align:center">Seu carrinho está vazio.</p>';
+ $('#total').textContent=brl(tot)+(consult?' + consulta':'');
+ $('#totInst').textContent=tot?'ou parcelado em até 18x no cartão':'';
+ $('#pay').innerHTML=['Pix','Cartão','Usado na troca'].map(x=>`<button class="${x==pay?'on':''}" data-pay="${x}">${x}</button>`).join('');
+}
+$('#items').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;cart[b.dataset.q]=Math.max(0,cart[b.dataset.q]+ +b.dataset.d);save()};
+$('#pay').onclick=e=>{const b=e.target.closest('[data-pay]');if(!b)return;pay=b.dataset.pay;renderCart()};
+const open=v=>{$('#drawer').classList.toggle('on',v);$('#ov').classList.toggle('on',v)};
+$('#cartBtn').onclick=()=>open(true);$('#closeCart').onclick=()=>open(false);$('#ov').onclick=()=>open(false);
+$('#send').onclick=()=>{const ids=Object.keys(cart).filter(k=>cart[k]>0&&P.find(x=>x.id==k));if(!ids.length){toast('Adicione um produto primeiro');return}
+ let tot=0;const lines=ids.map(k=>{const p=P.find(x=>x.id==k);if(p.price)tot+=p.price*cart[k];return `• ${cart[k]}x ${p.short}${p.price?' · '+brl(p.price):' · consultar preço'}`});
+ const msg=`Olá, WM! Quero fazer este pedido pelo site:\n\n${lines.join('\n')}\n\nTotal à vista: ${brl(tot)}\nPagamento: ${pay}`;
+ window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank')};
+renderCart();
+
+const CMP=[['iphone18pm','iPhone 18 Pro Max','Preço especial',['Tela 6,9" 120Hz','Chip A20 Pro','Câmeras de 48MP'],1],['iphone17','iPhone 17','R$ 5.749,99',['Tela 6,3" 120Hz','Chip A19','Câmera dupla de 48MP']],['redmi17','Redmi Note 17','R$ 1.699,99',['Bateria de 7.700mAh','AMOLED de 6,99"','Câmera de 50MP']]];
+$('#cmp').innerHTML=CMP.map(([id,n,p,s,b])=>`<div class="c${b?' best':''}"><img src="img/${id}.webp" alt="${n}"><div><h4>${n}</h4><div class="p">${p}</div><ul>${s.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+
+const USED={'iPhone 16 Pro Max':4300,'iPhone 16 Pro':3700,'iPhone 16':2900,'iPhone 15 Pro Max':3500,'iPhone 15 Pro':3000,'iPhone 15':2300,'iPhone 14 Pro Max':2700,'iPhone 14':1700,'iPhone 13':1350,'iPhone 12':950,'iPhone 11':700,'Samsung Galaxy S24':2100,'Samsung Galaxy A55':1050,'Samsung Galaxy A35':800,'Samsung Galaxy A15':400,'Redmi Note 14':650,'Redmi Note 13':500,'Poco X7':900,'Outro modelo':300};
+const ST=[['128GB',1],['256GB',1.12],['512GB',1.22]],CO=[['Perfeito',1],['Bom',.85],['Marcas de uso',.68]],BA=[['Acima de 85%',1],['De 80 a 85%',.92],['Abaixo de 80%',.82]];
+let t={st:0,co:0,ba:0},tv=0;
+$('#tModel').innerHTML=Object.keys(USED).map(k=>`<option>${k}</option>`).join('');$('#tModel').value='iPhone 13';
+$('#tNew').innerHTML=P.filter(p=>p.cat=='iphone'||p.cat=='xiaomi').map(p=>`<option value="${p.id}">${p.short}${p.price?' · '+brl(p.price):''}</option>`).join('');$('#tNew').value='iphone17';
+function chips(el,arr,key){el.innerHTML=arr.map((a,i)=>`<button class="${i==t[key]?'on':''}" data-i="${i}">${a[0]}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;t[key]=+b.dataset.i;chips(el,arr,key);calc()}}
+chips($('#tStore'),ST,'st');chips($('#tCond'),CO,'co');chips($('#tBat'),BA,'ba');
+function calc(){tv=Math.round(USED[$('#tModel').value]*ST[t.st][1]*CO[t.co][1]*BA[t.ba][1]/10)*10;$('#tVal').textContent=brl(tv);
+ const n=P.find(p=>p.id==$('#tNew').value);
+ if(n.price){$('#tNewP').textContent=brl(n.price);const d=Math.max(0,n.price-tv);$('#tDiff').textContent=brl(d);$('#tInst').textContent='12x de '+brl(d*(n.inst/n.price))}
+ else{$('#tNewP').textContent='Preço especial';$('#tDiff').textContent='Consulte';$('#tInst').textContent='Até 18x'}}
+['#tModel','#tNew'].forEach(s=>$(s).onchange=calc);calc();
+$('#tSend').onclick=()=>{const n=P.find(p=>p.id==$('#tNew').value);
+ const msg=`Olá, WM! Quero avaliar meu usado pelo site:\n\nMeu aparelho: ${$('#tModel').value} ${ST[t.st][0]}\nEstado: ${CO[t.co][0]} · Bateria ${BA[t.ba][0]}\nEstimativa do site: ${brl(tv)}\n\nQuero trocar por: ${n.short}`;
+ window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank')};
+</script>
+</body>
+</html>
