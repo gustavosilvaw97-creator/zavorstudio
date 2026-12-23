@@ -40,8 +40,18 @@ h1{font:900 clamp(32px,5vw,56px)/1.02 Inter,sans-serif;letter-spacing:-.03em;mar
 @keyframes p{50%{transform:scale(1.05)}}
 ul{list-style:none;margin-top:18px;display:grid;gap:8px;font-size:14.5px;color:#e3edff}
 li::before{content:"✦ ";color:#4fd2ff}
+.costs{margin-top:26px;background:#ffffff0a;border:1px solid #ffffff1f;border-radius:20px;padding:24px}
+.costs h2{font:800 20px Inter,sans-serif;margin-bottom:4px}
+.costs .sub{font-size:14px;color:#c9d9f7;margin-bottom:14px}
+.crow{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid #ffffff1a}
+.crow b{font-size:15.5px}
+.crow small{display:block;color:#a9c3ee;font-size:13px}
+.crow .v{text-align:right;font:900 22px Inter,sans-serif;white-space:nowrap}
+.crow .v i{display:block;font:700 11px Inter,sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#7fd0ff}
+.pay{margin-top:14px;font-size:14px;color:#e3edff}
+.pay b{color:#ffd200}
 .steps{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:760px){.steps{grid-template-columns:1fr}}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr!important}}@media(max-width:520px){.steps{grid-template-columns:1fr!important}.crow .v{font-size:18px}}
 .st{background:#ffffff0a;border:1px solid #ffffff1f;border-radius:16px;padding:18px}
 .st b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#4fd2ff,#0a6cff);color:#03123a;font-weight:900;margin-bottom:10px}
 .st h3{font-size:16px;margin-bottom:4px}
@@ -100,10 +110,21 @@ footer{padding:26px 0 40px;color:#a9c3ee;font-size:13px;display:flex;justify-con
     </div>
   </div>
 
-  <div class="steps">
-    <div class="st"><b>1</b><h3>Aprovar a proposta</h3><p>Vocês aprovam e a gente combina os detalhes.</p></div>
-    <div class="st"><b>2</b><h3>Fotos e preços</h3><p>A WM manda os produtos e preços que quer no site.</p></div>
-    <div class="st"><b>3</b><h3>Site no ar</h3><p>No endereço da WM, pronto pra divulgar no Instagram.</p></div>
+  <div class="costs">
+    <h2>Custos por conta da WM</h2>
+    <p class="sub">O que a loja paga depois que o site estiver no ar.</p>
+    <div class="crow"><div><b>Domínio</b><small>O endereço do site (ex.: wmcelulares.com.br), registrado no nome ou no CNPJ da WM</small></div><div class="v">R$ 40<i>por ano</i></div></div>
+    <div class="crow"><div><b>Manutenção do site</b><small>Hospedagem inclusa + troca de produtos e preços a cada 10 dias</small></div><div class="v">R$ 328<i>por mês</i></div></div>
+    <div class="crow"><div><b>Google Play</b><small>Só se fizer o aplicativo: conta pra publicar o app de Android</small></div><div class="v">R$ 130<i>uma vez</i></div></div>
+    <div class="crow"><div><b>Apple</b><small>Só se fizer o aplicativo: conta pra publicar o app de iPhone</small></div><div class="v">R$ 510<i>por ano</i></div></div>
+    <p class="pay"><b>Pagamento do site:</b> metade na aprovação e metade na entrega.</p>
+  </div>
+
+  <div class="steps" style="grid-template-columns:repeat(4,1fr)">
+    <div class="st"><b>1</b><h3>Aprovar a proposta</h3><p>Vocês aprovam e pagam a primeira metade.</p></div>
+    <div class="st"><b>2</b><h3>Registrar o domínio</h3><p>O endereço do site fica no nome ou CNPJ da WM.</p></div>
+    <div class="st"><b>3</b><h3>Fotos e preços</h3><p>A WM manda os produtos e preços que quer no site.</p></div>
+    <div class="st"><b>4</b><h3>Site no ar</h3><p>Pronto pra divulgar no Instagram e no WhatsApp.</p></div>
   </div>
 
   <div class="cta">
