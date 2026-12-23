@@ -642,6 +642,7 @@ const svg=n=>`<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
 CATS.find(c=>c.id==='ondas').items.forEach(it=>{it.big=it.img='img/ia-copos.webp'});
 CATS.find(c=>c.id==='especial').items.slice(0,2).forEach(it=>{it.big=it.img='img/ia-sensacao.webp'});
 CATS.find(c=>c.id==='tigela').items.forEach(it=>{it.big=it.img='img/ia-tigela.webp'});
+CATS.find(c=>c.id==='barca').items.forEach(it=>{it.big=it.img='img/ia-barca.webp'});
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.lo&&!t.dataset.caiu){t.dataset.caiu=1;t.src=t.dataset.lo}},true);
 const pic=(c,it)=>it.img?`<img src="${it.big}" data-lo="${it.img}" alt="" loading="lazy" width="600" height="600">`:svg(c.icon);
 
