@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -256,6 +256,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:760px){.promo .in{grid-template-columns:1fr;min-height:0}.promo img.ph{position:relative;width:100%;height:auto;order:-1;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-over;mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}.promo .tx{padding:4px max(5vw,16px) 32px;margin-top:-34px}.promo .aqui{margin-left:24px}.promo .tag{top:12px;bottom:auto;right:16px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.promo .big{animation:none}}
 
+/* som */
+.somb{position:fixed;z-index:30;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:52px;padding:0 16px 0 12px;border-radius:999px;border:0;background:var(--plum);color:#fff;display:flex;gap:8px;align-items:center;font:600 15px Outfit,system-ui,sans-serif;box-shadow:0 8px 24px #2a092755;cursor:pointer}
+.somb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.somb .sl{display:none}
+.somb.off{background:#6b5a68}.somb.off .sl{display:inline}
+.somb.toca svg{animation:pulo 1.1s ease-in-out infinite}
+@media(max-width:600px){.somb span{display:none}.somb{padding:0 14px}}
+
 /* janelas */
 dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(560px,100vw);max-height:min(92vh,900px);border-radius:24px;overflow:hidden}
 dialog::backdrop{background:#1a061899}
@@ -443,6 +451,7 @@ label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
  <div class="wrap"><span>Açaí Club · Itapuranga-GO</span><span>Site por ZAVOR Studio</span></div>
 </footer>
 
+<button class="somb" id="somBtn" type="button" aria-pressed="true" title="Ligar ou desligar a música e os sons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path class="sl" d="M3 3l18 18" stroke="#ffb81f" stroke-width="2.6"/></svg><span id="somTx">Som ligado</span></button>
 <button class="btn y fab" id="fab" hidden><i id="fabN">0</i><span id="fabT">Ver pedido</span></button>
 
 <dialog id="dProd"><div class="dl">
@@ -570,7 +579,7 @@ $('pAdd').onclick=()=>{
  else if(free&&p.free.length<free)err=`Escolha ${free} acompanhamentos grátis (faltam ${free-p.free.length}).`;
  if(err){const e=$('pErr');e.textContent=err;e.hidden=false;e.scrollIntoView({block:'nearest'});return}
  cart.push({cat:c.id,name:it[0],price:it[1],base:p.base||'',free:p.free,extras:p.extras,obs:$('pObs').value.trim(),q:qty});
- save();fab();dP.close();toast(it[0]+' adicionado');
+ save();fab();dP.close();toast(it[0]+' adicionado');Som.fx('add');
 };
 
 // pedido + cadastro pelo WhatsApp
@@ -721,7 +730,7 @@ const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'
 let giro='';try{giro=localStorage.getItem('acaiclub-giro')||''}catch(e){}
 $('rolDia').innerHTML=`<h3>Roleta da Sorte</h3><p>Gire grátis uma vez por dia e ganhe cupom pro seu açaí. A cada pedido, mais um giro.</p>${rodaBox('dia','Girar grátis')}`;
 if(giro===hoje()){const b=$('rolDia').querySelector('[data-spin]');b.disabled=true;b.textContent='Volte amanhã pra girar de novo'}
-function confete(el){if(calmo())return;const host=el.closest('dialog')||document.body,r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/3,cores=['#ffb81f','#97c121','#e8384f','#e6cfe0','#4fb3e8','#ffffff'];
+function confete(el){Som.fx('win');if(calmo())return;const host=el.closest('dialog')||document.body,r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/3,cores=['#ffb81f','#97c121','#e8384f','#e6cfe0','#4fb3e8','#ffffff'];
  for(let k=0;k<40;k++){const c=document.createElement('i');c.className='cf';c.style.cssText=`left:${cx}px;top:${cy}px;background:${cores[k%6]};--x:${(Math.random()*2-1)*200}px;--y:${-70-Math.random()*170}px;--r:${Math.round(Math.random()*720)}deg;animation-delay:${(Math.random()*.12).toFixed(2)}s`;host.append(c);setTimeout(()=>c.remove(),1500)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-spin]');if(!b||b.disabled)return;
  const box=b.closest('.rbox'),w=box.querySelector('.w'),res=box.querySelector('.res'),dia=b.dataset.spin==='dia';
@@ -729,7 +738,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-spin]');if
  b.disabled=true;b.textContent='Girando...';res.textContent='';
  const tot=FATIAS.reduce((s,f)=>s+f[4],0);let r=Math.random()*tot,i=0;for(;i<FATIAS.length;i++){r-=FATIAS[i][4];if(r<0)break}
  const n=FATIAS.length,meio=(i+.5)*360/n,ang=360*6+(360-meio)+(Math.random()*.5-.25)*360/n;
- w.style.transform=`rotate(${ang}deg)`;
+ w.style.transform=`rotate(${ang}deg)`;Som.giro(calmo()?0:4.2);
  setTimeout(()=>{const f=FATIAS[i];
   if(f[3]){addCup(...f[3]);saveClub();renderClub();res.textContent=`Você ganhou: ${f[3][0]}! Já está nos seus cupons.`;confete(box)}
   else res.textContent=dia?'Quase! Amanhã tem outro giro.':'Quase! No próximo pedido tem outro giro.';
@@ -758,7 +767,7 @@ function loop(now){
  if(g.keys.ArrowLeft)g.x-=380*dt;if(g.keys.ArrowRight)g.x+=380*dt;g.x=Math.max(40,Math.min(g.w-40,g.x));
  g.spawn-=dt;if(g.spawn<=0){g.spawn=Math.max(.3,.78-el*.016);const r=Math.random();g.items.push({x:22+Math.random()*(g.w-44),y:-30,v:130+el*7+Math.random()*70,k:r<.45?'a':r<.82?(Math.random()<.5?'m':'b'):'p',rot:Math.random()*6})}
  const bw=Math.min(96,g.w*.24),bh=bw*815/648,by=g.h-bh-4;
- for(const it of g.items){it.y+=it.v*dt;it.rot+=dt*2;if(!it.hit&&it.y>by-6&&it.y<by+44&&Math.abs(it.x-g.x)<bw/2+10){it.hit=1;const pt=it.k==='a'?2:it.k==='p'?-3:1;g.score=Math.max(0,g.score+pt);g.pops.push({x:it.x,y:by,t:0,s:pt})}}
+ for(const it of g.items){it.y+=it.v*dt;it.rot+=dt*2;if(!it.hit&&it.y>by-6&&it.y<by+44&&Math.abs(it.x-g.x)<bw/2+10){it.hit=1;const pt=it.k==='a'?2:it.k==='p'?-3:1;g.score=Math.max(0,g.score+pt);g.pops.push({x:it.x,y:by,t:0,s:pt});Som.fx(pt>0?'catch':'bad')}}
  g.items=g.items.filter(i=>!i.hit&&i.y<g.h+40);
  for(const p of g.pops)p.t+=dt;g.pops=g.pops.filter(p=>p.t<.8);
  scene(g);$('gScore').textContent=g.score+(g.score===1?' ponto':' pontos');$('gTime').textContent=Math.ceil(left)+'s';
@@ -790,6 +799,55 @@ function fim(sc){
  else msg=`<p>Faltou pouco! Faça 15 pontos pra ganhar um cupom de 5%.</p>`;
  over(`<h3>${sc} ${sc===1?'ponto':'pontos'}</h3>${msg}<div class="row"><button class="btn y" data-g="go">Jogar de novo</button><button class="btn ghost" data-g="${pct?'menu':'club'}">${pct?'Fazer meu pedido':'Ver o Cartão Club'}</button></div>`);
 }
+
+
+// som: musica tropical e barulhinhos (tudo gerado no navegador)
+const Som=(()=>{
+ let ctx=null,mestre,mus,efx,ruido,ligado=true,tocando=false,timer=0,prox=0,passo=0;
+ try{ligado=localStorage.getItem('acaiclub-som')!=='off'}catch(e){}
+ const hz=m=>440*Math.pow(2,(m-69)/12);
+ function init(){if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+  ctx=new AC();mestre=ctx.createGain();mestre.gain.value=ligado?1:0;mestre.connect(ctx.destination);
+  mus=ctx.createGain();mus.gain.value=.13;mus.connect(mestre);efx=ctx.createGain();efx.gain.value=.3;efx.connect(mestre);
+  const eco=ctx.createDelay();eco.delayTime.value=.29;const vol=ctx.createGain();vol.gain.value=.22;const mol=ctx.createGain();mol.gain.value=.16;
+  mus.connect(eco);eco.connect(vol);vol.connect(eco);eco.connect(mol);mol.connect(mestre);
+  ruido=ctx.createBuffer(1,ctx.sampleRate*.2,ctx.sampleRate);const d=ruido.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  return true}
+ function nota(t,f,v,dur,tipo,dest,brilho){const o=ctx.createOscillator(),g=ctx.createGain();o.type=tipo||'sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g);g.connect(dest||mus);o.start(t);o.stop(t+dur+.05);
+  if(brilho){const o2=ctx.createOscillator(),g2=ctx.createGain();o2.frequency.value=f*brilho;g2.gain.setValueAtTime(v*.22,t);g2.gain.exponentialRampToValueAtTime(.0008,t+.07);o2.connect(g2);g2.connect(dest||mus);o2.start(t);o2.stop(t+.12)}}
+ function chocalho(t,v){const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=ruido;f.type='highpass';f.frequency.value=6500;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+.05);s.connect(f);f.connect(g);g.connect(mus);s.start(t);s.stop(t+.07)}
+ function bumbo(t){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(48,t+.12);g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.0008,t+.18);o.connect(g);g.connect(mus);o.start(t);o.stop(t+.2)}
+ // C - Am - F - G, 104 bpm
+ const ACOR=[[48,[60,64,67,72]],[45,[57,60,64,69]],[41,[57,60,65,69]],[43,[55,59,62,67]]];
+ const ARP={0:0,3:1,6:2,8:3,10:2,13:1,14:3};
+ const MEL=[{0:[76,3],4:[79,2],6:[81,2],8:[79,4],12:[76,3]},{0:[72,3],3:[76,3],6:[74,2],8:[72,6]},{0:[69,3],3:[72,3],6:[77,2],8:[76,2],10:[74,2],12:[72,3]},{0:[74,4],4:[71,4],8:[67,6]}];
+ const PASSO=60/104/4;
+ function tocar(t,p){const comp=Math.floor(p/16)%4,i=p%16,ciclo=Math.floor(p/64)%2,[b,ac]=ACOR[comp];
+  if(i in ARP)nota(t,hz(ac[ARP[i]]),.32,.5,'sine',mus,4);
+  if(i===0||i===8)bumbo(t);
+  if(i===0||i===8)nota(t,hz(b),.5,.4,'triangle');if(i===6||i===14)nota(t,hz(b+7),.38,.3,'triangle');
+  if(i%2===1)chocalho(t,i%4===3?.09:.05);
+  if(ciclo===1){const m=MEL[comp][i];if(m){nota(t,hz(m[0]),.2,m[1]*PASSO+.25,'sine',mus);nota(t,hz(m[0])*2,.05,m[1]*PASSO*.6,'sine',mus)}}}
+ function agenda(){while(prox<ctx.currentTime+.15){tocar(prox,passo);prox+=PASSO;passo++}}
+ function play(){if(!init()||tocando||!ligado)return;ctx.resume();tocando=true;prox=ctx.currentTime+.08;timer=setInterval(agenda,30);visual()}
+ function stop(){tocando=false;clearInterval(timer)}
+ function visual(){const b=$('somBtn');b.classList.toggle('off',!ligado);b.classList.toggle('toca',ligado&&tocando);b.setAttribute('aria-pressed',String(ligado));$('somTx').textContent=ligado?'Som ligado':'Som desligado'}
+ function fx(k){if(!ligado||!init())return;ctx.resume();const t=ctx.currentTime+.01;
+  if(k==='pop'){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(980,t+.07);g.gain.setValueAtTime(.45,t);g.gain.exponentialRampToValueAtTime(.0008,t+.12);o.connect(g);g.connect(efx);o.start(t);o.stop(t+.14)}
+  else if(k==='add'){nota(t,hz(79),.5,.35,'sine',efx,4);nota(t+.09,hz(84),.5,.5,'sine',efx,4)}
+  else if(k==='win'){[72,76,79,84,88].forEach((m,i)=>nota(t+i*.075,hz(m),.42,.45,'sine',efx,4))}
+  else if(k==='catch')nota(t,hz(84),.35,.15,'sine',efx,4);
+  else if(k==='bad'){const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.setValueAtTime(300,t);o.frequency.exponentialRampToValueAtTime(120,t+.2);g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.0008,t+.22);o.connect(g);g.connect(efx);o.start(t);o.stop(t+.25)}}
+ function giro(D){if(!ligado||!init()||!D)return;const t0=ctx.currentTime+.02,N=30;for(let k=0;k<N;k++){const t=t0+D*Math.pow(k/N,2.3);nota(t,1500,.16,.03,'square',efx)}}
+ function alternar(){ligado=!ligado;try{localStorage.setItem('acaiclub-som',ligado?'on':'off')}catch(e){}
+  if(init())mestre.gain.setTargetAtTime(ligado?1:0,ctx.currentTime,.05);if(ligado)play();else stop();visual()}
+ document.addEventListener('pointerdown',e=>{if(e.target.closest('#somBtn'))return;play()},{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(ligado)ctx.resume()});
+ document.addEventListener('click',e=>{if(e.target.closest('.tile,.item,.btn:not(#somBtn),.cats a,.chips a,.tabs button,.cup,.x,.hint,#arara,.qty button,.op,.back,.next,.rm,.pay label'))fx('pop')},true);
+ return{fx,giro,alternar,visual};
+})();
+$('somBtn').addEventListener('click',()=>Som.alternar());Som.visual();
 
 // botões da proposta
 const zv=t=>'https://wa.me/'+ZAVOR+'?text='+encodeURIComponent(t);
