@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proposta · Site Casa Velox</title>
+<meta name="description" content="Proposta da ZAVOR Studio para o site da Casa Velox.">
+<meta property="og:title" content="Proposta · Site Casa Velox">
+<meta property="og:description" content="Site completo da Casa Velox com preço de parceria, 22% abaixo do mercado.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font:15px/1.5 Inter,system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 85% 0%,#9b3a8077,transparent 45%),radial-gradient(circle at 0% 100%,#742c5e88,transparent 50%),linear-gradient(160deg,#120410,#3a0d30 70%,#742c5e)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:48px 48px;mask:radial-gradient(circle at 50% 30%,#000 20%,transparent 75%);-webkit-mask:radial-gradient(circle at 50% 30%,#000 20%,transparent 75%)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1040px,92vw);margin-inline:auto;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;padding:26px 0}
+header img{height:56px;border-radius:50%;box-shadow:0 0 0 2px #a6ce3966,0 0 22px #a6ce3955}
+header span{font-size:13px;color:#d9bfd2;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.hero{padding:30px 0 26px}
+.eb{font:800 12px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c8ec5a}
+h1{font:900 clamp(32px,5vw,56px)/1.02 Inter,sans-serif;letter-spacing:-.03em;margin:12px 0 14px;text-shadow:0 4px 30px #9b3a8088}
+.lead{color:#ecd3e5;font-size:17px;max-width:600px}
+.prev{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:12px 18px;border-radius:12px;border:1.5px solid #a6ce3988;color:#fff;font-weight:700;background:#ffffff0d}
+.prev:hover{background:#ffffff1a}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:14px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.oc{background:#ffffff0f;border:1px solid #ffffff26;border-radius:20px;padding:26px;backdrop-filter:blur(6px);position:relative}
+.oc.main{border:2px solid #a6ce39;box-shadow:0 0 34px -6px #a6ce39aa}
+.tagx{position:absolute;top:-12px;right:18px;background:#a6ce39;color:#22300a;font:900 11px Inter,sans-serif;letter-spacing:.1em;padding:6px 10px;border-radius:7px;text-transform:uppercase}
+.oc h2{font:800 20px Inter,sans-serif;margin-bottom:4px}
+.what{font-size:14px;color:#ecd3e5;margin-bottom:18px}
+.old{font:700 22px Inter,sans-serif;color:#c9a9c0;text-decoration:line-through;text-decoration-color:#ff5a5a;text-decoration-thickness:3px}
+.new{font:900 clamp(46px,6vw,66px)/1 Inter,sans-serif;letter-spacing:-.03em;margin:6px 0 12px;text-shadow:0 0 30px #a6ce3988}
+.side .new{font-size:clamp(36px,4vw,46px)}
+.once{font-size:13px;color:#d9bfd2;margin:-4px 0 12px}
+.off{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,#ffd200,#ffb300);color:#1a1200;font:900 17px Inter,sans-serif;padding:11px 18px;border-radius:999px;box-shadow:0 0 26px #ffd20088;animation:p 2.4s ease-in-out infinite}
+.side .off{font-size:15px;animation:none}
+@keyframes p{50%{transform:scale(1.05)}}
+ul{list-style:none;margin-top:18px;display:grid;gap:8px;font-size:14.5px;color:#f6e6f1}
+li::before{content:"✦ ";color:#a6ce39}
+.costs{margin-top:26px;background:#ffffff0a;border:1px solid #ffffff1f;border-radius:20px;padding:24px}
+.costs h2{font:800 20px Inter,sans-serif;margin-bottom:4px}
+.costs .sub{font-size:14px;color:#ecd3e5;margin-bottom:14px}
+.crow{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid #ffffff1a}
+.crow b{font-size:15.5px}
+.crow small{display:block;color:#d9bfd2;font-size:13px}
+.crow .v{text-align:right;font:900 22px Inter,sans-serif;white-space:nowrap}
+.crow .v i{display:block;font:700 11px Inter,sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#c8ec5a}
+.pay{margin-top:14px;font-size:14px;color:#f6e6f1}
+.pay b{color:#c8ec5a}
+.steps{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr!important}}@media(max-width:520px){.steps{grid-template-columns:1fr!important}.crow .v{font-size:18px}}
+.st{background:#ffffff0a;border:1px solid #ffffff1f;border-radius:16px;padding:18px}
+.st b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#c8ec5a,#a6ce39);color:#22300a;font-weight:900;margin-bottom:10px}
+.st h3{font-size:16px;margin-bottom:4px}
+.st p{font-size:13.5px;color:#ecd3e5}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:14px;font-weight:800;font-size:16px;transition:.2s;position:relative;overflow:hidden}
+.btn-main{background:linear-gradient(135deg,#c8ec5a,#a6ce39);color:#fff;box-shadow:0 12px 30px -8px #a6ce39cc}
+.btn-main:hover{transform:translateY(-2px)}
+.btn-main::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff66,transparent);transform:skewX(-20deg);animation:sh 3s ease-in-out infinite}
+@keyframes sh{0%,60%{left:-60%}100%{left:130%}}
+.btn-ghost{border:1.5px solid #ffffff55;color:#fff}
+.btn-ghost:hover{background:#ffffff12}
+.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+footer{padding:26px 0 40px;color:#d9bfd2;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #ffffff1a;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="../img/logo.png" alt="Casa Velox"><span>Proposta · ZAVOR Studio</span></header>
+
+  <div class="hero">
+    <p class="eb">Proposta para a Casa Velox</p>
+    <h1>O site da Casa Velox, com preço de parceria</h1>
+    <p class="lead">Hoje o casavelox.com é só uma página de links. A proposta é um site de provedor de verdade: planos, consulta de cobertura, central do assinante e todos os serviços da Velox num lugar só.</p>
+    <a class="prev" href="../"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Ver a prévia do site</a>
+  </div>
+
+  <div class="grid">
+    <div class="oc main">
+      <span class="tagx">Recomendado</span>
+      <h2>Site da Casa Velox</h2>
+      <p class="what">Tudo que está na prévia, com os planos e preços reais da Velox, no ar no casavelox.com.</p>
+      <div class="old">Valor de mercado R$ 4.359</div>
+      <div class="new">R$ 3.400</div>
+      <p class="once">pagamento único · o site fica da Casa Velox</p>
+      <span class="off">⚡ 22% abaixo do mercado</span>
+      <ul>
+        <li>Planos com botão de assinar pelo WhatsApp</li>
+        <li>Consulta de cobertura por endereço</li>
+        <li>Simulador "quantos megas eu preciso?"</li>
+        <li>Central do assinante: boleto, Pix, desbloqueio e suporte</li><li>Velox Solar, Rural, TV, Aluga Velox e Cafeteria</li>
+        <li>Funciona no celular e no computador</li>
+      </ul>
+    </div>
+    <div class="oc side">
+      <h2>Aplicativo, se tiver interesse</h2>
+      <p class="what">A Casa Velox no celular do assinante, com ícone na tela, na Play Store e na App Store.</p>
+      <div class="old">Valor de mercado R$ 4.846</div>
+      <div class="new">R$ 3.780</div>
+      <p class="once">opcional · pode ser feito depois do site</p>
+      <span class="off">22% abaixo do mercado</span>
+      <ul>
+        <li>Android e iPhone</li>
+        <li>2ª via, Pix e suporte na palma da mão</li><li>Avisos de manutenção e promoções</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="costs">
+    <h2>Custos por conta da Casa Velox</h2>
+    <p class="sub">O que a Casa Velox paga depois que o site estiver no ar.</p>
+    <div class="crow"><div><b>Domínio casavelox.com</b><small>Vocês já têm. É só manter a renovação anual em dia</small></div><div class="v">Já pago<i>renovação anual</i></div></div>
+    <div class="crow"><div><b>Manutenção do site</b><small>Hospedagem inclusa + atualização de planos, preços e promoções a cada 10 dias</small></div><div class="v">R$ 428<i>por mês</i></div></div>
+    <div class="crow"><div><b>Google Play</b><small>Só se fizer o aplicativo: conta pra publicar o app de Android</small></div><div class="v">R$ 130<i>uma vez</i></div></div>
+    <div class="crow"><div><b>Apple</b><small>Só se fizer o aplicativo: conta pra publicar o app de iPhone</small></div><div class="v">R$ 510<i>por ano</i></div></div>
+    <p class="pay"><b>Pagamento do site:</b> metade na aprovação e metade na entrega.</p>
+  </div>
+
+  <div class="steps" style="grid-template-columns:repeat(4,1fr)">
+    <div class="st"><b>1</b><h3>Aprovar a proposta</h3><p>Vocês aprovam e pagam a primeira metade.</p></div>
+    <div class="st"><b>2</b><h3>Apontar o domínio</h3><p>O casavelox.com passa a abrir o site novo.</p></div>
+    <div class="st"><b>3</b><h3>Planos e preços</h3><p>A Velox manda os planos, preços e bairros atendidos.</p></div>
+    <div class="st"><b>4</b><h3>Site no ar</h3><p>Pronto pra divulgar no Instagram e no WhatsApp.</p></div>
+  </div>
+
+  <div class="cta">
+    <a class="btn btn-main" target="_blank" href="https://wa.me/5562999005775?text=Ol%C3%A1%20Gustavo!%20Quero%20aprovar%20a%20proposta%20do%20site%20da%20Casa%20Velox%20(R%24%203.400)."><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Aprovar proposta</a>
+    <a class="btn btn-ghost" target="_blank" href="https://wa.me/5562999005775?text=Ol%C3%A1%20Gustavo!%20Vi%20a%20proposta%20do%20site%20da%20Casa%20Velox%20e%20quero%20conversar.">Tirar dúvidas</a>
+    <a class="btn btn-ghost" target="_blank" href="https://wa.me/5562999005775?text=Ol%C3%A1%20Gustavo!%20Quero%20saber%20mais%20sobre%20o%20aplicativo%20da%20Casa%20Velox.">Tenho interesse no app</a>
+  </div>
+
+  <footer><span>ZAVOR Studio · Gustavo · (62) 99900-5775</span><span>Itapuranga, GO</span></footer>
+</div>
+</body>
+</html>
