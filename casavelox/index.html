@@ -141,11 +141,12 @@ nav.links a:hover{color:var(--lav)}
 .ganhe li::before{content:"✓ ";color:#7c3aed;font-weight:800}
 .ganhe .btn{margin-top:18px;align-self:flex-start;color:#fff}
 .gamer{background:radial-gradient(circle at 70% 30%,#6d28d9,#1c0a2c 65%);border:1px solid #8b5cf655}
+.gamer h3,.gamer p,.gamer .btn{z-index:1}
 .gamer h3{font:400 clamp(32px,3.6vw,46px)/1.08 Poppins,sans-serif;position:relative;z-index:1}
 .gamer h3 em{display:block;font-weight:800;color:var(--v2)}
 .gamer p{position:relative;z-index:1;margin-top:12px;font-size:20px}
 .gamer p b{font-weight:800}
-.gamer .pad{position:absolute;right:-30px;top:24px;width:230px;opacity:.9;transform:rotate(-12deg);filter:drop-shadow(0 0 30px #8b5cf6)}
+.gamer .pad{display:none;position:absolute;right:-30px;top:24px;width:230px;opacity:.9;transform:rotate(-12deg);filter:drop-shadow(0 0 30px #8b5cf6)}
 .gamer h3{max-width:72%}
 @media(max-width:600px){.gamer h3{max-width:100%}.gamer .pad{width:150px;top:12px;opacity:.45}}
 .gamer .btn{margin-top:20px;align-self:flex-start;position:relative;z-index:1}
@@ -218,6 +219,24 @@ nav.links a:hover{color:var(--lav)}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--soft);font-size:13.5px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer img{width:40px;border-radius:50%}
+.photo{position:relative;border-radius:26px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#12051ccc),linear-gradient(90deg,#6d28d955,transparent 60%);mix-blend-mode:normal}
+.heroimg{position:absolute;inset:0;z-index:0}
+.heroimg img{position:absolute;right:0;top:0;width:62%;height:100%;object-fit:cover;object-position:35% 30%;opacity:.9}
+.heroimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#12051c 38%,#12051ccc 50%,#12051c22 75%,#12051c55),linear-gradient(0deg,#12051c 0%,transparent 30%),radial-gradient(circle at 75% 40%,#6d28d944,transparent 60%)}
+@media(max-width:900px){.heroimg img{width:100%;opacity:.45}.heroimg::after{background:linear-gradient(180deg,#12051c99,#12051c 85%)}}
+.hero .wrap{z-index:1}
+.gamer{background:#12051c}
+.gamer .gbg{position:absolute;inset:0;z-index:0}
+.gamer .gbg img{width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+.gamer .gbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#12051c22 0%,#12051ccc 60%,#12051c),linear-gradient(90deg,#6d28d977,transparent 60%)}
+.ganhe .gimg{position:absolute;right:0;bottom:0;width:58%;height:100%;object-fit:cover;object-position:78% 50%;mask:linear-gradient(90deg,transparent,#000 35%);-webkit-mask:linear-gradient(90deg,transparent,#000 35%)}
+.ganhe > *:not(.gimg):not(.wf){position:relative;z-index:1}
+.mascot{position:absolute;z-index:2;filter:drop-shadow(0 20px 30px #000a);animation:fly 4.5s ease-in-out infinite}
+@media(max-width:900px){.rocketbox .mascot{width:170px!important;right:4%!important;top:0!important}}
+@media(max-width:700px){.ganhe .gimg{width:100%;opacity:.25}}
+@media(max-width:700px){.mascot2{width:90px!important;top:-10px!important}}
 .prop{position:fixed;left:0;right:0;bottom:0;z-index:50;background:linear-gradient(90deg,#0b0312,#2e1250);border-top:1px solid #a78bfa55}
 .prop .wrap{display:flex;align-items:center;gap:12px;height:64px}
 .prop .t{font-size:14px}.prop .t span{color:var(--soft)}
@@ -241,6 +260,7 @@ footer img{width:40px;border-radius:50%}
 </div></header>
 
 <section class="hero" id="top">
+  <div class="heroimg"><img src="img/family.webp" alt="Pai e filha usando a internet no sofá"></div>
   <div class="streaks"><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <div>
@@ -251,9 +271,9 @@ footer img{width:40px;border-radius:50%}
       <div class="ctas"><a class="btn btn-v" href="#planos">Escolha o seu <span class="arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a><a class="btn btn-ghost" href="#cobertura">Consultar cobertura</a></div>
     </div>
     <div class="rocketbox">
-      <svg class="wifi" viewBox="0 0 400 320"><defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><path d="M40 150a230 230 0 0 1 320 0" stroke="url(#wg)" opacity=".35"/><path d="M95 205a150 150 0 0 1 210 0" stroke="url(#wg)" opacity=".55"/><path d="M150 260a70 70 0 0 1 100 0" stroke="url(#wg)" opacity=".8"/></svg>
-      <div class="trail"></div>
-      <svg class="rocket" viewBox="0 0 100 220"><defs><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#ede9fe"/><stop offset=".55" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient><linearGradient id="fl" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#c4b5fd"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient></defs><path d="M50 4C76 34 82 80 78 140H22C18 80 24 34 50 4z" fill="url(#rb)"/><circle cx="50" cy="72" r="13" fill="#2e1250" stroke="#ede9fe" stroke-width="5"/><path d="M22 112L4 160l20-6zM78 112l18 48-20-6z" fill="#7c3aed"/><path d="M32 140h36l-6 12H38z" fill="#6d28d9"/><path d="M36 152h28l-14 66z" fill="url(#fl)"/></svg>
+      <svg class="wifi" style="display:none" viewBox="0 0 400 320"><defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><path d="M40 150a230 230 0 0 1 320 0" stroke="url(#wg)" opacity=".35"/><path d="M95 205a150 150 0 0 1 210 0" stroke="url(#wg)" opacity=".55"/><path d="M150 260a70 70 0 0 1 100 0" stroke="url(#wg)" opacity=".8"/></svg>
+      <div class="trail" style="display:none"></div>
+      <img class="mascot" src="img/mascote.webp" alt="Mascote da Casa Velox" style="width:230px;right:-2%;top:-4%"><svg class="rocket" style="display:none" viewBox="0 0 100 220"><defs><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#ede9fe"/><stop offset=".55" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient><linearGradient id="fl" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#c4b5fd"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient></defs><path d="M50 4C76 34 82 80 78 140H22C18 80 24 34 50 4z" fill="url(#rb)"/><circle cx="50" cy="72" r="13" fill="#2e1250" stroke="#ede9fe" stroke-width="5"/><path d="M22 112L4 160l20-6zM78 112l18 48-20-6z" fill="#7c3aed"/><path d="M32 140h36l-6 12H38z" fill="#6d28d9"/><path d="M36 152h28l-14 66z" fill="url(#fl)"/></svg>
       <div class="badge15"><b>15</b><span>anos levando<br>conexão de verdade</span></div>
     </div>
   </div>
@@ -281,6 +301,7 @@ footer img{width:40px;border-radius:50%}
 
 <section style="padding-top:10px"><div class="wrap duo reveal">
   <div class="card ganhe">
+    <img class="gimg" src="img/wifi.webp" alt="Moça usando o Wi-Fi no celular">
     <svg class="wf" viewBox="0 0 400 320"><path d="M40 150a230 230 0 0 1 320 0" opacity=".25"/><path d="M95 205a150 150 0 0 1 210 0" opacity=".45"/><path d="M150 260a70 70 0 0 1 100 0" opacity=".7"/></svg>
     <h3>Assine e <b>ganhe</b></h3>
     <div class="plan"><div><small>Plano Premium</small><div class="n">800<span>MB</span></div></div><div class="p">R$129<sup>,90</sup></div></div>
@@ -288,6 +309,7 @@ footer img{width:40px;border-radius:50%}
     <button class="btn btn-v" data-wa="Olá! Quero assinar o Plano Premium 800 Mega da Casa Velox.">Quero assinar</button>
   </div>
   <div class="card gamer">
+    <div class="gbg"><img src="img/gamer.webp" alt="Jovem jogando videogame de headset"></div>
     <div class="streaks"><i></i><i></i><i></i></div>
     <svg class="pad" viewBox="0 0 240 150"><path d="M60 20h120a50 50 0 0 1 48 38l10 44a30 30 0 0 1-52 26l-16-18H70l-16 18A30 30 0 0 1 2 102l10-44A50 50 0 0 1 60 20z" fill="#2e1250" stroke="#c4b5fd" stroke-width="5"/><path d="M58 60v30M43 75h30" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="170" cy="62" r="8" fill="#a6ce39"/><circle cx="190" cy="80" r="8" fill="#a78bfa"/><circle cx="150" cy="80" r="8" fill="#f0abfc"/><circle cx="170" cy="98" r="8" fill="#fff"/></svg>
     <h3>Assine agora e tenha a <em>melhor conexão gamer!</em></h3>
@@ -327,7 +349,7 @@ footer img{width:40px;border-radius:50%}
 </div></section>
 
 <section id="central" style="padding-top:10px"><div class="wrap">
-  <div class="reveal"><p class="eb">Central do assinante</p><h2 class="t">Resolva tudo <em>sem sair de casa</em></h2></div>
+  <div class="reveal" style="position:relative"><img src="img/mascote.webp" alt="" style="position:absolute;right:0;top:-30px;width:140px;transform:scaleX(-1);filter:drop-shadow(0 16px 20px #000a)" class="mascot2"><p class="eb">Central do assinante</p><h2 class="t">Resolva tudo <em>sem sair de casa</em></h2></div>
   <div class="central reveal" id="centralGrid"></div>
 </div></section>
 
