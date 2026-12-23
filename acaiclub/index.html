@@ -308,6 +308,116 @@ label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
 .pay input{accent-color:var(--acai);width:20px;height:20px}
 .empty{text-align:center;color:var(--mut);padding:30px 0}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));background:var(--plum2);color:#fff;border-radius:999px;padding:10px 18px;font-size:15px;z-index:40}
+
+/* ===== tema premium (escuro com dourado) ===== */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#13050e;--card:#1e0b19;--ink:#f7ecf3;--mut:#bca2b4;--line:#37182f;--tile:#2a1124;--gold:#ffb81f}
+body{background:var(--bg);color:var(--ink)}
+.wrap{max-width:1180px}
+.btn .ar{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn.ghost{color:var(--ink);box-shadow:inset 0 0 0 1.5px #ffffff40}
+.eb{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:14px;font-weight:600;margin:0 0 14px}
+.eb .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;background:#13050ee0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px,env(safe-area-inset-left,0px))}
+.navin{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:20px}
+.nav .logo,.ft .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.nav .logo img,.ft .logo img{height:44px;width:auto}
+.nav .logo span,.ft .logo span{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:20px}
+.links{display:flex;gap:24px;margin-left:auto}
+.links a{color:var(--mut);text-decoration:none;font-size:15px;font-weight:500;padding:10px 0}
+.links a:hover{color:var(--gold)}
+.nr{display:flex;gap:10px;align-items:center}
+.cartb{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.cartb svg,.feat svg,.fbg svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cartb svg{width:21px;height:21px}
+.cartb i{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:999px;background:var(--gold);color:#13050e;font:700 12px Outfit,sans-serif;display:grid;place-items:center;font-style:normal;padding:0 5px}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+.cartb i:empty,.cartb i.z{display:none}
+@media(max-width:860px){.links{display:none}.nr{margin-left:auto}.nav .logo span{display:none}}
+.hero2{padding-block:clamp(28px,5vw,72px) clamp(20px,3vw,40px)}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,4vw,48px);align-items:center}
+.hero2 h1{font-size:clamp(40px,5.6vw,68px);color:var(--ink);line-height:1.04}
+.hero2 h1 em{font-style:normal;color:var(--gold);display:block}
+.hero2 .lead{color:var(--mut);font-size:18px;max-width:30em;margin:18px 0 28px}
+.hi{position:relative}
+.hphoto{width:100%;height:auto;display:block;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%)}
+.fbg{position:absolute;display:flex;gap:10px;align-items:center;background:#1e0b19eb;border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 14px 30px #0009;animation:flutua 4s ease-in-out infinite alternate}
+.fbg svg{width:34px;height:34px;padding:6px;border-radius:50%;background:#ffb81f1f;color:var(--gold);flex:none}
+.fbg b{display:block;font-size:14px}.fbg small{color:var(--mut);font-size:12.5px}
+.f1{left:0;top:8%}.f2{right:0;bottom:10%;animation-delay:-2s}
+@media(max-width:760px){.hg{grid-template-columns:1fr}.hi{order:-1}.f1{top:0}.f2{bottom:0}.fbg{padding:8px 12px}}
+.st{text-align:center;margin:0 auto 26px;max-width:640px}
+.st h2{font-size:clamp(28px,3.6vw,40px);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:16px}
+.st h2::before,.st h2::after{content:"";height:1px;width:clamp(24px,8vw,90px);background:linear-gradient(90deg,transparent,var(--gold))}
+.st h2::after{transform:scaleX(-1)}
+.st p{color:var(--mut);margin:8px 0 0}
+.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:980px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.dest{display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px;color:var(--ink);cursor:pointer;font:inherit;transition:transform .2s,border-color .2s}
+.dest:hover{transform:translateY(-4px);border-color:#7a3a6b}
+.dest .im{display:block;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#fff;margin-bottom:12px}
+.dest .im img,.dest .im svg{width:100%;height:100%;object-fit:cover;display:block}
+.dest .nm{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:19px;line-height:1.15}
+.dest .ds{color:var(--mut);font-size:14px;margin-top:4px;flex:1;line-height:1.35}
+.dest .pr{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.dest em{font-style:normal;font-weight:700;font-size:18px;color:var(--gold)}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:22px;background:var(--card);margin-top:22px}
+.feat>div{display:flex;gap:12px;padding:18px;border-left:1px solid var(--line)}
+.feat>div:first-child{border-left:0}
+.feat svg{flex:none;width:44px;height:44px;padding:10px;border-radius:50%;border:1px solid #6b2a5c;color:var(--gold)}
+.feat p{margin:0}.feat b{display:block;font-size:15.5px}.feat span{color:var(--mut);font-size:14px;line-height:1.4}
+@media(max-width:980px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.feat>div:nth-child(3){border-left:0}.feat>div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:560px){.feat{grid-template-columns:1fr}.feat>div{border-left:0!important}.feat>div+div{border-top:1px solid var(--line)}}
+.catw{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:22px;padding-bottom:2px}
+.catw::-webkit-scrollbar{display:none}
+.catw a{flex:none;text-decoration:none;min-height:42px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mut);font-weight:500;font-size:15px;white-space:nowrap}
+.catw a.on{background:var(--gold);border-color:var(--gold);color:#13050e;font-weight:600}
+:root .mh{display:none}
+:root .tile{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+:root .tile::before{background:var(--tb);opacity:.3}
+:root .tile span:not(.art){color:var(--mut);opacity:1}
+:root .tile em{background:#ffb81f1f;color:var(--gold)}
+:root .tile:hover{border-color:#7a3a6b}
+:root :is(.back,.next){color:var(--gold)}
+:root .banner{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+:root .banner h2{color:var(--ink)}
+:root .banner .art{background:radial-gradient(circle,var(--tb) 0 58%,transparent 59%)}
+:root .item:hover{border-color:#7a3a6b}
+:root .it em{color:var(--gold)}
+#sobre .sg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.sv{position:relative;background:#2a0f25;padding:70px 20px 24px;overflow:hidden;min-height:420px}
+.halo2{position:absolute;left:50%;top:56%;width:78%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#ffb81f14}
+.sv .swing{width:min(78%,300px);margin:0 auto}
+.sv .hint{right:8%;bottom:14%}
+.stx{padding:clamp(22px,4vw,48px)}
+.stx h2{font-size:clamp(30px,4vw,44px);color:var(--ink)}
+.stx>p:not(.eb){color:var(--mut);font-size:16.5px;margin:12px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0 26px;padding:18px 0;border-block:1px solid var(--line)}
+.stats b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:clamp(26px,3vw,34px);color:var(--gold);line-height:1.1}
+.stats span{color:var(--mut);font-size:13.5px}
+@media(max-width:760px){#sobre .sg{grid-template-columns:1fr}.sv{min-height:340px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root .club{background:transparent;color:var(--ink)}
+:root .game,:root .fid{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+:root .card{background:#2b0c24;border:1px solid #6b2a5c}
+.cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center;background:#3f022e;border-radius:28px;overflow:hidden;border:1px solid #5a1d4b}
+.ctx{padding:clamp(24px,4vw,52px)}
+.cta h2{font-size:clamp(28px,3.6vw,42px);color:var(--ink)}
+.cta p{color:#e7cfe0;margin:10px 0 22px;font-size:17px}
+.cta img{width:100%;height:100%;max-height:360px;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cta img{order:-1;max-height:240px;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}}
+:root .pitch{background:transparent}
+.pbox{border:1px dashed #6b2a5c;border-radius:28px;padding:clamp(20px,4vw,40px)}
+:root .pitch h2{color:var(--ink)}
+:root .pgrid div{background:var(--tile);border-color:var(--line)}
+:root .pacts .o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #ffffff40}
+:root footer.ft{background:#0d0309;color:var(--mut);border-top:1px solid var(--line);padding-top:40px}
+:root footer.ft .fg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:24px}
+.ft h4{color:var(--ink);margin:0 0 10px;font-size:15px}
+.ft p{margin:8px 0;color:var(--mut)}
+.ft .fg a:not(.logo){display:block;color:var(--mut);text-decoration:none;padding:4px 0}
+.ft .fg a:not(.logo):hover{color:var(--gold)}
+:root footer.ft .fbot{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13.5px}
+@media(max-width:760px){:root footer.ft .fg{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){:root footer.ft .fg{grid-template-columns:1fr}}
 </style>
 
 </head>
@@ -343,63 +453,80 @@ label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
  </div>
 </div>
 
-<header class="hero band">
- <div class="drip" aria-hidden="true"><i style="--l:1.5%;--w:26px;--h:22px;--d:-1.42s"></i><i style="--l:9.3%;--w:18px;--h:28px;--d:-2.10s"></i><i style="--l:14.6%;--w:18px;--h:29px;--d:-1.51s"></i><i style="--l:21.3%;--w:18px;--h:39px;--d:-2.04s"></i><i style="--l:28.4%;--w:34px;--h:20px;--d:-2.08s"></i><i style="--l:36.8%;--w:18px;--h:32px;--d:-3.09s"></i><i style="--l:41.9%;--w:18px;--h:33px;--d:-1.11s"></i><i style="--l:47.1%;--w:34px;--h:33px;--d:-2.30s"></i><i style="--l:53.8%;--w:18px;--h:33px;--d:-0.21s"></i><i class="c" style="--l:56.0%;--w:10px;--h:38px;--d:-1.21s"></i><i style="--l:61.0%;--w:30px;--h:38px;--d:-1.13s"></i><i style="--l:67.3%;--w:26px;--h:24px;--d:-2.86s"></i><i style="--l:72.8%;--w:34px;--h:26px;--d:-1.89s"></i><i style="--l:80.2%;--w:26px;--h:34px;--d:-3.53s"></i><i class="c" style="--l:82.4%;--w:18px;--h:39px;--d:-4.53s"></i><i style="--l:86.4%;--w:26px;--h:22px;--d:-3.36s"></i><i style="--l:94.7%;--w:18px;--h:38px;--d:-2.01s"></i></div>
- <div class="rain" aria-hidden="true"><svg style="--l:66.7%;--s:37px;--t:15.5s;--d:-15.9s;--r:-167deg"><use href="#t-berry"/></svg><svg style="--l:78.9%;--s:27px;--t:17.4s;--d:-17.7s;--r:131deg"><use href="#t-kiwi"/></svg><svg style="--l:23.8%;--s:30px;--t:19.3s;--d:-9.9s;--r:-349deg"><use href="#t-kiwi"/></svg><svg style="--l:65.5%;--s:30px;--t:19.6s;--d:-3.0s;--r:-197deg"><use href="#t-berry"/></svg><svg style="--l:14.0%;--s:35px;--t:14.3s;--d:-11.3s;--r:-383deg"><use href="#t-berry"/></svg><svg style="--l:37.8%;--s:33px;--t:16.7s;--d:-1.2s;--r:-226deg"><use href="#t-straw"/></svg><svg style="--l:91.1%;--s:37px;--t:11.2s;--d:-17.5s;--r:196deg"><use href="#t-berry"/></svg><svg style="--l:46.1%;--s:27px;--t:11.8s;--d:-2.0s;--r:255deg"><use href="#t-straw"/></svg></div>
- <div class="wrap">
-  <div class="top">
-   <a class="logo" href="#"><img src="logo.webp" alt="Logo Açaí Club" width="60" height="68"><span>Açaí Club</span></a>
-   <a class="ig" href="https://instagram.com/acaiclubcompany">@acaiclubcompany</a>
-  </div>
-  <div class="hgrid">
-   <div>
-    <h1>O sabor que conquistou a cidade</h1>
-    <p class="lead">Açaí cremoso montado do seu jeito, com os acompanhamentos que você ama. Escolha aqui e o pedido chega pronto no nosso WhatsApp.</p>
-    <div class="acts">
-     <a class="btn y" href="#ondas">Montar meu açaí</a>
-     <a class="btn ghost" href="#cardapio">Ver cardápio</a>
-    </div>
-    <ul class="chips">
-     <li><b>Entrega grátis</b> em todas as regiões</li>
-     <li>Sem pedido mínimo</li>
-     <li class="hl"><a href="#club">Cadastre e ganhe R$ 2,50</a></li>
-    </ul>
-   </div>
-   <div class="stage">
-    <span class="halo" aria-hidden="true"></span>
-        <div class="swing" id="arara" role="img" aria-label="Mascote arara do Açaí Club pendurada num cipó, segurando um copo de açaí">
-     <svg class="lf" viewBox="0 0 44 30" aria-hidden="true"><path d="M42 4Q20-4 3 22q22 10 39-18z" fill="#97c121"/><path d="M42 4Q22 10 5 21" stroke="#5e8a10" stroke-width="2" fill="none"/></svg>
-     <svg class="lf lf2" viewBox="0 0 44 30" aria-hidden="true"><path d="M42 4Q20-4 3 22q22 10 39-18z" fill="#97c121"/><path d="M42 4Q22 10 5 21" stroke="#5e8a10" stroke-width="2" fill="none"/></svg>
-     <img src="arara.webp" alt="" width="648" height="815">
-    </div>
-    <a class="hint" href="#club" id="fala">Bora de açaí?</a>
-   </div>
-  </div>
+<header class="nav">
+ <div class="navin">
+  <a class="logo" href="#inicio"><img src="logo.webp" alt="Logo Açaí Club" width="60" height="68"><span>Açaí Club</span></a>
+  <nav class="links" aria-label="Seções"><a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#club">Club da Arara</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
+  <div class="nr"><button class="cartb" id="cartTop" type="button" aria-label="Ver pedido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.4L20 8H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><i id="cartN">0</i></button><a class="btn y sm" href="#ondas">Pedir agora</a></div>
  </div>
 </header>
 
-<section class="promo" aria-label="Aqui tem açaí">
- <div class="in">
-  <img class="ph" src="banner.webp" alt="Copos de açaí com morango, banana e granola e uma tigela de açaí com frutas" width="1024" height="579">
-  <div class="tx">
-   <span class="aqui">AQUI TEM</span>
-   <span class="big">Açaí</span>
-   <p class="q">Hoje o seu açaí vai ser como?</p>
-   <p class="q2">No copo, prático e delicioso, ou na tigela, com tudo que você ama.</p>
-   <div class="acts"><a class="btn y" href="#ondas">No copo</a><a class="btn ghost" href="#tigela">Na tigela</a></div>
+<section class="hero2 band" id="inicio">
+ <div class="wrap hg">
+  <div class="ht">
+   <p class="eb"><span class="dot"></span>Açaí cremoso · Itapuranga-GO</p>
+   <h1>O sabor que <em>conquistou</em> a cidade</h1>
+   <p class="lead">Açaí não é só sobremesa, é um momento. Monte o seu do jeito que você ama e o pedido chega pronto no nosso WhatsApp.</p>
+   <div class="acts"><a class="btn y" href="#ondas">Montar meu açaí <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="#cardapio">Ver cardápio</a></div>
+  </div>
+  <div class="hi">
+   <img class="hphoto" src="hero.webp" alt="Copos de açaí com morango, banana e granola e uma tigela de açaí com frutas" width="664" height="579">
+   <div class="fbg f1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><div><b>Entrega grátis</b><small>Em todas as regiões</small></div></div>
+   <div class="fbg f2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 9 4 20c11 0 16-5 16-16z"/><path d="M4 20L14 10"/></svg><div><b>Monte do seu jeito</b><small><span id="stAc2">24</span> acompanhamentos</small></div></div>
   </div>
  </div>
- <span class="tag">Entrega grátis</span>
 </section>
 
-<nav class="cats band" style="padding-block:10px" aria-label="Categorias"><div class="wrap" id="catnav"></div></nav>
+<section class="band" aria-labelledby="tDest">
+ <div class="wrap">
+  <div class="st"><h2 id="tDest">Destaques da casa</h2><p>Toque e monte o seu</p></div>
+  <div class="dgrid" id="dgrid"></div>
+  <div class="feat">
+   <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 7 0 0 1-18 0z"/><path d="M7 11a5 4 0 0 1 10 0"/><path d="M12 4v3"/></svg><p><b>Monte do seu jeito</b><span>Escolha entre acompanhamentos grátis e adicionais.</span></p></div>
+   <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l1.4-4A7.5 7.5 0 1 1 9 18.6z"/><path d="M9 10h6M9 13h4"/></svg><p><b>Pedido no WhatsApp</b><span>Chega pronto, com endereço e forma de pagamento.</span></p></div>
+   <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><p><b>Entrega grátis</b><span>Em todas as regiões, sem pedido mínimo.</span></p></div>
+   <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></svg><p><b>Club da Arara</b><span>Cupons, roleta, jogo e cartão fidelidade.</span></p></div>
+  </div>
+ </div>
+</section>
 
-<main class="band" id="cardapio" style="scroll-margin-top:64px"><div class="wrap" id="menu"></div></main>
+<main class="band" id="cardapio" style="scroll-margin-top:72px">
+ <div class="wrap">
+  <div class="st"><h2>Nosso cardápio</h2><p>Escolha uma categoria pra ver as opções</p></div>
+  <div class="catw" id="catnav"></div>
+  <div id="menu"></div>
+ </div>
+</main>
+
+<section class="band" id="sobre">
+ <div class="wrap sg">
+  <div class="sv">
+   <span class="halo2" aria-hidden="true"></span>
+   <div class="swing" id="arara" role="img" aria-label="Mascote arara do Açaí Club pendurada num cipó, segurando um copo de açaí">
+    <svg class="lf" viewBox="0 0 44 30" aria-hidden="true"><path d="M42 4Q20-4 3 22q22 10 39-18z" fill="#97c121"/><path d="M42 4Q22 10 5 21" stroke="#5e8a10" stroke-width="2" fill="none"/></svg>
+    <svg class="lf lf2" viewBox="0 0 44 30" aria-hidden="true"><path d="M42 4Q20-4 3 22q22 10 39-18z" fill="#97c121"/><path d="M42 4Q22 10 5 21" stroke="#5e8a10" stroke-width="2" fill="none"/></svg>
+    <img src="arara.webp" alt="" width="648" height="815">
+   </div>
+   <a class="hint" href="#club" id="fala">Bora de açaí?</a>
+  </div>
+  <div class="stx">
+   <p class="eb"><span class="dot"></span>Sobre nós</p>
+   <h2>Açaí Club</h2>
+   <p>A açaiteria do Centro de Itapuranga, na Galeria 1975. Açaí cremoso no copo, na tigela e na barca, milk-shakes, batidos e os especiais da casa, montados do jeito que você gosta. E quem cuida de tudo é a nossa arara.</p>
+   <div class="stats">
+    <div><b id="stItens">56</b><span>itens no cardápio</span></div>
+    <div><b id="stAc">24</b><span>acompanhamentos</span></div>
+    <div><b id="stCat">10</b><span>categorias</span></div>
+    <div><b>R$ 0</b><span>de entrega</span></div>
+   </div>
+   <a class="btn y" href="#cardapio">Ver cardápio <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+ </div>
+</section>
 
 <section class="club band" id="club">
  <div class="wrap">
-  <h2>Club da Arara</h2>
-  <p class="lead2">Jogue, gire a roleta, junte carimbos e ganhe desconto no seu açaí.</p>
+  <div class="st"><h2>Club da Arara</h2><p>Jogue, gire a roleta, junte carimbos e ganhe desconto no seu açaí</p></div>
   <div class="cgrid">
    <div class="game">
     <span class="novo">Novo!</span>
@@ -416,20 +543,20 @@ label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
  </div>
 </section>
 
-<section class="info band">
- <div class="wrap">
-  <h2>Onde estamos</h2>
-  <div class="igrid">
-   <div><h3>Endereço</h3><p>Rua 49 com Rua 48, Galeria 1975<br>Centro, Itapuranga-GO</p></div>
-   <div><h3>Atendimento</h3><p>Pedidos até 23h59<br>Sem pedido mínimo</p></div>
-   <div><h3>Pagamento</h3><p>Dinheiro ou cartão,<br>na entrega</p></div>
-   <div><h3>Fale com a gente</h3><p>WhatsApp (62) 98453-9544<br><a href="https://instagram.com/acaiclubcompany">@acaiclubcompany</a></p></div>
+<section class="band">
+ <div class="wrap cta">
+  <div class="ctx">
+   <h2>Bateu a vontade de açaí?</h2>
+   <p>Monte o seu agora e receba em casa, com entrega grátis em todas as regiões.</p>
+   <a class="btn y" href="#ondas">Pedir agora <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
+  <img src="hero.webp" alt="" width="664" height="579">
  </div>
 </section>
 
 <section class="pitch band">
- <div class="wrap">
+ <div class="wrap pbox">
+  <p class="eb"><span class="dot"></span>Proposta ZAVOR Studio</p>
   <h2>Seu açaí com site próprio</h2>
   <div class="pgrid">
    <div><b>Pedido pronto no WhatsApp</b><span>O cliente monta o açaí, escolhe os acompanhamentos e o pedido chega organizado, com endereço e pagamento.</span></div>
@@ -437,7 +564,8 @@ label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
    <div><b>Feito pro celular</b><span>Rápido, bonito e fácil de usar na tela do telefone, que é onde seus clientes pedem.</span></div>
    <div><b>Jogo da Arara</b><span>Um joguinho com o mascote que dá cupom de desconto e faz o cliente voltar pro site.</span></div>
    <div><b>Roleta premiada</b><span>A cada pedido o cliente gira uma roletinha e ganha cupom pra próxima compra.</span></div>
-   <div><b>Cartão fidelidade</b><span>O cliente digita o WhatsApp e o site puxa nome e endereços salvos. R$ 2,50 off na 1ª compra, R$ 2,99 na 2ª e carimbo a cada açaí (5 dão 10%, 10 dão um açaí grátis).</span></div>
+   <div><b>Cartão fidelidade</b><span>O cliente digita o WhatsApp e o site puxa nome e endereços salvos. R$ 2,50 off na 1ª compra, R$ 2,99 na 2ª e carimbo a cada açaí.</span></div>
+   <div><b>Música e sons</b><span>Trilha tropical e barulhinhos ao tocar nas opções, com botão pra desligar.</span></div>
    <div><b>Cardápio sempre em dia</b><span>Preços, novidades, combos e itens esgotados atualizados sempre que precisar.</span></div>
   </div>
   <div class="pacts">
@@ -447,8 +575,14 @@ label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
  </div>
 </section>
 
-<footer class="band" style="padding-block:22px 0">
- <div class="wrap"><span>Açaí Club · Itapuranga-GO</span><span>Site por ZAVOR Studio</span></div>
+<footer class="ft band" id="contato">
+ <div class="wrap fg">
+  <div><a class="logo" href="#inicio"><img src="logo.webp" alt="" width="60" height="68"><span>Açaí Club</span></a><p>O sabor que conquistou a cidade.</p><a href="https://instagram.com/acaiclubcompany">Instagram @acaiclubcompany</a></div>
+  <div><h4>Cardápio</h4><a href="#ondas">Açaí em Ondas</a><a href="#especial">Especial Club</a><a href="#tigela">Tigela</a><a href="#barca">Barca</a><a href="#milk">Milk-shake</a></div>
+  <div><h4>Atendimento</h4><p>Pedidos até 23h59</p><p>Sem pedido mínimo</p><p>Dinheiro ou cartão na entrega</p></div>
+  <div><h4>Contato</h4><p>WhatsApp (62) 98453-9544</p><p>Rua 49 com Rua 48, Galeria 1975<br>Centro, Itapuranga-GO</p></div>
+ </div>
+ <div class="wrap fbot"><span>© Açaí Club · Itapuranga-GO</span><span>Site por ZAVOR Studio</span></div>
 </footer>
 
 <button class="somb" id="somBtn" type="button" aria-pressed="true" title="Ligar ou desligar a música e os sons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path class="sl" d="M3 3l18 18" stroke="#ffb81f" stroke-width="2.6"/></svg><span id="somTx">Som ligado</span></button>
@@ -520,6 +654,10 @@ function route(rolar){const h=location.hash.slice(1),c=CATS.find(x=>x.id===h);$(
  const on=document.querySelector('#catnav a.on');if(on){const w=$('catnav');w.scrollTo({left:Math.max(0,on.getBoundingClientRect().left-w.getBoundingClientRect().left+w.scrollLeft-16)})}
  if(rolar&&c)$('cardapio').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 addEventListener('hashchange',()=>route(true));route(false);
+const DEST=[['ondas',0],['especial',0],['tigela',1],['barca',1]];
+$('dgrid').innerHTML=DEST.map(([cid,i])=>{const c=CATS.find(x=>x.id===cid),it=c.items[i];return `<button class="dest" type="button" data-c="${cid}" data-i="${i}"><span class="im">${pic(c,it)}</span><span class="nm">${esc(it[0])}</span><span class="ds">${esc(it[2]||c.note||c.name)}</span><span class="pr"><em>${brl(it[1])}</em><span class="plus" aria-hidden="true">+</span></span></button>`}).join('');
+$('stItens').textContent=CATS.reduce((n,c)=>n+c.items.length,0);$('stAc').textContent=$('stAc2').textContent=FREE.length;$('stCat').textContent=CATS.length;
+$('cartTop').addEventListener('click',()=>$('fab').onclick());
 
 // carrinho
 let cart=[];
@@ -527,14 +665,14 @@ try{cart=JSON.parse(localStorage.getItem('acaiclub-cart')||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem('acaiclub-cart',JSON.stringify(cart))}catch(e){}};
 const lineTotal=l=>(l.price+l.extras.reduce((s,x)=>s+x[1],0))*l.q;
 const total=()=>cart.reduce((s,l)=>s+lineTotal(l),0);
-function fab(){const n=cart.reduce((s,l)=>s+l.q,0);$('fab').hidden=!n;$('fabN').textContent=n;$('fabT').textContent='Ver pedido · '+brl(total())}
+function fab(){const n=cart.reduce((s,l)=>s+l.q,0);$('fab').hidden=!n;$('fabN').textContent=n;$('fabT').textContent='Ver pedido · '+brl(total());const cn=$('cartN');if(cn){const q=cart.reduce((a,l)=>a+l.q,0);cn.textContent=q;cn.classList.toggle('z',!q)}}
 fab();
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),1800)}
 
 // montar produto
 const dP=$('dProd');let cur=null,qty=1;
 document.addEventListener('click',e=>{
- const b=e.target.closest('.item');if(b&&!b.disabled)openProd(b.dataset.c,+b.dataset.i);
+ const b=e.target.closest('.item,.dest');if(b&&!b.disabled)openProd(b.dataset.c,+b.dataset.i);
  if(e.target.closest('[data-close]'))e.target.closest('dialog').close();
 });
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
@@ -691,7 +829,7 @@ const cupList=()=>club.cupons.length?`<ul class="cl">${club.cupons.map(c=>`<li><
 function renderClub(){
  const f=$('fid');
  if(!atual){
-  f.innerHTML=`<h2>Cartão Club</h2><p><b style="color:var(--leaf)">Cadastre-se e ganhe R$ 2,50 de desconto na primeira compra.</b> Na segunda, mais R$ 2,99. E a cada açaí, um carimbo: 5 carimbos dão 10% de desconto e 10 dão um açaí 300ml grátis.</p>
+  f.innerHTML=`<h2>Cartão Club</h2><p><b style="color:var(--lime)">Cadastre-se e ganhe R$ 2,50 de desconto na primeira compra.</b> Na segunda, mais R$ 2,99. E a cada açaí, um carimbo: 5 carimbos dão 10% de desconto e 10 dão um açaí 300ml grátis.</p>
   <div class="tabs"><button type="button" data-aba="cad" class="${aba==='cad'?'on':''}">Quero me cadastrar</button><button type="button" data-aba="ent" class="${aba==='ent'?'on':''}">Já tenho cadastro</button></div>
   ${aba==='cad'?`<form id="fCadForm" novalidate><label class="f" for="kNome">Nome completo</label><input type="text" id="kNome" autocomplete="name"><label class="f" for="kTel">WhatsApp</label><input type="tel" id="kTel" inputmode="tel" autocomplete="tel" placeholder="(62) 9 0000-0000"><label class="f" for="kRua">Rua e número</label><input type="text" id="kRua" autocomplete="street-address"><label class="f" for="kBairro">Bairro</label><input type="text" id="kBairro"><label class="f" for="kRef">Ponto de referência</label><input type="text" id="kRef"><p class="err" id="kErr" hidden></p><p style="margin:14px 0 0"><button class="btn y" type="submit">Criar meu cartão</button></p></form>`
   :`<form id="fEntForm" novalidate><label class="f" for="eTel">Seu WhatsApp</label><input type="tel" id="eTel" inputmode="tel" autocomplete="tel" placeholder="(62) 9 0000-0000"><p class="err" id="eErr" hidden></p><p style="margin:14px 0 0"><button class="btn y" type="submit">Puxar meu cadastro</button></p></form>`}
@@ -844,7 +982,7 @@ const Som=(()=>{
   if(init())mestre.gain.setTargetAtTime(ligado?1:0,ctx.currentTime,.05);if(ligado)play();else stop();visual()}
  document.addEventListener('pointerdown',e=>{if(e.target.closest('#somBtn'))return;play()},{passive:true});
  document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(ligado)ctx.resume()});
- document.addEventListener('click',e=>{if(e.target.closest('.tile,.item,.btn:not(#somBtn),.cats a,.chips a,.tabs button,.cup,.x,.hint,#arara,.qty button,.op,.back,.next,.rm,.pay label'))fx('pop')},true);
+ document.addEventListener('click',e=>{if(e.target.closest('.tile,.item,.dest,.links a,.cartb,.catw a,.btn:not(#somBtn),.cats a,.chips a,.tabs button,.cup,.x,.hint,#arara,.qty button,.op,.back,.next,.rm,.pay label'))fx('pop')},true);
  return{fx,giro,alternar,visual};
 })();
 $('somBtn').addEventListener('click',()=>Som.alternar());Som.visual();
